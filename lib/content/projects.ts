@@ -52,39 +52,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "aba-vias-2025",
-    name: "ABA — VIAS 2025",
-    industry: { vi: "Sự kiện & Giải thưởng", en: "Events & Awards" },
+    slug: "2phong",
+    name: "2Phong",
+    industry: { vi: "Nông nghiệp & Bán lẻ", en: "Agriculture & Retail" },
     category: "brand-growth",
     capability: "brand-growth",
-    year: "2025",
+    year: "2026",
     summary: {
-      vi: "Hệ thống nhận diện và truyền thông cho giải thưởng VIAS 2025.",
-      en: "Identity and communications system for the VIAS 2025 awards.",
+      vi: "Phát triển kênh bán lẻ B2C và hệ thống nhận diện cho thương hiệu phân bón 2Phong.",
+      en: "B2C retail channel growth and brand identity system for the 2Phong fertiliser brand.",
     },
     deliverables: {
-      vi: ["Brand strategy", "Key visual", "Bộ nhận diện sự kiện", "Nội dung truyền thông"],
-      en: ["Brand strategy", "Key visual", "Event identity system", "Communications content"],
-    },
-    image: null,
-    metrics: [],
-    hasDetailPage: false,
-    featured: true,
-  },
-  {
-    slug: "clearly",
-    name: "Clearly",
-    industry: { vi: "Thương mại điện tử", en: "E-commerce" },
-    category: "digital-products",
-    capability: "digital-products",
-    year: "2025",
-    summary: {
-      vi: "Nền tảng thương mại điện tử với trải nghiệm mua hàng được thiết kế lại.",
-      en: "E-commerce platform with a redesigned purchase experience.",
-    },
-    deliverables: {
-      vi: ["UX architecture", "Website thương mại điện tử", "Tích hợp thanh toán", "Hệ thống nội dung"],
-      en: ["UX architecture", "E-commerce website", "Payment integration", "Content system"],
+      vi: [
+        "Bộ quy chuẩn nhận diện",
+        "Chuẩn hóa kênh bán lẻ (Fanpage · TikTok · Shopee)",
+        "Sản xuất nội dung & lịch đăng",
+        "Quảng cáo & chân dung khách hàng",
+      ],
+      en: [
+        "Brand identity system",
+        "Retail channels (Fanpage · TikTok · Shopee)",
+        "Content production & calendar",
+        "Advertising & customer persona",
+      ],
     },
     image: null,
     metrics: [],
