@@ -66,28 +66,32 @@ export function ProjectVisual({
   priority?: boolean
   sizes?: string
 }) {
-  /* Real asset — framed, cover-cropped, explicit ratio, lazy unless priority */
+  /* Real asset — full-bleed cover. The real covers here are brand photos and
+     campaign stills, not website screenshots, so a browser-chrome bar would be
+     wrong; the image fills the 16:10 frame and is centre-cropped. A label chip
+     carries the project name the way the generated visual does, so framed and
+     generated thumbnails read as one system. */
   if (project.image) {
     return (
-      <div className={cn(FRAME, "bg-white", className)}>
-        {/* Presentation layer: a light browser chrome so a screenshot reads as
-            shipped work rather than a bare rectangle pasted onto white. */}
-        <div className="absolute inset-x-0 top-0 z-10 flex h-7 items-center gap-1.5 border-b border-gray-200 bg-gray-50 px-3">
-          <span className="h-2 w-2 rounded-full bg-gray-300" />
-          <span className="h-2 w-2 rounded-full bg-gray-300" />
-          <span className="h-2 w-2 rounded-full bg-gray-300" />
-          <span className="ml-2 h-2.5 flex-1 rounded-full bg-gray-200" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 top-7 overflow-hidden">
-          <Image
-            src={project.image}
-            alt={`${project.name} — ${project.summary.vi}`}
-            fill
-            priority={priority}
-            loading={priority ? undefined : "lazy"}
-            sizes={sizes}
-            className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+      <div className={cn(FRAME, "bg-gray-900", className)}>
+        <Image
+          src={project.image}
+          alt={`${project.name} — ${project.summary.vi}`}
+          fill
+          priority={priority}
+          loading={priority ? undefined : "lazy"}
+          sizes={sizes}
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
+        {/* Readability scrim so the name chip and hover text lift off the photo */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
+        />
+        <div className="absolute inset-0 flex items-end p-5 sm:p-6">
+          <span className="text-lg font-bold text-white drop-shadow-sm sm:text-xl">
+            {project.name}
+          </span>
         </div>
         <FrameAccents />
       </div>

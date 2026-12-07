@@ -7,7 +7,6 @@ import { IconTile } from "@/components/ui-kit/icon-tile"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { Instagram, Twitter, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react"
-import { PrimaryButton } from "@/components/ui-kit/button"
 import { useLanguage } from "@/lib/i18n"
 import { siteConfig, readVerified } from "@/lib/site-config"
 
@@ -183,14 +182,9 @@ export default function AnimatedFooter() {
                   </div>
                 )}
               </div>
-
-              <div className="mt-8">
-                {/* ui-kit PrimaryButton guarantees the 48px target — the old
-                    AnimatedButton collapsed to a 20px inline box. */}
-                <PrimaryButton href="/contact" className="w-full">
-                  {t.footer.startProject}
-                </PrimaryButton>
-              </div>
+              {/* The "start project" CTA that used to sit here duplicated every
+                  page's final CTA directly above the footer — removed. The
+                  contact email above is the footer's own action. */}
             </motion.div>
           </div>
         </div>

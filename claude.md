@@ -108,7 +108,7 @@ Homepage: tên + 1 câu + 3 highlight + link. `/services`: danh sách đầy đ�
 | Component | Dùng ở đâu |
 |---|---|
 | `service-visual.tsx` | 6 composition SVG riêng cho 6 nhóm dịch vụ (homepage + /services). Key theo `group.id` — **thêm nhóm mới phải thêm composition**, không sẽ render rỗng. |
-| `project-visual.tsx` | Thumbnail dự án: có ảnh thật → khung browser chrome; chưa có → visual sinh theo slug |
+| `project-visual.tsx` | Thumbnail dự án: có ảnh thật → **full-bleed cover** (`object-center`) + scrim + chip tên dự án (ảnh dự án là ảnh thương hiệu/chiến dịch, KHÔNG phải screenshot → đã bỏ khung browser chrome); chưa có → visual sinh theo slug |
 | `lac-signature.tsx` + `about-hero-visual.tsx` | **NGUYÊN LOGO** trace từ PNG (`lib/lac-path.ts`, potrace): chim 2 subpath + wordmark 12 subpath, tách 2 layer. **CHỈ VIỀN — không bao giờ tô fill** (chủ website yêu cầu: tô vào mất chất công nghệ). Chim vẽ viền đỏ trước, chữ vẽ charcoal sau. Logo đổi → trace lại, không sửa path tay. |
 | `value-workbench.tsx` | 3 giá trị = tablist 3 tab + stage canvas (creative/strategy/workflow). Đừng quay lại 3 card icon giống nhau. |
 | `project-builder.tsx` | Hệ sinh thái năng lực = chọn bài toán → module sáng theo LED rail. Mapping module theo quy trình, không phải claim kết quả. |
@@ -235,7 +235,7 @@ Lark Standard F3, org `LJKNZL57744`, admin `ujpwldb6q2it.jp.larksuite.com/admin`
 | Hotline thật | `site-config.ts` → `contact.phone` | Chưa hiện |
 | Địa chỉ thật | `site-config.ts` → `contact.address` | Chưa hiện |
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
-| Ảnh dự án | `/public/images/work/` → `projects.ts` `image` | Đang dùng visual sinh tự động |
+| Ảnh dự án | `/public/images/work/` → `projects.ts` `image` | ✅ 2Phong · Nam Hải · MJade đã có ảnh thật (cover full-bleed). Các dự án mới vẫn dùng visual sinh tự động tới khi có ảnh |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |
 | Bài viết thật | `insights.ts` | Blog ẩn khỏi nav + noindex |
 | Team thật | — | Chưa tạo (không dùng người giả) |

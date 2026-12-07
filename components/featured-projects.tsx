@@ -22,6 +22,8 @@ type Partner = { name: string; logo: string; w: number; h: number }
 const partners: Partner[] = [
   { name: "Go Camping", logo: "/images/partners/go-camping.webp", w: 440, h: 320 },
   { name: "XETV", logo: "/images/partners/xetv.webp", w: 440, h: 294 },
+  { name: "2Phong", logo: "/images/partners/2phong.webp", w: 440, h: 344 },
+  { name: "MJade", logo: "/images/partners/mjade.webp", w: 440, h: 430 },
 ]
 
 export default function FeaturedProjects() {
