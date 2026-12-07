@@ -2,29 +2,32 @@
 
 import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/i18n"
-import { projects } from "@/lib/content/projects"
 import { TextLink } from "@/components/ui-kit/button"
 import { TechLayer } from "@/components/tech/tech-layer"
 
 /**
- * Homepage "projects delivered" — a PARTNER LOGO WALL, not detail cards.
+ * Homepage partner wall — REAL partner logos only.
  *
- * Owner's direction: this section shows only the partners/clients, no project
- * detail (industry, summary, deliverables). We have no real logo image files
- * yet, so each partner is rendered as a clean text WORDMARK (honest — no
- * fabricated logo graphics). The brand portion of the name is used (the part
- * before "—"), so "ABA — VIAS 2025" reads as "ABA".
+ * Owner's direction: show the partners' real logo files (from the machine's
+ * work folder "Đối tác/"), no project detail. Only partners we actually have a
+ * logo asset for appear here — no wordmark placeholders, no invented clients.
+ * Logos were optimised to webp under /public/images/partners/.
  *
- * TO THE OWNER: drop real partner logo files into /public/images/partners/ and
- * add a `logo` path per project; swap the wordmark for <Image> when present.
- *
- * Real partners only, from lib/content/projects.ts. No invented clients.
+ * TO THE OWNER: to add a partner, drop its logo in /public/images/partners/
+ * and add an entry below (keep width/height = the file's real pixel size so the
+ * row doesn't shift while loading).
  */
+type Partner = { name: string; logo: string; w: number; h: number }
+
+const partners: Partner[] = [
+  { name: "Go Camping", logo: "/images/partners/go-camping.webp", w: 440, h: 320 },
+  { name: "XETV", logo: "/images/partners/xetv.webp", w: 440, h: 294 },
+]
+
 export default function FeaturedProjects() {
   const { t } = useLanguage()
-  const shown = projects.slice(0, 8)
 
-  if (shown.length === 0) return null
+  if (partners.length === 0) return null
 
   return (
     <section className="relative py-16 lg:py-24 bg-white">
@@ -53,31 +56,34 @@ export default function FeaturedProjects() {
           </div>
         </motion.div>
 
-        {/* Logo wall — bordered plates, monochrome wordmarks that resolve to the
-            brand accent on hover. One system, four marks. */}
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 sm:grid-cols-4">
-          {shown.map((project, index) => {
-            const brand = project.name.split("—")[0].trim()
-            return (
-              <motion.div
-                key={project.slug}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: (index % 4) * 0.08 }}
-                className="group relative flex min-h-[132px] items-center justify-center bg-white px-5 py-8 transition-colors duration-300 sm:min-h-[150px]"
-              >
-                {/* LED edge resolves on hover — same language as the cards */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-5 bottom-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-red-500 to-transparent transition-transform duration-300 group-hover:scale-x-100"
-                />
-                <span className="select-none text-center text-lg font-bold uppercase tracking-[0.12em] text-gray-400 transition-colors duration-300 group-hover:text-red-600 sm:text-xl">
-                  {brand}
-                </span>
-              </motion.div>
-            )
-          })}
+        {/* Logo wall — real partner logos in bordered plates, full colour, a
+            subtle lift and LED edge on hover. One system, honest assets. */}
+        <div className="flex flex-wrap items-stretch justify-center gap-5 sm:gap-6">
+          {partners.map((p, index) => (
+            <motion.div
+              key={p.name}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className="group relative flex min-h-[140px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white px-8 py-10 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.3)] sm:w-[300px]"
+            >
+              {/* LED edge resolves on hover — same language as the cards */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 bottom-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-red-500 to-transparent transition-transform duration-300 group-hover:scale-x-100"
+              />
+              <img
+                src={p.logo}
+                alt={`${p.name} — đối tác của VietSolve`}
+                width={p.w}
+                height={p.h}
+                loading="lazy"
+                decoding="async"
+                className="max-h-16 w-auto object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100 sm:max-h-[72px]"
+              />
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

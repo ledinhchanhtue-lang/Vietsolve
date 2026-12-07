@@ -53,8 +53,8 @@ export const translations = {
       explore: "Xem dịch vụ",
     },
     featured: {
-      eyebrow: "DỰ ÁN TIÊU BIỂU",
-      title: "Những dự án VietSolve đã thực hiện",
+      eyebrow: "ĐỐI TÁC",
+      title: "Đối tác đồng hành cùng VietSolve",
       subtitle: "Mỗi dự án là một bài toán riêng về thương hiệu, sản phẩm số và tăng trưởng.",
       viewAll: "Xem tất cả dự án",
     },
@@ -220,8 +220,8 @@ export const translations = {
       explore: "View service",
     },
     featured: {
-      eyebrow: "SELECTED WORK",
-      title: "Projects VietSolve has delivered",
+      eyebrow: "PARTNERS",
+      title: "Partners who work with VietSolve",
       subtitle: "Each project is its own problem across brand, digital products and growth.",
       viewAll: "View all projects",
     },
