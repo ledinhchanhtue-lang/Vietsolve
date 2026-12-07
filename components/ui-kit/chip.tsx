@@ -45,7 +45,7 @@ export function SelectableChip({
         "min-h-[48px] w-full justify-between px-4 py-3 text-left",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2",
         selected
-          ? "border-red-600 bg-red-50 font-semibold text-red-700 shadow-[inset_0_0_0_1px_rgba(220,38,38,0.22),0_0_14px_-4px_rgba(220,38,38,0.55)]"
+          ? "border-red-600 bg-red-50 font-semibold text-red-700 shadow-[inset_0_0_0_1px_rgb(var(--vs-red)_/_0.22),0_0_14px_-4px_rgb(var(--vs-red)_/_0.55)]"
           : "border-gray-200 bg-white text-gray-700 hover:border-red-200 hover:bg-red-50/40",
         className,
       )}

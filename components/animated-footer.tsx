@@ -220,7 +220,7 @@ export default function AnimatedFooter() {
                 href={`/services#${id}`}
                 className="group inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-semibold text-gray-400 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-gray-600 transition-all duration-200 group-hover:bg-red-500 group-hover:shadow-[0_0_6px_rgba(220,38,38,0.8)]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-gray-600 transition-all duration-200 group-hover:bg-red-500 group-hover:shadow-[0_0_6px_rgb(var(--vs-red)_/_0.8)]" />
                 {label}
               </Link>
             </span>

@@ -39,7 +39,7 @@ export default function TechBackdrop() {
           <path d="M1256 940 V 742 L 1198 684 V 470" />
         </g>
         {/* Three red junction nodes — the only saturated marks in the backdrop */}
-        <g fill="rgb(220 38 38 / 0.22)">
+        <g fill="rgb(var(--vs-red) / 0.22)">
           <circle cx="360" cy="130" r="3.5" />
           <circle cx="1100" cy="140" r="3.5" />
           <circle cx="320" cy="764" r="3.5" />

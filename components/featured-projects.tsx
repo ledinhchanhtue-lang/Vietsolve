@@ -1,32 +1,33 @@
 "use client"
 
 import { motion } from "framer-motion"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
 import { projects } from "@/lib/content/projects"
-import { ProjectVisual } from "@/components/project-visual"
 import { TextLink } from "@/components/ui-kit/button"
 import { TechLayer } from "@/components/tech/tech-layer"
 
 /**
- * Featured projects on the homepage — replaces the old ROI calculator (which
- * projected fabricated USD revenue figures).
+ * Homepage "projects delivered" — a PARTNER LOGO WALL, not detail cards.
  *
- * Real projects only, max four, from lib/content/projects.ts. No invented
- * metrics. A card links to a detail page only if one exists; otherwise it's a
- * non-interactive card — never a CTA to a 404. White theme to match the site.
+ * Owner's direction: this section shows only the partners/clients, no project
+ * detail (industry, summary, deliverables). We have no real logo image files
+ * yet, so each partner is rendered as a clean text WORDMARK (honest — no
+ * fabricated logo graphics). The brand portion of the name is used (the part
+ * before "—"), so "ABA — VIAS 2025" reads as "ABA".
+ *
+ * TO THE OWNER: drop real partner logo files into /public/images/partners/ and
+ * add a `logo` path per project; swap the wordmark for <Image> when present.
+ *
+ * Real partners only, from lib/content/projects.ts. No invented clients.
  */
 export default function FeaturedProjects() {
-  const { t, lang } = useLanguage()
-  const shown = projects.slice(0, 4)
+  const { t } = useLanguage()
+  const shown = projects.slice(0, 8)
 
   if (shown.length === 0) return null
 
   return (
     <section className="relative py-16 lg:py-24 bg-white">
-      {/* Level 1 only — the thumbnails already carry a lot of visual weight, so
-          the section behind them stays quiet. */}
       <TechLayer>
         <div className="absolute inset-0 vs-grid-1 vs-mask-center" />
       </TechLayer>
@@ -46,68 +47,34 @@ export default function FeaturedProjects() {
             <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
               {t.featured.title}
             </h2>
-            <p className="mt-4 text-lg text-gray-600 max-w-2xl">{t.featured.subtitle}</p>
           </div>
           <div className="shrink-0">
             <TextLink href="/case-studies">{t.featured.viewAll}</TextLink>
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {/* Logo wall — bordered plates, monochrome wordmarks that resolve to the
+            brand accent on hover. One system, four marks. */}
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 sm:grid-cols-4">
           {shown.map((project, index) => {
-            const featured = index === 0
-            const card = (
-              <>
-                {/* Distinct brand visual per project — same system, different look */}
-                <ProjectVisual project={project} priority={index === 0} />
-
-                <div className="mt-5">
-                  <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider">
-                    <span className="text-red-600">{project.industry[lang]}</span>
-                    {project.year && (
-                      <>
-                        <span className="text-gray-300" aria-hidden="true">•</span>
-                        <span className="text-gray-500">{project.year}</span>
-                      </>
-                    )}
-                  </div>
-                  <h3 className="mt-2 text-2xl font-bold text-gray-900 group-hover:text-red-600 transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 text-gray-600 leading-relaxed max-w-[55ch]">
-                    {project.summary[lang]}
-                  </p>
-                  {/* Dot-separated, not a third row of pills — the highlight
-                      pills already carry that shape elsewhere on the page. */}
-                  <p className="mt-4 text-sm text-gray-500">
-                    {project.deliverables[lang].slice(0, 3).join(" · ")}
-                  </p>
-                </div>
-              </>
-            )
-
+            const brand = project.name.split("—")[0].trim()
             return (
               <motion.div
                 key={project.slug}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
-                /* First project leads the section at full width; the offset
-                   plate matches the case-studies featured slot. */
-                className={featured ? "group relative md:col-span-2" : "group"}
+                transition={{ duration: 0.45, delay: (index % 4) * 0.08 }}
+                className="group relative flex min-h-[132px] items-center justify-center bg-white px-5 py-8 transition-colors duration-300 sm:min-h-[150px]"
               >
-                {featured && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -inset-4 -z-10 translate-x-3 translate-y-3 rounded-2xl border border-red-100/80 bg-gradient-to-br from-red-50/60 to-gray-50 sm:-inset-5"
-                  />
-                )}
-                {project.hasDetailPage ? (
-                  <Link href={`/case-studies/${project.slug}`}>{card}</Link>
-                ) : (
-                  card
-                )}
+                {/* LED edge resolves on hover — same language as the cards */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-5 bottom-0 h-px origin-center scale-x-0 bg-gradient-to-r from-transparent via-red-500 to-transparent transition-transform duration-300 group-hover:scale-x-100"
+                />
+                <span className="select-none text-center text-lg font-bold uppercase tracking-[0.12em] text-gray-400 transition-colors duration-300 group-hover:text-red-600 sm:text-xl">
+                  {brand}
+                </span>
               </motion.div>
             )
           })}

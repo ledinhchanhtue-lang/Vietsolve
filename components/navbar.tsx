@@ -40,7 +40,7 @@ export default function Navbar() {
     <header className="fixed top-4 left-4 right-4 z-50 mx-auto max-w-7xl">
       <nav
         className="relative bg-white/80 backdrop-blur-md border rounded-2xl shadow-lg overflow-hidden"
-        style={{ borderColor: "rgba(220, 38, 38, 0.3)" }}
+        style={{ borderColor: "rgb(var(--vs-red) / 0.3)" }}
       >
         <div className="relative z-10 px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -158,7 +158,7 @@ function LanguageToggle({ lang, toggle }: { lang: "vi" | "en"; toggle: () => voi
         aria-hidden="true"
         className={cn(
           "absolute bottom-0.5 left-0.5 top-0.5 w-10 rounded-full bg-red-600",
-          "shadow-[0_1px_5px_rgba(220,38,38,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]",
+          "shadow-[0_1px_5px_rgb(var(--vs-red)_/_0.45),inset_0_1px_0_rgba(255,255,255,0.25)]",
           "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           lang === "vi" ? "translate-x-0" : "translate-x-full",
         )}

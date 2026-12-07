@@ -74,7 +74,7 @@ export default function Hero() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-red-600 via-red-500 to-transparent shadow-[0_0_10px_rgba(220,38,38,0.55)]"
+                  className="absolute -bottom-0.5 left-0 right-0 h-[3px] rounded-full bg-gradient-to-r from-red-600 via-red-500 to-transparent shadow-[0_0_10px_rgb(var(--vs-red)_/_0.55)]"
                 />
               </span>
               {t.hero.title3 && <span className="text-gray-700"> {t.hero.title3}</span>}

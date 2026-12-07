@@ -57,7 +57,7 @@ export function IconTile({
           tone === "light"
             ? "text-gray-900 group-hover:text-red-600 hover:text-red-600"
             : "text-white/80 group-hover:text-red-300 hover:text-red-300",
-          "group-hover:drop-shadow-[0_0_7px_rgba(220,38,38,0.4)] hover:drop-shadow-[0_0_7px_rgba(220,38,38,0.4)]",
+          "group-hover:drop-shadow-[0_0_7px_rgb(var(--vs-red)_/_0.4)] hover:drop-shadow-[0_0_7px_rgb(var(--vs-red)_/_0.4)]",
         )}
       />
       {/* Corner accent — resolves on hover, same language as the card bracket */}

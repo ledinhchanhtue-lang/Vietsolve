@@ -22,8 +22,8 @@ import { TechLayer } from "@/components/tech/tech-layer"
    animating an inherited stroke-dashoffset through a shadow tree is not
    something to rely on. */
 const TRACES = [
-  { d: "M-40 168 H 372 L 436 104 H 800 L 872 176 H 1480", stroke: "rgb(220 38 38 / 0.85)", delay: "0s" },
-  { d: "M-40 552 H 300 L 372 616 H 764 L 836 548 H 1480", stroke: "rgb(220 38 38 / 0.7)", delay: "-4s" },
+  { d: "M-40 168 H 372 L 436 104 H 800 L 872 176 H 1480", stroke: "rgb(var(--vs-red) / 0.85)", delay: "0s" },
+  { d: "M-40 552 H 300 L 372 616 H 764 L 836 548 H 1480", stroke: "rgb(var(--vs-red) / 0.7)", delay: "-4s" },
   /* One cyan trace, and only one — the tech read comes from the geometry, not
      from turning the palette blue. */
   { d: "M1180 -40 V 128 L 1116 192 V 372 L 1188 444 V 740", stroke: "rgb(6 182 212 / 0.45)", delay: "-7.5s" },
@@ -111,7 +111,7 @@ export function HeroTech({ panels }: { panels?: string[] }) {
             ))}
           </g>
 
-          <g fill="rgb(220 38 38 / 0.55)">
+          <g fill="rgb(var(--vs-red) / 0.55)">
             {NODES.map((n) => (
               <circle
                 key={`${n.cx}-${n.cy}`}
@@ -159,7 +159,7 @@ export function HeroTech({ panels }: { panels?: string[] }) {
                       borderColor: i === 0 ? "rgb(254 202 202)" : "rgb(229 231 235)",
                       boxShadow:
                         i === 0
-                          ? "0 16px 30px -18px rgb(220 38 38 / 0.35), 0 4px 10px -6px rgb(15 23 42 / 0.15)"
+                          ? "0 16px 30px -18px rgb(var(--vs-red) / 0.35), 0 4px 10px -6px rgb(15 23 42 / 0.15)"
                           : "0 12px 24px -18px rgb(15 23 42 / 0.3)",
                     }}
                   >
@@ -167,7 +167,7 @@ export function HeroTech({ panels }: { panels?: string[] }) {
                       <div className="flex items-center gap-2">
                         {/* Sequence LED — lights in load order, then stays on */}
                         <span
-                          className="h-1.5 w-1.5 rounded-full bg-red-600 shadow-[0_0_5px_rgba(220,38,38,0.7)] vs-anim"
+                          className="h-1.5 w-1.5 rounded-full bg-red-600 shadow-[0_0_5px_rgb(var(--vs-red)_/_0.7)] vs-anim"
                           style={{ animation: `vs-fill-in 0.4s ease-out ${0.5 + i * 0.45}s backwards` }}
                         />
                         <span className="text-[11px] font-semibold tracking-wide text-gray-800">{label}</span>
