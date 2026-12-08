@@ -4,6 +4,7 @@ import { LedLogo } from "@/components/tech/led-logo"
 import { TechDivider } from "@/components/tech/tech-divider"
 import { TechLayer } from "@/components/tech/tech-layer"
 import { IconTile } from "@/components/ui-kit/icon-tile"
+import { PrimaryButton } from "@/components/ui-kit/button"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { Instagram, Twitter, Linkedin, Youtube, Mail, Phone, MapPin } from "lucide-react"
@@ -46,6 +47,27 @@ export default function AnimatedFooter() {
 
       {/* Main Footer Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        {/* Single site-wide CTA. The per-page final-CTA sections (homepage,
+            services, case studies, about) were removed so the invitation to get
+            in touch is made once, here, instead of as a dark band stacked on top
+            of this dark footer on every page. */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="mb-14 flex flex-col items-center gap-5 text-center lg:mb-16"
+        >
+          <h2 className="max-w-2xl text-3xl font-bold text-balance text-white lg:text-4xl">
+            {t.homeCta.title}
+          </h2>
+          <p className="max-w-xl text-gray-300 leading-relaxed">{t.homeCta.body}</p>
+          <div className="mt-2">
+            <PrimaryButton href="/contact">{t.homeCta.primary}</PrimaryButton>
+          </div>
+        </motion.div>
+        <TechDivider variant="plain" className="mb-14 lg:mb-16" />
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
           {/* Logo and Description */}
           <motion.div

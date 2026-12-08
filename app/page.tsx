@@ -7,7 +7,6 @@ import ThreePillars from "@/components/three-pillars"
 import InnovativeServices from "@/components/innovative-services"
 import FeaturedProjects from "@/components/featured-projects"
 import HowWeWork from "@/components/how-we-work"
-import HomeCta from "@/components/home-cta"
 import AnimatedFooter from "@/components/animated-footer"
 
 export const metadata: Metadata = {
@@ -21,7 +20,8 @@ export const metadata: Metadata = {
  * Homepage — white theme.
  *
  * Journey: Hero → three pillars → service ecosystem (AI/automation is one of the
- * six groups) → featured projects → process → final CTA → footer.
+ * six groups) → featured projects → process → footer (the footer carries the one
+ * site-wide final CTA).
  * The ROI calculator was removed; featured projects took its place.
  */
 export default function Home() {
@@ -42,7 +42,8 @@ export default function Home() {
           <TechDivider className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" />
           <FeaturedProjects />
           <HowWeWork />
-          <HomeCta />
+          {/* Final CTA now lives once in the footer (site-wide), not as a
+              per-page section stacked on top of it. */}
         </main>
         <AnimatedFooter />
       </div>

@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { PrimaryButton, SecondaryButton } from "@/components/ui-kit/button"
 import { AboutHeroVisual } from "@/components/about-hero-visual"
@@ -290,45 +289,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ------------- 7 · Final CTA — the one closing CTA ------------- */}
-      <section className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-br from-red-600 via-red-800 to-gray-900">
-        <TechDivider variant="plain" className="absolute inset-x-0 top-0" />
-        <TechLayer>
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,rgb(255_255_255/0.07)_0_1px,transparent_1px_11px)] vs-mask-down" />
-          {/* Mini Lạc contour in the section's own light */}
-          <svg
-            className="vs-desktop absolute -right-10 bottom-0 h-72 w-96 opacity-[0.14]"
-            viewBox="0 0 400 320"
-            fill="none"
-          >
-            <g stroke="#fff" strokeWidth="2.5" strokeLinecap="round" fill="none">
-              <path d="M118 208 C 146 164, 194 136, 252 131" />
-              <path d="M252 131 C 232 151, 207 166, 177 176" />
-              <path d="M118 208 C 138 205, 161 197, 177 176" />
-              <path d="M252 131 C 267 124, 282 120, 300 120 L 318 113" />
-              <path d="M118 208 C 101 218, 86 233, 76 253" />
-            </g>
-          </svg>
-        </TechLayer>
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <h2 className="text-4xl lg:text-6xl font-bold leading-tight text-balance">
-            Sẵn sàng đồng hành cùng VietSolve?
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-xl opacity-90">
-            Hãy để chúng tôi giúp bạn kiến tạo giá trị bền vững cho doanh nghiệp
-          </p>
-          <div className="mt-10">
-            <Link
-              href="/contact"
-              className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-white px-12 text-lg font-bold text-red-600 shadow-2xl transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-red-700"
-            >
-              Liên hệ ngay
-              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* The closing CTA section was removed — the site's one CTA now lives in
+          the footer, so it isn't repeated at the bottom of every page. The hero
+          CTA above still opens the contact page. */}
     </main>
   )
 }

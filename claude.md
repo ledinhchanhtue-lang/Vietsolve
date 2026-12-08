@@ -64,11 +64,11 @@ components/
   ui/ (shadcn)
 ```
 
-## ⚠️ About = 7 section cố định
-Hero (copy + visual 45/55) → VietSolve là ai (manifesto + 3 statement typography) → Giá trị cốt lõi (1 lần duy nhất) → **Chim Lạc signature** → Hệ sinh thái năng lực (constellation) → Đội ngũ (diagram SVG) → Final CTA. **Đừng thêm lại**: 3 intro card trùng ý, sidebar "Định vị"/"Giá trị cốt lõi" mini, danh sách 01–07. Mỗi ý đúng 1 lần.
+## ⚠️ About = 6 section cố định
+Hero (copy + visual 45/55, có CTA hero riêng) → VietSolve là ai (manifesto + 3 statement typography) → Giá trị cốt lõi (1 lần duy nhất) → **Chim Lạc signature** → Hệ sinh thái năng lực (constellation) → Đội ngũ (diagram SVG). **Final CTA đã bỏ** — CTA đóng trang nằm chung ở footer (xem mục CTA cuối trang). **Đừng thêm lại**: section Final CTA, 3 intro card trùng ý, sidebar "Định vị"/"Giá trị cốt lõi" mini, danh sách 01–07. Mỗi ý đúng 1 lần.
 
 ## ⚠️ /services = Interactive Creative Studio (hoàn thiện 22/07/2026)
-Cấu trúc CỐ ĐỊNH: Hero (copy 42% + **Creative Control Desk** 58%, 6 panel artifact lắp ráp tuần tự) → **Service Studio** → **Cross-capability Project Builder** (`services/capability-stack.tsx`) → Quy trình 3 bước → Final CTA. Section 3 trụ cột đã bỏ (trùng homepage) — 3 giá trị là 1 dòng trong hero.
+Cấu trúc CỐ ĐỊNH: Hero (copy 42% + **Creative Control Desk** 58%, 6 panel artifact lắp ráp tuần tự, có CTA hero riêng) → **Service Studio** → **Cross-capability Project Builder** (`services/capability-stack.tsx`) → Quy trình 3 bước. **Final CTA riêng đã bỏ** — CTA đóng trang nằm chung ở footer (xem mục CTA cuối trang). Section 3 trụ cột đã bỏ (trùng homepage) — 3 giá trị là 1 dòng trong hero.
 
 **Service Studio** (`components/services/service-studio.tsx` + `stages.tsx`):
 - **CHỈ MOUNT MỘT CÂY** (P0): `useIsDesktop()` hydration-safe → desktop = tab click (nav|stage|output, 3 cột), mobile/SSR = accordion. **KHÔNG bao giờ render cả hai rồi ẩn bằng CSS** (bản cũ làm vậy → mọi heading bị lặp trong DOM). Không còn scroll-jack 528vh.
@@ -82,9 +82,12 @@ Rail 6 tab · stage canvas · cột phải (Deliverables + Dự án liên quan +
 ## ⚠️ Project Builder /services = `services/capability-stack.tsx`
 5 bài toán → mỗi bài toán ráp 5 module, **mỗi module có Glyph SVG mini riêng** (không phải pill chữ) + LED rail + **output preview trực quan** riêng (brand-kit/growth-system/product/campaign-wall/automation) + CTA `?service=` đúng (5 CTA khác nhau). Đừng rút gọn về danh sách chữ.
 
-## Homepage journey (7 section)
-Hero → 3 trụ cột (Intelligent/Creative/Innovation) → Hệ sinh thái dịch vụ (6 nhóm) → Dự án tiêu biểu (4 dự án) → Quy trình (3 bước) → Final CTA → Footer.
+## Homepage journey (6 section)
+Hero → 3 trụ cột (Intelligent/Creative/Innovation) → Hệ sinh thái dịch vụ (6 nhóm) → Đối tác đồng hành (logo wall `featured-projects.tsx`) → Quy trình (3 bước) → Footer.
 **AI/Automation** là 1 trong 6 nhóm dịch vụ — không có section AI riêng, không workflow demo trên homepage.
+
+## ⚠️ CTA cuối trang = DUY NHẤT ở footer (toàn site)
+Chủ website yêu cầu gom CTA về 1 chỗ. **Đã bỏ section "Final CTA" riêng ở MỌI trang** (Trang chủ, Dịch vụ, Case Study, About) vì nó là 1 dải tối chồng ngay trên footer (cũng tối) → lặp. `components/home-cta.tsx` đã xóa. CTA đóng trang giờ nằm ở **đầu `animated-footer.tsx`** (heading `t.homeCta.title` + body + 1 nút `PrimaryButton` → `/contact`), hiện trên mọi route. **Đừng thêm lại** section CTA riêng ở bất kỳ trang nào. Hero của từng trang vẫn được giữ CTA riêng (không phải "final CTA").
 
 ## 6 nhóm dịch vụ (`lib/content/services.ts`)
 Branding & Strategy · Marketing & Growth · Media & Creative · Website & Digital Products · AI Agents & Automation · Data, SEO & Analytics.

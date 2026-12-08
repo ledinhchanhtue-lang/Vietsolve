@@ -1,8 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import Link from "next/link"
-import { Search, PenTool, Route, ArrowRight } from "lucide-react"
+import { Search, PenTool, Route } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
 import { PrimaryButton, SecondaryButton } from "@/components/ui-kit/button"
 import { IconTile } from "@/components/ui-kit/icon-tile"
@@ -161,28 +160,9 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* ============ Final CTA ============ */}
-      <section className="py-14 md:py-20 px-4">
-        <div className="mx-auto max-w-5xl">
-          <div className="group relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 via-red-700 to-gray-900 px-8 py-14 text-center text-white lg:px-16 lg:py-20">
-            <TechLayer>
-              <div className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,rgb(255_255_255/0.07)_0_1px,transparent_1px_11px)] vs-mask-down" />
-              <div className="absolute inset-0 bg-[radial-gradient(24rem_18rem_at_12%_8%,rgb(255_255_255/0.12),transparent_70%)]" />
-            </TechLayer>
-            <TechDivider variant="plain" className="absolute inset-x-8 top-0 lg:inset-x-16" />
-
-            <h2 className="relative text-3xl font-bold md:text-4xl">{t.homeCta.title}</h2>
-            <p className="relative mx-auto mt-4 max-w-2xl text-lg text-red-50/90">{t.homeCta.body}</p>
-            <Link
-              href="/contact"
-              className="relative mt-9 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-white px-8 font-semibold text-red-700 transition-colors hover:bg-gray-100"
-            >
-              {t.homeCta.primary}
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* The final CTA section was removed — the site's one CTA now lives in the
+          footer, so it is not repeated at the bottom of every page. The hero CTA
+          above still opens the contact page. */}
     </main>
   )
 }
