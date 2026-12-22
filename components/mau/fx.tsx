@@ -4,7 +4,6 @@ import Link from "next/link"
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -19,6 +18,13 @@ import { nav, partners } from "./content"
 import "./mau.css"
 
 const OUT = [0.2, 0.8, 0.2, 1] as const
+
+/** Reduced motion, read after mount so the server and first client render agree. */
+export function useCalm() {
+  const [calm, setCalm] = useState(false)
+  useEffect(() => setCalm(matchMedia("(prefers-reduced-motion: reduce)").matches), [])
+  return calm
+}
 
 /** Inertial scrolling, so pinned sections glide on a mouse wheel. */
 export function useSmoothScroll(ready = true) {
@@ -282,7 +288,7 @@ function Word({
 /** A sentence that lights up word by word with the scroll. "|" places a lit capsule. */
 export function WordReveal({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null)
-  const still = useReducedMotion()
+  const still = useCalm()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 88%", "end 42%"] })
   const words = text.split(" ")
   return (
@@ -328,7 +334,7 @@ export function SlideLines({
   )
 }
 function SlideLine({ p, from, children }: { p: MotionValue<number>; from: number; children: ReactNode }) {
-  const still = useReducedMotion()
+  const still = useCalm()
   const x = useTransform(p, [0, 1], [`${from}vw`, "0vw"])
   const opacity = useTransform(p, [0, 0.7], [0, 1])
   return (

@@ -134,6 +134,25 @@ Chủ website yêu cầu bỏ video nền ("nhìn xấu quá") và lấy logo l�
 - 1 vòng rAF, dừng khi ra khỏi màn hình, không chạy ở reduced-motion. Test trong Browser pane đang ẩn thì rAF đứng yên → không phải lỗi.
 - **Đừng thêm lại** video nền, 4 bảng "Interface demo", hay circuit trace vào hero: chúng tranh chỗ với chim.
 
+## 🧪 3 mẫu trang chủ đang chờ chủ website chọn (22/12/2026)
+Chủ website chê trang chủ hiện tại ("ko đẹp, chưa oke") và muốn xem mẫu trên localhost trước: hiện đại như mgagency.vn, **chỉ lấy effect của MG** (không lấy nội dung, không lấy font Inter Tight), giữ màu VietSolve, nhân vật chính là **chim sắt công nghệ**. Chưa deploy, chưa gắn tên miền.
+
+| Route | Mẫu | Ý chính | Font |
+|---|---|---|---|
+| `/mau` | Trang so sánh 3 mẫu | noindex, không link từ site | |
+| `/mau/1` | Đêm thép | Hero đen đỏ, chim lao tới, logo mở thành cổng vào trang trắng | Saira + Be Vietnam Pro |
+| `/mau/2` | Tháo lắp | Nền trắng, chim tự ráp rồi tháo từng bộ phận = 6 nhóm dịch vụ | Archivo |
+| `/mau/3` | Áp phích đỏ | Nền đỏ, chim toàn thép, chữ lớn, dịch vụ xếp chồng | Big Shoulders + Be Vietnam Pro |
+| `/mau/chim` | Bàn thử chim | `?tone=dark (hoặc light, red)&chrome=1&ry=&rx=&flap=&explode=&size=` | |
+
+- **Chim 3D** `components/mau/bird/`: three.js, hình khối và texture sinh bằng code (không có file model). `stage.tsx` là canvas cố định, chim bay giữa các `cues` theo cuộn trang. Trục: +X cánh phải, +Y lên, +Z mỏ.
+- Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng (từng để đỏ → chim đỏ lòm).
+- Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
+- `fx.tsx`: bộ effect dùng chung. Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
+- Không đặt `clip-path` che 100% lên chính phần tử có `whileInView`: nó không bao giờ được tính là đã vào màn hình.
+- Mẫu chưa có: menu mobile, bản tiếng Anh. Làm khi đã chọn mẫu.
+- **Chọn xong:** áp style cho toàn site, xóa `app/mau`, 2 mẫu còn lại, `public/images/mau`, rồi cập nhật lại các mục theme/hero/font ở file này.
+
 ## ⚠️ Chuyển động theo cuộn trang
 - `ui-kit/section-heading.tsx`: tiêu đề section homepage (eyebrow có chim `LacMark` + chữ trượt lên từng dòng, dòng cuối đỏ). Nội dung lấy từ `titleLines: [...]` trong i18n.
 - `how-we-work.tsx`: đường nối chạy theo cuộn, chim bay ở đầu đường, bước nào tới thì sáng. Mobile là ray dọc. Không ghim trang.

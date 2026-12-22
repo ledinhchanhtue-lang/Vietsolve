@@ -5,7 +5,6 @@ import Link from "next/link"
 import {
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue,
@@ -30,6 +29,7 @@ import {
   Streaks,
   TopBar,
   WordReveal,
+  useCalm,
   useSmoothScroll,
 } from "./fx"
 
@@ -216,7 +216,7 @@ const giant = {
 export default function SampleOne() {
   const [open, setOpen] = useState(false)
   useSmoothScroll(open)
-  const calm = useReducedMotion()
+  const calm = useCalm()
 
   const top = useRef<HTMLElement>(null)
   const { scrollY } = useScroll()

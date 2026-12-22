@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
+import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState, type ReactNode } from "react"
 import type { Cue, Shot } from "./bird/stage"
 import { cta, intro, services, steps, type Service } from "./content"
@@ -15,6 +15,7 @@ import {
   SampleSwitch,
   TopBar,
   WordReveal,
+  useCalm,
   useSmoothScroll,
 } from "./fx"
 
@@ -224,19 +225,23 @@ const looks = [
 /** A full-height sheet. It shrinks back as the next one slides over it. */
 function Sheet({ s, i }: { s: Service; i: number }) {
   const ref = useRef<HTMLDivElement>(null)
-  const still = useReducedMotion()
+  const still = useCalm()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9])
+  // Once the next sheet covers it completely there is nothing left to draw.
+  const visibility = useTransform(scrollYProgress, (v) => (v >= 1 ? "hidden" : "visible"))
   const enter = useScroll({ target: ref, offset: ["start end", "start start"] }).scrollYProgress
   const drift = useTransform(enter, [0, 1], ["-10%", "0%"])
   const look = looks[i % 3]
   return (
     <div ref={ref} data-tone={look.tone} className="sticky top-0 z-20 h-screen min-h-[600px]">
       <motion.article
-        className="relative grid h-full overflow-hidden rounded-t-[28px] shadow-[0_-18px_50px_rgba(0,0,0,.18)] lg:grid-cols-[7fr_5fr]"
+        className="relative grid h-full overflow-hidden rounded-t-[28px] shadow-[0_-6px_24px_rgba(0,0,0,.16)] lg:grid-cols-[7fr_5fr]"
         style={{
           background: look.background,
           color: look.color,
+          visibility,
+          willChange: "transform",
           scale: still ? 1 : scale,
           transformOrigin: "50% 0%",
         }}
@@ -282,7 +287,7 @@ function Sheet({ s, i }: { s: Service; i: number }) {
 /** Step name slides across as wide type; the number is the real order of work. */
 function StepRow({ n, name, children }: { n: number; name: string; children: ReactNode }) {
   const ref = useRef<HTMLLIElement>(null)
-  const still = useReducedMotion()
+  const still = useCalm()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 72%"] })
   const x = useTransform(scrollYProgress, [0, 1], [n % 2 ? "-30%" : "30%", "0%"])
   return (

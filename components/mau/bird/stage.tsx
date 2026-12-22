@@ -230,10 +230,15 @@ export default function BirdStage({
         Math.abs(cur.x) * (VIEW / 2) * camera.aspect - reach * 1.4 > (VIEW / 2) * camera.aspect ||
         cur.size < 0.02
       if (gone) {
-        if (!hidden) renderer.clear()
+        if (!hidden) {
+          renderer.clear()
+          // An empty canvas still costs a full-screen blend; take it out.
+          renderer.domElement.style.visibility = "hidden"
+        }
         hidden = true
         return
       }
+      if (hidden) renderer.domElement.style.visibility = "visible"
       hidden = false
 
       const k = 1 - Math.exp(-dt * 4)
