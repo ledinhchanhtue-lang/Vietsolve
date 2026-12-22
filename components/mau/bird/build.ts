@@ -3,7 +3,7 @@ import {
   armGeometry,
   bladeGeometry,
   doubleBlade,
-  hull,
+  hulls,
   innerHullGeometry,
   loftGeometry,
   plateGeometry,
@@ -40,11 +40,14 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x))
 
 export function buildBird(livery: Livery = "brand", coreGain = 1) {
   const mat = createMaterials(livery)
+  const lac = livery === "lac"
+  const hull = hulls[livery]
   const rnd = seeded(4242)
   const root = new THREE.Group()
   const parts: Part[] = []
   const feathers: Feather[] = []
   const anchors = {} as Record<AnchorName, THREE.Object3D>
+  const spins: THREE.Object3D[] = []
   const glows: Array<{ sprite: THREE.Sprite; size: number }> = []
 
   const add = (parent: THREE.Object3D, geometry: THREE.BufferGeometry, material: THREE.Material) => {
@@ -73,7 +76,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
   }
 
   /* Glow: added light only, so it also works on a transparent canvas. */
-  const glowMap = glowTexture()
+  const glowMap = glowTexture(livery)
   const glow = (parent: THREE.Object3D, at: [number, number, number], size: number) => {
     const sprite = new THREE.Sprite(
       new THREE.SpriteMaterial({
@@ -94,7 +97,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
   }
 
   /* ── Body ─────────────────────────────────────────────────────────────── */
-  const inner = add(root, innerHullGeometry(), mat.inner)
+  const inner = add(root, innerHullGeometry(hull), mat.inner)
   inner.castShadow = false
 
   const P = Math.PI
@@ -127,14 +130,14 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
     const front = i >= 2
     const segs: Array<[number, number, THREE.Material]> = [
       [-0.5, 0.5, mat.dark],
-      [0.5, 1.45, mat.steel],
-      [-1.45, -0.5, mat.steel],
+      [0.5, 1.45, mat.plate],
+      [-1.45, -0.5, mat.plate],
       [1.45, P - 0.62, i >= 4 ? mat.enamel : i % 2 ? mat.dark : mat.steel],
       [-(P - 0.62), -1.45, i >= 4 ? mat.enamel : i % 2 ? mat.dark : mat.steel],
       [P - 0.62, P + 0.62, front ? mat.enamel : mat.steel],
     ]
     for (const [a0, a1, m] of segs) {
-      const { geometry, center, normal } = plateGeometry(t0, t1, a0, a1, { chevron: 0.028 })
+      const { geometry, center, normal } = plateGeometry(hull, t0, t1, a0, a1, { chevron: 0.028 })
       const mesh = add(root, geometry, m)
       mesh.position.copy(center)
       part(mesh, normal.clone().add(new THREE.Vector3(0, 0, (i - 3) * 0.16)), 0.62)
@@ -150,7 +153,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
       [-2.2, -0.75, mat.steel],
       [2.2, 2 * P - 2.2, i % 2 ? mat.dark : mat.steel],
     ] as Array<[number, number, THREE.Material]>) {
-      const { geometry, center, normal } = plateGeometry(t0, t1, a0, a1, {
+      const { geometry, center, normal } = plateGeometry(hull, t0, t1, a0, a1, {
         th: 0.018,
         gap: 0.007,
         lift: 0.012,
@@ -211,23 +214,30 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
   )
   part(skull, new THREE.Vector3(0, 1, 0.3), 0.3, 0.05)
 
-  const beak = add(
-    head,
-    loftGeometry([
-      ring(0.185, 0.068, 0.05, -0.008, 0.4),
-      ring(0.3, 0.043, 0.036, -0.004, 0.35),
-      ring(0.58, 0.022, 0.02, -0.006, 0.3),
-      ring(0.94, 0.003, 0.004, -0.03, 0.3),
-    ]),
-    mat.steel,
-  )
+  const beakRings = lac
+    ? [
+        ring(0.185, 0.062, 0.05, -0.008, 0.4),
+        // One long, slightly hooked curve
+        ...Array.from({ length: 9 }, (_, i) => {
+          const u = i / 8
+          const r = 0.043 * Math.pow(1 - u, 0.8) + 0.003
+          return ring(0.34 + 1.04 * u, r, r * 0.88, 0.004 + 0.03 * u - 0.1 * u * u * u, 0.34)
+        }),
+      ]
+    : [
+        ring(0.185, 0.068, 0.05, -0.008, 0.4),
+        ring(0.3, 0.043, 0.036, -0.004, 0.35),
+        ring(0.58, 0.022, 0.02, -0.006, 0.3),
+        ring(0.94, 0.003, 0.004, -0.03, 0.3),
+      ]
+  const beak = add(head, loftGeometry(beakRings), mat.steel)
   part(beak, new THREE.Vector3(0, 0.25, 1), 0.42, 0.02)
   const jaw = add(
     head,
     loftGeometry([
       ring(0.18, 0.052, 0.022, -0.062, 0.5),
       ring(0.32, 0.03, 0.014, -0.05, 0.4),
-      ring(0.76, 0.004, 0.004, -0.036, 0.3),
+      ring(lac ? 1.12 : 0.76, 0.004, 0.004, lac ? -0.045 : -0.036, 0.3),
     ]),
     mat.dark,
   )
@@ -259,22 +269,35 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
   anchor("eye", head, [-0.13, 0.012, 0.055])
 
   // Crest: the swept blades every Lạc bird carries
-  ;[
-    [0.62, 0.1, 0.34, 0],
-    [0.5, 0.085, 0.16, 0.045],
-    [0.5, 0.085, 0.16, -0.045],
-    [0.36, 0.07, 0.02, 0.07],
-    [0.36, 0.07, 0.02, -0.07],
-  ].forEach(([len, w, lift, x], i) => {
+  const crest = lac
+    ? [
+        [1.36, 0.17, 0.6, 0],
+        [1.24, 0.16, 0.42, 0.04],
+        [1.24, 0.16, 0.42, -0.04],
+        [1.02, 0.14, 0.24, 0.065],
+        [1.02, 0.14, 0.24, -0.065],
+        [0.74, 0.12, 0.06, 0.085],
+        [0.74, 0.12, 0.06, -0.085],
+      ]
+    : [
+        [0.62, 0.1, 0.34, 0],
+        [0.5, 0.085, 0.16, 0.045],
+        [0.5, 0.085, 0.16, -0.045],
+        [0.36, 0.07, 0.02, 0.07],
+        [0.36, 0.07, 0.02, -0.07],
+      ]
+  crest.forEach(([len, w, lift, x], i) => {
     const pivot = new THREE.Group()
     pivot.position.set(x, 0.1 - i * 0.012, -0.1)
     // +X along the blade → point it backwards, then roll it on edge.
     pivot.rotation.set(0, P / 2, 0)
     const blade = add(
       pivot,
-      bladeGeometry({ len, width: w, thick: 0.014, droop: -0.18, sweep: 0 }),
-      i % 2 ? mat.covert[0] : mat.flight[0],
+      bladeGeometry({ len, width: w, thick: 0.014, droop: lac ? 0 : -0.18, sweep: lac ? 0.16 : 0 }),
+      lac ? mat.flight[i % 3] : i % 2 ? mat.covert[0] : mat.flight[0],
     )
+    // Roll first, then lift: the plume rises in the plane of the head.
+    if (lac) blade.rotation.order = "ZXY"
     blade.rotation.set(P / 2 + (x ? Math.sign(x) * 0.5 : 0), 0, 0)
     blade.rotation.z = lift
     head.add(pivot)
@@ -283,23 +306,25 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
 
   /* ── Tail ─────────────────────────────────────────────────────────────── */
   const tail = new THREE.Group()
-  tail.position.set(0, -0.34, -1.07)
+  const root0 = hull(0, 0).c
+  tail.position.set(0, root0.y, root0.z + 0.05)
   tail.rotation.x = -0.2
   root.add(tail)
-  const N_TAIL = 9
+  const N_TAIL = lac ? 11 : 9
   for (let i = 0; i < N_TAIL; i++) {
     const k = i / (N_TAIL - 1) - 0.5
     const pivot = new THREE.Group()
-    pivot.position.set(k * 0.12, 0.012 * (4 - Math.abs(i - 4)), 0)
+    pivot.position.set(k * 0.12, 0.012 * ((N_TAIL - 1) / 2 - Math.abs(i - (N_TAIL - 1) / 2)), 0)
     tail.add(pivot)
-    const len = 1.95 - Math.abs(k) * 0.95
+    const len = lac ? 2.7 - Math.abs(k) * 2.1 : 1.95 - Math.abs(k) * 0.95
     const blade = add(
       pivot,
       bladeGeometry({ len, width: 0.165, droop: 0.1, sweep: k > 0 ? 0.04 : -0.04 }),
       mat.flight[i % 3],
     )
-    blade.rotation.x = k * 0.7
-    feathers.push({ mesh: pivot, open: P / 2 - k * 1.25, closed: P / 2 - k * 0.3 })
+    // Outer feathers of the long tail stand on edge, so it reads from the side.
+    blade.rotation.x = k * (lac ? 2.3 : 0.7)
+    feathers.push({ mesh: pivot, open: P / 2 - k * (lac ? 0.95 : 1.25), closed: P / 2 - k * 0.3 })
     part(blade, new THREE.Vector3(1, 0, 0), 0.7, Math.abs(k) * 0.3)
     if (i % 2 === 0) {
       const cover = add(
@@ -308,7 +333,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
         mat.steelFeather,
       )
       cover.position.y = 0.035
-      cover.rotation.x = k * 0.7
+      cover.rotation.x = k * (lac ? 2.3 : 0.7)
       part(cover, new THREE.Vector3(0.5, 1, 0), 0.35)
     }
   }
@@ -325,9 +350,9 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
     const shoulder = new THREE.Group()
     shoulder.position.set(0.25, 0.14, 0.24)
     mirror.add(shoulder)
-    const E = V(0.62, 0, -0.12)
-    const Wr = V(0.72, 0, 0.24)
-    const T = V(0.62, 0, -0.1)
+    const E = lac ? V(0.66, 0, -0.14) : V(0.62, 0, -0.12)
+    const Wr = lac ? V(0.84, 0, 0.3) : V(0.72, 0, 0.24)
+    const T = lac ? V(0.68, 0, -0.14) : V(0.62, 0, -0.1)
     const elbow = new THREE.Group()
     elbow.position.copy(E)
     shoulder.add(elbow)
@@ -402,9 +427,15 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
         })
       }
     }
-    run(shoulder, E, 4, [0.18, 0.92], [1.66, 1.5], [0.78, 0.92])
-    run(elbow, Wr, 5, [0.1, 0.9], [1.46, 1.2], [0.98, 1.16])
-    run(wrist, T, 8, [0.04, 1], [1.1, 0.1], [1.26, 1.62], 0.92)
+    if (lac) {
+      run(shoulder, E, 5, [0.14, 0.94], [1.72, 1.54], [0.84, 1.04])
+      run(elbow, Wr, 6, [0.08, 0.92], [1.5, 1.22], [1.1, 1.4])
+      run(wrist, T, 9, [0.03, 1], [1.13, 0.08], [1.5, 2.12], 0.92)
+    } else {
+      run(shoulder, E, 4, [0.18, 0.92], [1.66, 1.5], [0.78, 0.92])
+      run(elbow, Wr, 5, [0.1, 0.9], [1.46, 1.2], [0.98, 1.16])
+      run(wrist, T, 8, [0.04, 1], [1.1, 0.1], [1.26, 1.62], 0.92)
+    }
 
     specs.forEach((f, i) => {
       const pivot = new THREE.Group()
@@ -419,7 +450,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
         bladeGeometry({
           len: f.len,
           width: primary ? 0.17 : 0.185,
-          droop: primary ? -0.09 : 0.03,
+          droop: primary ? (lac ? -0.15 : -0.09) : 0.03,
           sweep: 0.07,
         }),
         mat.flight[i % 3],
@@ -429,7 +460,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
 
       const covert = add(
         pivot,
-        doubleBlade({ len: f.len * 0.54, width: 0.18, droop: 0, sweep: 0.05 }, 0.034),
+        doubleBlade({ len: f.len * (lac ? 0.6 : 0.54), width: 0.18, droop: 0, sweep: 0.05 }, 0.034),
         mat.covert[i % 2],
       )
       covert.rotation.x = -0.16
@@ -445,6 +476,27 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
 
       feathers.push({ mesh: pivot, open: f.open, closed: f.open * 0.35 + 1.62 * 0.65 })
     })
+
+    // Bronze-drum engine on the shoulder: the sun turns inside its rings.
+    if (mat.drum) {
+      const drum = new THREE.Group()
+      drum.position.set(0.352, -0.04, 0.1)
+      drum.rotation.set(0, P / 2 + 0.06, 0)
+      mirror.add(drum)
+      const face = add(drum, new THREE.CircleGeometry(0.3, 56), mat.drum)
+      face.position.z = 0.03
+      spins.push(face)
+      const well = add(drum, new THREE.CylinderGeometry(0.325, 0.24, 0.16, 40), mat.dark)
+      well.rotation.x = P / 2
+      well.position.z = -0.055
+      for (const [r, w] of [
+        [0.318, 0.022],
+        [0.211, 0.008],
+      ])
+        add(drum, new THREE.TorusGeometry(r, w, 10, 56), mat.steel).position.z = 0.034
+      part(drum, V(1, -0.3, 0.2), 0.5, 0.05)
+      glow(drum, [0, 0, 0.09], 0.42)
+    }
 
     if (side === 1) {
       anchor("wing", elbow, [0.4, 0.1, -0.35])
@@ -477,6 +529,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
         p.rest.z + p.turn.z * e * 0.35,
       )
     }
+    for (const o of spins) o.rotation.z = t * 0.3
     core.rotation.set(t * 0.5, t * 0.7, 0)
     const beat = 1 + Math.sin(t * 2.4) * 0.12
     for (const { sprite, size } of glows) {
@@ -500,6 +553,8 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
     for (const m of [
       ...lit,
       mat.steelFeather,
+      ...(mat.drum ? [mat.drum] : []),
+      mat.plate,
       mat.steel,
       mat.dark,
       mat.inner,

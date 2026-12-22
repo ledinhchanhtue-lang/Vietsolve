@@ -40,7 +40,7 @@ export default function Bench() {
     <div id="bench" style={{ background: bg, height: "100vh" }}>
       <BirdStage
         tone={tone}
-        livery={q.has("chrome") ? "chrome" : "brand"}
+        livery={q.has("lac") ? "lac" : "brand"}
         intro={q.has("intro")}
         cues={[{ el: "#bench", at: 0, shot }]}
       />

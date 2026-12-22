@@ -21,8 +21,8 @@ import {
 
 const BirdStage = dynamic(() => import("./bird/stage"), { ssr: false })
 
-/* Sample 3 — "Áp phích đỏ". One poster in the brand red, a chrome bird at full
-   wingspan, type as large as the wall. The services stack up like sheets. */
+/* Sample 3 — "Áp phích đỏ". One poster in the brand red, the engraved Lạc bird in
+   flight, type as large as the wall. The services stack up like sheets. */
 
 const base: Shot = {
   x: 0,
@@ -37,46 +37,47 @@ const base: Shot = {
   power: 1,
   beat: 1,
 }
+/* The bird always flies in three-quarter view, beak to the right. */
 const cues: Cue[] = [
   {
     el: "#top",
     at: 0,
-    shot: { ...base, y: -0.14, size: 1.36, rx: -0.95, flap: 0.5 },
-    mobile: { y: 0.02, size: 0.56 },
+    shot: { ...base, x: -0.1, y: 0.02, size: 1.12, rx: 0.08, ry: 0.98, rz: 0.2, flap: 0.38, beat: 0.6 },
+    mobile: { x: 0.02, y: -0.1, size: 0.54 },
   },
   {
     el: "#top",
-    at: 0.3,
-    shot: { ...base, y: 0.05, size: 1.6, rx: -0.7, flap: 0.7 },
-    mobile: { y: 0.1, size: 0.62 },
+    at: 0.35,
+    shot: { ...base, x: 0.06, y: 0.12, size: 1.5, rx: 0.16, ry: 1.12, rz: 0.24, flap: 0.3 },
+    mobile: { x: 0.04, y: 0.16, size: 0.62 },
   },
   {
     el: "#top",
     at: 1,
     view: 0.9,
-    shot: { ...base, y: 1.5, size: 2.1, rx: -1.2, flap: -0.1 },
+    shot: { ...base, x: 0.9, y: 1.7, size: 1.9, rx: 0.1, ry: 1.2, rz: 0.5, flap: 0.75 },
     mobile: { size: 0.9 },
   },
-  { el: "#gioi-thieu", at: 0.3, view: 0.5, shot: { ...base, y: 2.9, size: 1.2, rx: -1.2, flap: 0 } },
+  { el: "#gioi-thieu", at: 0.3, view: 0.5, shot: { ...base, x: 1.4, y: 2.9, size: 1.2, ry: 1.2, rz: 0.5 } },
   {
     el: "#lien-he",
     at: 0,
     view: 0.9,
-    shot: { ...base, y: -2.4, size: 1.3, rx: -1.1, flap: 0.8 },
+    shot: { ...base, x: -1.3, y: -2, size: 1.2, rx: 0.1, ry: 1, rz: 0.4, flap: 0.8 },
     mobile: { size: 0.6 },
   },
   {
     el: "#lien-he",
     at: 0.5,
     view: 0.5,
-    shot: { ...base, y: -0.16, size: 1.3, rx: -0.95, flap: 0.46 },
-    mobile: { y: 0.12, size: 0.56 },
+    shot: { ...base, x: -0.02, y: -0.16, size: 1.12, rx: 0.12, ry: 1.02, rz: 0.16, flap: 0.46, beat: 0.8 },
+    mobile: { x: 0.02, y: 0.1, size: 0.54 },
   },
   {
     el: "#lien-he",
     at: 1,
     view: 0.3,
-    shot: { ...base, y: 2.6, size: 1.3, rx: -1.2, flap: 0.8 },
+    shot: { ...base, x: 1.1, y: 2.4, size: 1.3, rx: 0.1, ry: 1.2, rz: 0.5, flap: 0.8 },
     mobile: { size: 0.6 },
   },
 ]
@@ -111,7 +112,7 @@ export default function SampleThree() {
       <SampleSwitch at={3} />
       <BirdStage
         tone="red"
-        livery="chrome"
+        livery="lac"
         cues={cues}
         play={open}
         onReady={() => setReady(true)}
@@ -129,12 +130,19 @@ export default function SampleThree() {
           <h1 className="sr-only">Đưa doanh nghiệp Việt cất cánh</h1>
           <motion.p
             aria-hidden="true"
-            className="absolute inset-x-0 top-[10.5vh] overflow-hidden text-center"
-            style={{ ...poster, y: up, fontSize: "min(11.6vw, 21vh)", lineHeight: 1.18 }}
+            className="absolute inset-x-0 top-[11vh] z-20 text-center lg:inset-x-auto lg:right-[4.6vw] lg:top-[34vh] lg:text-left"
+            style={{ ...poster, y: up, lineHeight: 1.16 }}
           >
-            <motion.span className="block" {...line(0.3)}>
-              Doanh nghiệp Việt
-            </motion.span>
+            {["Doanh nghiệp", "Việt"].map((l, i) => (
+              <span
+                key={l}
+                className="block overflow-hidden text-[17.5vw] lg:text-[min(6.7vw,12vh)] lg:leading-[1.12]"
+              >
+                <motion.span className="block" {...line(0.3 + i * 0.07)}>
+                  {l}
+                </motion.span>
+              </span>
+            ))}
           </motion.p>
           <motion.p
             aria-hidden="true"
@@ -148,10 +156,7 @@ export default function SampleThree() {
             }}
           >
             <motion.span className="block" {...line(0.42)}>
-              {/* The gap leaves room for the body of the bird */}
-              Cất
-              <span className="inline-block w-[0.34em]" />
-              cánh
+              Cất cánh
             </motion.span>
           </motion.p>
         </section>
@@ -207,7 +212,7 @@ export default function SampleThree() {
         {/* ── Contact ── */}
         <section id="lien-he" data-tone="red" className="relative overflow-hidden bg-[var(--red)] text-white">
           <div className="flex min-h-screen flex-col justify-between pb-20 pt-28 text-center">
-            <h2 className="px-4 text-[min(12.4vw,22vh)]" style={poster}>
+            <h2 className="relative z-20 px-4 text-[min(12.4vw,22vh)]" style={poster}>
               Bạn có bài toán?
             </h2>
             <div className="m-wrap relative z-20 flex flex-col items-center gap-7 lg:flex-row lg:items-end lg:justify-between lg:text-left">

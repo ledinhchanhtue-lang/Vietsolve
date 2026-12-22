@@ -51,15 +51,132 @@ function brushed(seed: number) {
 }
 
 type FeatherStyle = "flight" | "covert" | "steel"
-/** brand = red enamel and steel. chrome = steel throughout, for red backgrounds. */
-export type Livery = "brand" | "chrome"
+/** brand = red enamel and steel (vietsolve.com). lac = black and silver steel
+    engraved with Đông Sơn drum patterns (vietsolve.vn, on red). */
+export type Livery = "brand" | "lac"
+
+/**
+ * One band of a bronze drum: two rules, a saw-tooth row, circles with a dot
+ * joined by tangents, and ladder hatching. x runs from x0 to x1, y grows down.
+ */
+function drumBand(c: CanvasRenderingContext2D, x0: number, x1: number, y: number, h: number, ink: string) {
+  const w = x1 - x0
+  c.strokeStyle = c.fillStyle = ink
+  c.lineWidth = Math.max(2.5, h * 0.035)
+  const rule = (v: number) => {
+    c.beginPath()
+    c.moveTo(x0, y + h * v)
+    c.lineTo(x1, y + h * v)
+    c.stroke()
+  }
+  ;[0, 0.3, 0.76, 1].forEach(rule)
+  const teeth = Math.max(3, Math.round(w / (h * 0.24)))
+  c.beginPath()
+  for (let i = 0; i < teeth; i++) {
+    const a = x0 + (w * i) / teeth
+    const b = x0 + (w * (i + 1)) / teeth
+    c.moveTo(a, y + h * 0.28)
+    c.lineTo((a + b) / 2, y + h * 0.05)
+    c.lineTo(b, y + h * 0.28)
+  }
+  c.fill()
+  const n = Math.max(2, Math.round(w / (h * 0.5)))
+  const r = h * 0.15
+  const at = (i: number) => x0 + (w * (i + 0.5)) / n
+  for (let i = -1; i <= n; i++) {
+    c.beginPath()
+    c.arc(at(i), y + h * 0.53, r, 0, Math.PI * 2)
+    c.stroke()
+    c.beginPath()
+    c.arc(at(i), y + h * 0.53, r * 0.36, 0, Math.PI * 2)
+    c.fill()
+    c.beginPath()
+    c.moveTo(at(i), y + h * 0.53 - r)
+    c.lineTo(at(i + 1), y + h * 0.53 + r)
+    c.stroke()
+  }
+  const bars = Math.round(w / (h * 0.11))
+  for (let i = 0; i <= bars; i++) {
+    c.beginPath()
+    c.moveTo(x0 + (w * i) / bars, y + h * 0.78)
+    c.lineTo(x0 + (w * i) / bars, y + h * 0.98)
+    c.stroke()
+  }
+}
+
+/** The face of the drum: a 14-ray sun, lit, inside engraved rings. */
+function drumFace() {
+  const S = 512
+  const [colorEl, c] = canvas(S, S)
+  const [ormEl, m] = canvas(S, S)
+  const [glowEl, g] = canvas(S, S)
+  const P2 = Math.PI * 2
+  c.fillStyle = "#c3c8ce"
+  c.fillRect(0, 0, S, S)
+  m.fillStyle = "rgb(0,86,215)"
+  m.fillRect(0, 0, S, S)
+  g.fillStyle = "#000"
+  g.fillRect(0, 0, S, S)
+  for (const x of [c, m, g]) x.translate(S / 2, S / 2)
+  c.fillStyle = "#17181b"
+  c.beginPath()
+  c.arc(0, 0, S * 0.27, 0, P2)
+  c.fill()
+  const star = (x: CanvasRenderingContext2D, fill: string) => {
+    x.fillStyle = fill
+    x.beginPath()
+    for (let i = 0; i < 28; i++) {
+      const r = i % 2 ? S * 0.085 : S * 0.25
+      x.lineTo(Math.cos((i / 28) * P2) * r, Math.sin((i / 28) * P2) * r)
+    }
+    x.closePath()
+    x.fill()
+  }
+  star(c, "#ffffff")
+  star(g, "#ffffff")
+  c.strokeStyle = c.fillStyle = "#1b1c20"
+  c.lineWidth = 5
+  for (const r of [0.29, 0.335, 0.42, 0.475]) {
+    c.beginPath()
+    c.arc(0, 0, S * r, 0, P2)
+    c.stroke()
+  }
+  for (let i = 0; i < 22; i++) {
+    c.save()
+    c.rotate((i / 22) * P2)
+    c.beginPath()
+    c.arc(S * 0.378, 0, S * 0.024, 0, P2)
+    c.stroke()
+    c.beginPath()
+    c.arc(S * 0.378, 0, S * 0.008, 0, P2)
+    c.fill()
+    c.restore()
+  }
+  for (let i = 0; i < 60; i++) {
+    c.save()
+    c.rotate((i / 60) * P2)
+    c.fillRect(S * 0.42, -2, S * 0.055, 4)
+    c.fillRect(S * 0.29, -2, S * 0.045, 4)
+    c.restore()
+  }
+  return { map: texture(colorEl, true), orm: texture(ormEl, false), glow: texture(glowEl, true) }
+}
+
+/** Engraving for one body plate: a drum band along each edge, bare steel between. */
+function plateMap() {
+  const [el, c] = canvas(512, 256)
+  c.fillStyle = "#ffffff"
+  c.fillRect(0, 0, 512, 256)
+  drumBand(c, 34, 478, 62, 128, "#2a2c31")
+  return texture(el, true)
+}
 
 /**
  * One feather: enamel field, steel leading edge, steel tip cut on a diagonal,
  * and circuit traces that light up. v = 0 root … v = 1 tip (top of the canvas).
  */
 function featherMaps(seed: number, style: FeatherStyle, livery: Livery) {
-  const chrome = livery === "chrome"
+  const lac = livery === "lac"
   const W = 256
   const H = 1024
   const r = seeded(seed)
@@ -75,10 +192,19 @@ function featherMaps(seed: number, style: FeatherStyle, livery: Livery) {
   const SEAM = "rgb(0,170,120)"
 
   const field = c.createLinearGradient(0, H, 0, 0)
-  if (chrome && style !== "steel") {
-    field.addColorStop(0, "#23262b")
-    field.addColorStop(0.5, style === "covert" ? "#5b6067" : "#83888f")
-    field.addColorStop(1, "#b9bec4")
+  if (lac && style === "flight") {
+    field.addColorStop(0, "#0c0d0f")
+    field.addColorStop(0.55, "#1f2126")
+    field.addColorStop(1, "#3a3d44")
+  } else if (lac && style === "covert") {
+    // Lacquer red, deeper than the page behind it.
+    field.addColorStop(0, "#4d0002")
+    field.addColorStop(0.55, "#8e0004")
+    field.addColorStop(1, "#b00408")
+  } else if (lac) {
+    field.addColorStop(0, "#9aa0a8")
+    field.addColorStop(0.5, "#c6cbd1")
+    field.addColorStop(1, "#e4e7eb")
   } else if (style === "steel") {
     field.addColorStop(0, "#6d7279")
     field.addColorStop(1, "#c9ced4")
@@ -94,7 +220,7 @@ function featherMaps(seed: number, style: FeatherStyle, livery: Livery) {
   }
   c.fillStyle = field
   c.fillRect(0, 0, W, H)
-  m.fillStyle = style !== "flight" || chrome ? STEEL : ENAMEL
+  m.fillStyle = style === "steel" || (lac ? style === "flight" : style === "covert") ? STEEL : ENAMEL
   m.fillRect(0, 0, W, H)
   g.fillStyle = "#000"
   g.fillRect(0, 0, W, H)
@@ -143,8 +269,43 @@ function featherMaps(seed: number, style: FeatherStyle, livery: Livery) {
     }
   }
 
+  if (lac) {
+    // Drum bands across the blade, a lit vein along it.
+    const ink = style === "steel" ? "rgba(24,25,29,0.95)" : "rgba(226,230,236,0.95)"
+    const x0 = W * 0.2
+    if (style === "steel") drumBand(c, x0, W, Y(0.56), 150, ink)
+    else {
+      drumBand(c, x0, W, Y(tip - 0.13), 128, ink)
+      if (style === "flight") drumBand(c, x0, W, Y(0.3), 118, ink)
+      for (const [ctx, col, w] of [
+        [c, "rgba(255,255,255,0.95)", 7],
+        [g, "rgb(255,255,255)", 8],
+      ] as const) {
+        ctx.strokeStyle = ctx.fillStyle = col
+        ctx.lineWidth = w
+        ctx.lineJoin = "round"
+        const [a, b] = style === "flight" ? [0.32, tip - 0.16] : [0.1, tip - 0.17]
+        const x = W * (0.42 + r() * 0.16)
+        ctx.beginPath()
+        ctx.moveTo(x, Y(a))
+        ctx.lineTo(x, Y((a + b) / 2 - 0.02))
+        ctx.lineTo(x + W * 0.12, Y((a + b) / 2 + 0.012))
+        ctx.lineTo(x + W * 0.12, Y(b))
+        ctx.stroke()
+        for (const [px, v] of [
+          [x, a],
+          [x + W * 0.12, b],
+        ]) {
+          ctx.beginPath()
+          ctx.arc(px, Y(v), 11, 0, Math.PI * 2)
+          ctx.fill()
+        }
+      }
+    }
+  }
+
   // Circuit traces: long runs with 45° jogs, ending in a pad.
-  if (style !== "steel") {
+  if (!lac && style !== "steel") {
     const lanes = style === "flight" ? 3 : 2
     for (let i = 0; i < lanes; i++) {
       let x = W * (0.36 + 0.2 * i)
@@ -205,7 +366,7 @@ export function createMaterials(livery: Livery) {
       roughness: 1,
       metalness: 1,
       emissiveMap: glow,
-      emissive: new THREE.Color("#ff2a1c"),
+      emissive: new THREE.Color(livery === "lac" ? "#ffe9e2" : "#ff2a1c"),
       emissiveIntensity: 1.4,
       side: THREE.DoubleSide,
     })
@@ -230,16 +391,41 @@ export function createMaterials(livery: Livery) {
     transparent: true,
   })
   const enamel = new THREE.MeshPhysicalMaterial({
-    color: livery === "chrome" ? "#e9ecef" : "#cf0306",
-    metalness: livery === "chrome" ? 1 : 0.5,
-    roughness: livery === "chrome" ? 0.2 : 0.34,
+    color: livery === "lac" ? "#a30004" : "#cf0306",
+    metalness: 0.5,
+    roughness: 0.34,
     clearcoat: 1,
     clearcoatRoughness: 0.14,
   })
-  const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 0.07, 0.05), toneMapped: false })
+  // On the red poster a red light would vanish, so .vn burns white.
+  const glow = new THREE.MeshBasicMaterial({
+    color: livery === "lac" ? new THREE.Color(1.6, 1.45, 1.4) : new THREE.Color(2.4, 0.07, 0.05),
+    toneMapped: false,
+  })
+
+  let plate = steel
+  let drum: THREE.MeshStandardMaterial | null = null
+  if (livery === "lac") {
+    plate = steel.clone()
+    plate.map = plateMap()
+    const { map, orm, glow } = drumFace()
+    drum = new THREE.MeshStandardMaterial({
+      map,
+      roughnessMap: orm,
+      metalnessMap: orm,
+      roughness: 1,
+      metalness: 1,
+      emissiveMap: glow,
+      emissive: new THREE.Color("#fff3ee"),
+      emissiveIntensity: 1.3,
+      side: THREE.DoubleSide,
+    })
+  }
 
   return {
     steel,
+    plate,
+    drum,
     dark,
     inner,
     enamel,
@@ -251,14 +437,15 @@ export function createMaterials(livery: Livery) {
 }
 
 /** Soft round light, added on top of the page (works over a transparent canvas). */
-export function glowTexture() {
+export function glowTexture(livery: Livery) {
   const [el, c] = canvas(128, 128)
   const g = c.createRadialGradient(64, 64, 0, 64, 64, 64)
   // Falls to black, not to transparent: the sprite is added, never blended.
-  g.addColorStop(0, "rgb(255,214,206)")
-  g.addColorStop(0.1, "rgb(255,96,80)")
-  g.addColorStop(0.3, "rgb(150,10,10)")
-  g.addColorStop(0.6, "rgb(44,1,1)")
+  const stops =
+    livery === "lac"
+      ? ["255,255,255", "255,226,218", "120,84,78", "34,22,20"]
+      : ["255,214,206", "255,96,80", "150,10,10", "44,1,1"]
+  ;[0, 0.1, 0.3, 0.6].forEach((at, i) => g.addColorStop(at, `rgb(${stops[i]})`))
   g.addColorStop(1, "rgb(0,0,0)")
   c.fillStyle = g
   c.fillRect(0, 0, 128, 128)

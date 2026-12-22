@@ -105,41 +105,10 @@ export function doubleBlade(spec: Parameters<typeof bladeGeometry>[0], offset: n
 
 /* ── Hull ──────────────────────────────────────────────────────────────────
    The body and neck are one swept tube. Plates are patches of that tube. */
-const spine = new THREE.CatmullRomCurve3(
-  [
-    [0, -0.34, -1.12],
-    [0, -0.2, -0.62],
-    [0, -0.04, -0.06],
-    [0, 0.05, 0.32],
-    [0, 0.27, 0.6],
-    [0, 0.53, 0.72],
-    [0, 0.74, 0.8],
-  ].map((p) => new THREE.Vector3(...(p as [number, number, number]))),
-  false,
-  "centripetal",
-)
+type Table = Array<[number, number]>
+export type Hull = (t: number, a: number) => { p: THREE.Vector3; n: THREE.Vector3; c: THREE.Vector3 }
 
-const RX = [
-  [0, 0.07],
-  [0.14, 0.16],
-  [0.34, 0.225],
-  [0.52, 0.28],
-  [0.63, 0.255],
-  [0.73, 0.175],
-  [0.83, 0.12],
-  [1, 0.1],
-]
-const RY = [
-  [0, 0.05],
-  [0.14, 0.12],
-  [0.34, 0.205],
-  [0.52, 0.285],
-  [0.63, 0.265],
-  [0.73, 0.185],
-  [0.83, 0.132],
-  [1, 0.108],
-]
-const profile = (table: number[][], t: number) => {
+const profile = (table: Table, t: number) => {
   for (let i = 1; i < table.length; i++) {
     if (t <= table[i][0]) {
       const [t0, r0] = table[i - 1]
@@ -153,32 +122,107 @@ const profile = (table: number[][], t: number) => {
 const X = new THREE.Vector3(1, 0, 0)
 
 /** Point and outward normal on the hull. a = 0 is the back, a = π the belly. */
-export function hull(t: number, a: number) {
-  const k = Math.min(1, Math.max(0, t))
-  const c = spine.getPoint(k)
-  const tan = spine.getTangent(k)
-  const up = new THREE.Vector3().crossVectors(tan, X).normalize()
-  // Slightly squared cross-section: machined, not organic.
-  const s = Math.sin(a)
-  const o = Math.cos(a)
-  const e = 0.86
-  const sx = Math.sign(s) * Math.pow(Math.abs(s), e)
-  const cy = Math.sign(o) * Math.pow(Math.abs(o), e)
-  const rx = profile(RX, k)
-  const ry = profile(RY, k)
-  const p = c
-    .clone()
-    .addScaledVector(X, rx * sx)
-    .addScaledVector(up, ry * cy)
-  const n = new THREE.Vector3()
-    .addScaledVector(X, s / rx)
-    .addScaledVector(up, o / ry)
-    .normalize()
-  return { p, n, c }
+function createHull(points: Array<[number, number, number]>, RX: Table, RY: Table): Hull {
+  const spine = new THREE.CatmullRomCurve3(
+    points.map((p) => new THREE.Vector3(...p)),
+    false,
+    "centripetal",
+  )
+  return (t, a) => {
+    const k = Math.min(1, Math.max(0, t))
+    const c = spine.getPoint(k)
+    const tan = spine.getTangent(k)
+    const up = new THREE.Vector3().crossVectors(tan, X).normalize()
+    // Slightly squared cross-section: machined, not organic.
+    const s = Math.sin(a)
+    const o = Math.cos(a)
+    const e = 0.86
+    const sx = Math.sign(s) * Math.pow(Math.abs(s), e)
+    const cy = Math.sign(o) * Math.pow(Math.abs(o), e)
+    const rx = profile(RX, k)
+    const ry = profile(RY, k)
+    const p = c
+      .clone()
+      .addScaledVector(X, rx * sx)
+      .addScaledVector(up, ry * cy)
+    const n = new THREE.Vector3()
+      .addScaledVector(X, s / rx)
+      .addScaledVector(up, o / ry)
+      .normalize()
+    return { p, n, c }
+  }
+}
+
+export const hulls = {
+  /** vietsolve.com: compact, short neck. */
+  brand: createHull(
+    [
+      [0, -0.34, -1.12],
+      [0, -0.2, -0.62],
+      [0, -0.04, -0.06],
+      [0, 0.05, 0.32],
+      [0, 0.27, 0.6],
+      [0, 0.53, 0.72],
+      [0, 0.74, 0.8],
+    ],
+    [
+      [0, 0.07],
+      [0.14, 0.16],
+      [0.34, 0.225],
+      [0.52, 0.28],
+      [0.63, 0.255],
+      [0.73, 0.175],
+      [0.83, 0.12],
+      [1, 0.1],
+    ],
+    [
+      [0, 0.05],
+      [0.14, 0.12],
+      [0.34, 0.205],
+      [0.52, 0.285],
+      [0.63, 0.265],
+      [0.73, 0.185],
+      [0.83, 0.132],
+      [1, 0.108],
+    ],
+  ),
+  /** vietsolve.vn: long S-shaped neck, deep chest, drawn-out waist. */
+  lac: createHull(
+    [
+      [0, -0.26, -1.3],
+      [0, -0.18, -0.72],
+      [0, -0.06, -0.1],
+      [0, 0.02, 0.34],
+      [0, 0.32, 0.72],
+      [0, 0.76, 0.74],
+      [0, 1.06, 0.94],
+    ],
+    [
+      [0, 0.055],
+      [0.14, 0.135],
+      [0.34, 0.215],
+      [0.5, 0.285],
+      [0.62, 0.24],
+      [0.73, 0.145],
+      [0.84, 0.095],
+      [1, 0.082],
+    ],
+    [
+      [0, 0.045],
+      [0.14, 0.105],
+      [0.34, 0.2],
+      [0.5, 0.3],
+      [0.62, 0.255],
+      [0.73, 0.155],
+      [0.84, 0.105],
+      [1, 0.09],
+    ],
+  ),
 }
 
 /** One armour plate: a raised, bevelled patch of the hull with a gap around it. */
 export function plateGeometry(
+  hull: Hull,
   t0: number,
   t1: number,
   a0: number,
@@ -238,7 +282,7 @@ export function plateGeometry(
 }
 
 /** The dark inner hull that shows through the gaps between plates. */
-export function innerHullGeometry() {
+export function innerHullGeometry(hull: Hull) {
   const NT = 60
   const NA = 28
   const pos: number[] = []
