@@ -178,7 +178,7 @@ html.lenis body {
 @property --hole {
   syntax: "<percentage>";
   inherits: false;
-  initial-value: 0%;
+  initial-value: -1%;
 }
 .m-load {
   position: fixed;

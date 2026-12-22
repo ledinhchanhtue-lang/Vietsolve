@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { LOGO_BIRD_PATH, LOGO_TEXT_PATH, LOGO_VIEWBOX } from "@/lib/lac-path"
+import { Logo } from "./logo"
 import { readVerified, siteConfig } from "@/lib/site-config"
 
 const links = [
@@ -34,17 +34,12 @@ export function SampleFooter({ tone = "light" }: { tone?: "light" | "dark" | "re
           whileInView="on"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.svg
-            viewBox={LOGO_VIEWBOX}
-            className="w-full"
-            role="img"
-            aria-label="VietSolve"
+          <motion.div
             variants={{ off: { clipPath: "inset(0 100% 0 0)" }, on: { clipPath: "inset(0 0% 0 0)" } }}
             transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
           >
-            <path d={LOGO_TEXT_PATH} fillRule="evenodd" fill="currentColor" />
-            <path d={LOGO_BIRD_PATH} fillRule="evenodd" fill={light ? "#db0004" : "#fff"} />
-          </motion.svg>
+            <Logo id="logo-foot" mono={!light} className="w-full" />
+          </motion.div>
         </motion.div>
         <div className="space-y-3 text-base leading-relaxed">
           {address && (

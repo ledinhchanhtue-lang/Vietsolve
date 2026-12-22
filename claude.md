@@ -152,6 +152,7 @@ Chủ website chê trang chủ hiện tại ("ko đẹp, chưa oke") và muốn 
 - Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
 - `fx.tsx`: bộ effect dùng chung. Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
 - Không đặt `clip-path` che 100% lên chính phần tử có `whileInView`: nó không bao giờ được tính là đã vào màn hình.
+- **Logo đúng màu:** chim + VIET đỏ, SOLVE đen, 3 khe trắng trên đuôi. Dùng `components/mau/logo.tsx`; đừng vẽ thẳng `LOGO_TEXT_PATH` một màu (bản trace xếp nhầm 3 khe đuôi vào lớp chữ).
 - Mẫu chưa có: menu mobile, bản tiếng Anh. Làm khi đã chọn mẫu.
 - **Chọn xong:** áp style cho toàn site, xóa `app/mau`, 2 mẫu còn lại, `public/images/mau`, rồi cập nhật lại các mục theme/hero/font ở file này.
 

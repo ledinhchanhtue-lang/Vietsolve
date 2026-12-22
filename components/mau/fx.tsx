@@ -12,9 +12,10 @@ import {
 import Lenis from "lenis"
 import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { BIRD_BOX, LOGO_BIRD_PATH, LOGO_TEXT_PATH, LOGO_VIEWBOX } from "@/lib/lac-path"
+import { BIRD_BOX, LOGO_VIEWBOX } from "@/lib/lac-path"
 import { LacMark } from "@/components/tech/lac-mark"
 import { nav, partners } from "./content"
+import { BIRD_FULL, Logo, WORDMARK, WordmarkFill } from "./logo"
 import "./mau.css"
 
 const OUT = [0.2, 0.8, 0.2, 1] as const
@@ -95,8 +96,11 @@ export function Preloader({
         transition={{ duration: 0.35 }}
       >
         <svg viewBox={LOGO_VIEWBOX} className="w-[min(62vw,340px)]" role="img" aria-label="VietSolve">
+          <defs>
+            <WordmarkFill id="logo-load" />
+          </defs>
           <motion.path
-            d={LOGO_BIRD_PATH}
+            d={BIRD_FULL}
             fillRule="evenodd"
             stroke="#db0004"
             strokeWidth={3}
@@ -108,8 +112,8 @@ export function Preloader({
             }}
           />
           <motion.path
-            d={LOGO_TEXT_PATH}
-            fill="#15161a"
+            d={WORDMARK}
+            fill="url(#logo-load)"
             fillRule="evenodd"
             initial={{ clipPath: "inset(0 100% 0 0)" }}
             animate={{ clipPath: "inset(0 0% 0 0)" }}
@@ -179,14 +183,7 @@ export function TopBar({ look = "pill" }: { look?: "pill" | "white" | "bar" }) {
     <header className="fixed inset-x-0 top-0 z-50 transition-colors duration-300" style={{ color: ink }}>
       <div className="m-wrap flex h-[76px] items-center justify-between gap-6">
         <a href="#top" aria-label="VietSolve, về đầu trang" className="flex min-h-[44px] items-center">
-          <svg viewBox={LOGO_VIEWBOX} className="h-11" aria-hidden="true">
-            <path
-              d={LOGO_BIRD_PATH}
-              fillRule="evenodd"
-              style={{ fill: light ? "#db0004" : "#fff", transition: "fill .3s" }}
-            />
-            <path d={LOGO_TEXT_PATH} fillRule="evenodd" fill="currentColor" />
-          </svg>
+          <Logo id="logo-top" mono={!light} className="h-11" />
         </a>
         <nav
           aria-label="Mục trong trang"
@@ -496,7 +493,7 @@ export function Spiral({ className = "", color = "#15161a" }: { className?: stri
             fill="#db0004"
             fillRule="evenodd"
           >
-            <path d={LOGO_BIRD_PATH} />
+            <path d={BIRD_FULL} />
           </svg>
         </g>
       </svg>

@@ -4,7 +4,8 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { useRef, useState } from "react"
-import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
+import { BIRD_BOX } from "@/lib/lac-path"
+import { BIRD_FULL } from "./logo"
 import type { Cue, Shot } from "./bird/stage"
 import { cta, intro, pillars, services, steps } from "./content"
 import { SampleFooter } from "./footer"
@@ -190,7 +191,7 @@ function Gate({ p }: { p: MotionValue<number> }) {
       aria-hidden="true"
     >
       <g ref={g}>
-        <path d={LOGO_BIRD_PATH} fill="#fff" fillRule="evenodd" />
+        <path d={BIRD_FULL} fill="#fff" fillRule="evenodd" />
       </g>
     </svg>
   )
@@ -470,7 +471,7 @@ function RailBird({ p }: { p: MotionValue<number> }) {
       strokeOpacity={0.13}
       strokeWidth={0.8}
     >
-      <path d={LOGO_BIRD_PATH} />
+      <path d={BIRD_FULL} />
     </motion.svg>
   )
 }
