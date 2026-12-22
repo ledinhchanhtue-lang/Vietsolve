@@ -28,19 +28,20 @@ const base: Shot = {
   beat: 1,
 }
 /* The bird always flies in three-quarter view, beak to the right. Cues run in scroll order:
-   a cue that lands before the one above it makes the bird turn back. */
-const cues: Cue[] = [
+   a cue that lands before the one above it makes the bird turn back.
+   `gap` is where the big word opens up for the body; it differs per language. */
+const plan = (gap: number): Cue[] => [
   // Taking off between the two lines: head over the first, body in the gap of the second.
   {
     el: "#top",
     at: 0,
-    shot: { ...base, x: -0.03, y: -0.19, size: 1.18, rx: -0.5, ry: 0.8, rz: 0.15, flap: 0.42, beat: 0.6 },
+    shot: { ...base, x: gap, y: -0.19, size: 1.18, rx: -0.5, ry: 0.8, rz: 0.15, flap: 0.32, beat: 0.5 },
     mobile: { x: 0, y: -0.02, size: 0.6 },
   },
   {
     el: "#top",
     at: 0.3,
-    shot: { ...base, x: 0.06, y: 0.34, size: 1.36, rx: -0.42, ry: 0.88, rz: 0.2, flap: 0.46 },
+    shot: { ...base, x: gap + 0.08, y: 0.3, size: 1.34, rx: -0.42, ry: 0.88, rz: 0.2, flap: 0.46 },
     mobile: { x: 0.06, y: 0.4, size: 0.66 },
   },
   {
@@ -74,6 +75,7 @@ const cues: Cue[] = [
     mobile: { size: 0.6 },
   },
 ]
+const plans = { vi: plan(-0.08), en: plan(0.2) }
 
 const poster = {
   fontFamily: "var(--display)",
@@ -106,7 +108,7 @@ export default function Home() {
       <BirdStage
         tone="red"
         livery="lac"
-        cues={cues}
+        cues={plans[c.lang]}
         play={open}
         onReady={() => setReady(true)}
         className="z-10"

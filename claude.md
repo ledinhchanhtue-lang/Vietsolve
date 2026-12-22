@@ -139,6 +139,11 @@ Cột trái có **Live Project Preview** (đổi theo tile đã chọn — tái 
 three.js, hình khối và texture sinh bằng code (không có file model). `stage.tsx` là canvas cố định, chim bay giữa các `cues` theo cuộn trang. Trục: +X cánh phải, +Y lên, +Z mỏ.
 - **Bàn thử:** `/chim?tone=red&lac=1&ry=&rx=&flap=&explode=&size=` — chỉ có khi chạy dev (`page.dev.tsx`), không vào bản build.
 - Chim .vn lấy **tinh thần** chim Lạc trong MV "Come My Way" (mỏ dài, mào hất sau, cổ chữ S), **không chép**: không chất gỗ, không kiểu chạm của họ, không cho người đứng lên chim (MV bị phản đối vì chi tiết đó).
+- **Màn mở đầu .vn (chủ website chốt 22/12/2026):** "DOANH NGHIỆP VIỆT" một dòng **ở giữa, nằm SAU chim**; "CẤT CÁNH" nằm TRƯỚC chim, có khe hở cho thân chim; mặt trống lọt đúng khe (`plan(gap)` riêng cho VI và EN). **Đừng đẩy chữ sang một bên để né chim.**
+- **Thứ tự cue = thứ tự cuộn.** Vị trí thật là `at × cao section − view × cao màn hình`. Từng đặt nhầm: chim bay ra ngoài, quay lại rồi bay ra lần nữa.
+- Chim không dừng ở mỗi cue: `chart()` + `between()` nội suy monotone cubic. Đừng quay lại ease từng đoạn.
+- Khi chim nguyên vẹn (`explode` 0), `fuse.ts` gộp mảnh theo khớp + vật liệu: 572 → 162 lượt vẽ. Chi tiết nào tự chuyển động thì cho vào `keep`.
+- Đừng dùng `box-shadow` mờ cho tấm lớn (tấm dịch vụ .vn): đo được 80–100 ms đứng hình khi cuộn. Dùng dải gradient.
 - Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng.
 - Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/chim` ở dev, chạy `bakeStudio("red")` trong console, lưu PNG thành WebP **lossless**.
 - Đừng bật lại `checkShaderErrors`: nó bắt trình duyệt biên dịch shader tuần tự (đo được 4,4 giây đứng hình).

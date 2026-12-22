@@ -120,6 +120,7 @@ export default function BirdStage({
   const frame = useRef(onFrame)
   const ready = useRef(onReady)
   const cueRef = useRef(cues)
+  const remeasure = useRef<() => void>(undefined)
   const [failed, setFailed] = useState(false)
   playing.current = play
   frame.current = onFrame
@@ -200,8 +201,8 @@ export default function BirdStage({
           return [{ y, shot: m && c.mobile ? { ...c.shot, ...c.mobile } : c.shot }]
         }),
       )
-      ;(window as any).__marks = marks.map((q) => [Math.round(q.y), q.shot.x, q.shot.y, q.shot.size]) /*TMP*/
     }
+    remeasure.current = measure
     const resize = () => {
       w = el.clientWidth
       h = el.clientHeight
@@ -262,7 +263,7 @@ export default function BirdStage({
         slow = 0
       }
       last = now
-      const target = (window as any).__shot ?? sample(scrollY) /*TMP*/
+      const target = sample(scrollY)
       if (!target) return
       if (!still) t += dt
       if (playing.current) built = Math.min(1, built + dt / 2.1)
@@ -273,7 +274,6 @@ export default function BirdStage({
       flight = lerp(flight, Math.min(1, speed / 1.6), 1 - Math.exp(-dt * 3))
       if (!still) phase += dt * (2.1 + flight * 4)
 
-      ;(window as any).__cur = cur /*TMP*/
       // Off the page: stop drawing, keep listening.
       const reach = 2.4 * cur.size
       const away =
@@ -325,9 +325,7 @@ export default function BirdStage({
       scene.environmentRotation.y = t * 0.1 + pointer.sx * 0.35
       key.target.position.copy(rig.position)
       key.position.copy(rig.position).add(v.set(3, 7, 6))
-      const __a = performance.now() /*TMP*/
       renderer.render(scene, camera)
-      ;(window as any).__cost = [__a - now, performance.now() - __a, renderer.info.render.calls, renderer.info.render.triangles] /*TMP*/
       if (!el.dataset.ready) {
         el.dataset.ready = "1"
         ready.current?.()
@@ -367,6 +365,8 @@ export default function BirdStage({
       renderer.domElement.remove()
     }
   }, [tone, livery, intro])
+  // Another language, another flight plan.
+  useEffect(() => remeasure.current?.(), [cues])
 
   return (
     <div ref={host} aria-hidden="true" className={`pointer-events-none fixed inset-0 ${className}`}>
