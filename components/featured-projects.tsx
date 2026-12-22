@@ -24,6 +24,7 @@ const partners: Partner[] = [
   { name: "XETV", logo: "/images/partners/xetv.webp", w: 440, h: 294 },
   { name: "2Phong", logo: "/images/partners/2phong.webp", w: 440, h: 344 },
   { name: "MJade", logo: "/images/partners/mjade.webp", w: 440, h: 430 },
+  { name: "Chan Roast", logo: "/images/partners/chan-roast.webp", w: 440, h: 440 },
 ]
 
 export default function FeaturedProjects() {
