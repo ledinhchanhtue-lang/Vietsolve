@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import Navbar from "@/components/navbar"
-import AnimatedFooter from "@/components/animated-footer"
+import { SiteFooter, SiteHeader } from "@/components/site/chrome"
 import BlogPage from "@/components/blog-page"
 import { hasInsights } from "@/lib/content/insights"
 
@@ -19,10 +18,10 @@ export const metadata: Metadata = {
 
 export default function Blog() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="page min-h-screen bg-white">
+      <SiteHeader />
       <BlogPage />
-      <AnimatedFooter />
+      <SiteFooter />
     </div>
   )
 }

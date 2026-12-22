@@ -4,24 +4,14 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState, type ReactNode } from "react"
-import type { Cue, Shot } from "./bird/stage"
-import { cta, intro, services, steps, type Service } from "./content"
-import { SampleFooter } from "./footer"
-import {
-  ArrowButton,
-  PartnerMarquee,
-  Preloader,
-  Rise,
-  SampleSwitch,
-  TopBar,
-  WordReveal,
-  useCalm,
-  useSmoothScroll,
-} from "./fx"
+import type { Cue, Shot } from "../bird/stage"
+import { SiteFooter, SiteHeader } from "../chrome"
+import { useCopy, type Service } from "../copy"
+import { ArrowButton, PartnerMarquee, Preloader, Rise, WordReveal, useCalm, useSmoothScroll } from "../fx"
 
-const BirdStage = dynamic(() => import("./bird/stage"), { ssr: false })
+const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
 
-/* Sample 3 — "Áp phích đỏ". One poster in the brand red, the engraved Lạc bird in
+/* vietsolve.vn — "Áp phích đỏ". One poster in the brand red, the engraved Lạc bird in
    flight, type as large as the wall. The services stack up like sheets. */
 
 const base: Shot = {
@@ -42,7 +32,7 @@ const cues: Cue[] = [
   {
     el: "#top",
     at: 0,
-    shot: { ...base, x: -0.1, y: 0.02, size: 1.12, rx: 0.08, ry: 0.98, rz: 0.2, flap: 0.38, beat: 0.6 },
+    shot: { ...base, x: -0.1, y: -0.02, size: 1.1, rx: 0.06, ry: 0.94, rz: 0.12, flap: 0.68, beat: 0.6 },
     mobile: { x: 0.02, y: -0.1, size: 0.54 },
   },
   {
@@ -90,7 +80,8 @@ const poster = {
   textTransform: "uppercase",
 } as const
 
-export default function SampleThree() {
+export default function Home() {
+  const c = useCopy()
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
   useSmoothScroll(open)
@@ -106,10 +97,9 @@ export default function SampleThree() {
   })
 
   return (
-    <div className="m-root" style={{ fontFamily: "var(--body)" }}>
+    <div className="m-root">
       <Preloader exit="doors" ready={ready} onOpen={() => setOpen(true)} />
-      <TopBar look="bar" />
-      <SampleSwitch at={3} />
+      <SiteHeader overlay />
       <BirdStage
         tone="red"
         livery="lac"
@@ -127,13 +117,13 @@ export default function SampleThree() {
           data-tone="red"
           className="relative h-screen min-h-[620px] overflow-hidden bg-[var(--red)] text-white"
         >
-          <h1 className="sr-only">Đưa doanh nghiệp Việt cất cánh</h1>
+          <h1 className="sr-only">{c.vn.h1}</h1>
           <motion.p
             aria-hidden="true"
             className="absolute inset-x-0 top-[11vh] z-20 text-center lg:inset-x-auto lg:right-[4.6vw] lg:top-[34vh] lg:text-left"
             style={{ ...poster, y: up, lineHeight: 1.16 }}
           >
-            {["Doanh nghiệp", "Việt"].map((l, i) => (
+            {c.vn.top.map((l, i) => (
               <span
                 key={l}
                 className="block overflow-hidden text-[17.5vw] lg:text-[min(6.7vw,12vh)] lg:leading-[1.12]"
@@ -150,13 +140,13 @@ export default function SampleThree() {
             style={{
               ...poster,
               y: down,
-              fontSize: "min(23.5vw, 48vh)",
+              fontSize: c.lang === "vi" ? "min(23.5vw, 48vh)" : "min(21.5vw, 46vh)",
               lineHeight: 1.16,
               paddingTop: "0.14em",
             }}
           >
             <motion.span className="block" {...line(0.42)}>
-              Cất cánh
+              {c.vn.big}
             </motion.span>
           </motion.p>
         </section>
@@ -166,13 +156,13 @@ export default function SampleThree() {
           <div className="m-wrap relative z-20 grid gap-12 pb-32 pt-24 lg:grid-cols-[8fr_4fr] lg:items-end lg:pb-44 lg:pt-36">
             <WordReveal
               className="text-[clamp(2.6rem,6.4vw,6.6rem)] font-extrabold leading-[1.08] [font-family:var(--display)]"
-              text="VIETSOLVE KẾT HỢP CHIẾN LƯỢC, SÁNG TẠO VÀ CÔNG NGHỆ AI TRONG CÙNG MỘT ĐỘI NGŨ."
+              text={c.vn.statement}
             />
             <Rise>
-              <p className="text-lg leading-relaxed">{intro}</p>
+              <p className="text-lg leading-relaxed">{c.intro}</p>
               <div className="mt-8">
                 <ArrowButton href="/contact" look="white">
-                  Trao đổi dự án
+                  {c.cta.primary}
                 </ArrowButton>
               </div>
             </Rise>
@@ -182,9 +172,9 @@ export default function SampleThree() {
         {/* ── Services: sheets stacking up ── */}
         <section id="dich-vu" aria-labelledby="dv">
           <h2 id="dv" className="sr-only">
-            Dịch vụ
+            {c.servicesTitle}
           </h2>
-          {services.map((s, i) => (
+          {c.services.map((s, i) => (
             <Sheet key={s.id} s={s} i={i} />
           ))}
         </section>
@@ -192,16 +182,16 @@ export default function SampleThree() {
         {/* ── Partners ── */}
         <section id="doi-tac" data-tone="light" className="relative z-20 bg-white py-28 lg:py-36">
           <h2 className="m-wrap mb-12 text-[clamp(3.2rem,9vw,9rem)]" style={poster}>
-            Đối tác <span className="text-[var(--red)]">đồng hành</span>
+            {c.vn.partners[0]} <span className="text-[var(--red)]">{c.vn.partners[1]}</span>
           </h2>
           <PartnerMarquee plate="border-2 border-[#15161a] bg-white" />
         </section>
 
         {/* ── Process ── */}
         <section id="quy-trinh" data-tone="light" className="relative z-20 bg-white pb-28 lg:pb-40">
-          <h2 className="sr-only">Quy trình</h2>
+          <h2 className="sr-only">{c.process}</h2>
           <ol>
-            {steps.map((x, i) => (
+            {c.steps.map((x, i) => (
               <StepRow key={x.name} n={i + 1} name={x.name}>
                 {x.line}
               </StepRow>
@@ -213,18 +203,18 @@ export default function SampleThree() {
         <section id="lien-he" data-tone="red" className="relative overflow-hidden bg-[var(--red)] text-white">
           <div className="flex min-h-screen flex-col justify-between pb-20 pt-28 text-center">
             <h2 className="relative z-20 px-4 text-[min(12.4vw,22vh)]" style={poster}>
-              Bạn có bài toán?
+              {c.vn.contact}
             </h2>
             <div className="m-wrap relative z-20 flex flex-col items-center gap-7 lg:flex-row lg:items-end lg:justify-between lg:text-left">
-              <p className="max-w-[24rem] text-lg leading-relaxed">{cta.body}</p>
+              <p className="max-w-[24rem] text-lg leading-relaxed">{c.cta.body}</p>
               <ArrowButton href="/contact" look="white">
-                Trao đổi dự án
+                {c.cta.primary}
               </ArrowButton>
             </div>
           </div>
         </section>
       </main>
-      <SampleFooter tone="red" />
+      <SiteFooter cta={false} />
     </div>
   )
 }
@@ -237,6 +227,7 @@ const looks = [
 
 /** A full-height sheet. It shrinks back as the next one slides over it. */
 function Sheet({ s, i }: { s: Service; i: number }) {
+  const { seeService } = useCopy()
   const ref = useRef<HTMLDivElement>(null)
   const still = useCalm()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
@@ -270,7 +261,7 @@ function Sheet({ s, i }: { s: Service; i: number }) {
                 href={`/services#${s.id}`}
                 className="mt-3 inline-flex min-h-[44px] items-center text-base font-semibold underline decoration-2 underline-offset-[6px]"
               >
-                Xem dịch vụ
+                {seeService}
               </Link>
             </div>
             <ul className="hidden text-base leading-relaxed lg:block">

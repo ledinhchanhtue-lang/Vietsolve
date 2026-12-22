@@ -15,6 +15,8 @@
  * ============================================================================
  */
 
+import { SITE } from "./site-variant"
+
 export type VerifiableField<T> = {
   value: T | null
   verified: boolean
@@ -26,8 +28,9 @@ const verified = <T,>(value: T): VerifiableField<T> => ({ value, verified: true 
 export const siteConfig = {
   name: "VietSolve",
   legalName: "VietSolve",
-  domain: "vietsolve.vn",
-  url: "https://vietsolve.vn",
+  /** Follows the site being built: see lib/site-variant.ts. Email stays on .vn. */
+  domain: `vietsolve.${SITE}`,
+  url: `https://vietsolve.${SITE}`,
   locale: "vi_VN",
 
   /** One-line positioning used in metadata, footer and schema.org */

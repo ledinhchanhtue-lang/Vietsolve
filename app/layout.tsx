@@ -1,12 +1,11 @@
 import "./globals.css"
-import { Inter } from "next/font/google"
+import "@/components/site/site.css"
+import { fonts } from "@site/skin"
 import type React from "react"
 import type { Metadata } from "next"
-import MouseMoveEffect from "@/components/mouse-move-effect"
 import { LanguageProvider } from "@/lib/i18n"
 import { siteConfig } from "@/lib/site-config"
-
-const inter = Inter({ subsets: ["latin"] })
+import { SITE } from "@/lib/site-variant"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -87,13 +86,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi">
-      <body className={`${inter.className} bg-white text-gray-900 antialiased`}>
+      <body className={`${fonts} site-${SITE} bg-white text-gray-900 antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <LanguageProvider>
-          <MouseMoveEffect />
           {children}
         </LanguageProvider>
       </body>

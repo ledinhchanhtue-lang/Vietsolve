@@ -1,22 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "framer-motion"
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion"
 import Lenis from "lenis"
 import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { BIRD_BOX, LOGO_VIEWBOX } from "@/lib/lac-path"
-import { LacMark } from "@/components/tech/lac-mark"
-import { nav, partners } from "./content"
-import { BIRD_FULL, Logo, WORDMARK, WordmarkFill } from "./logo"
-import "./mau.css"
+import { LOGO_VIEWBOX } from "@/lib/lac-path"
+import { partners, useCopy } from "./copy"
+import { BIRD_FULL, WORDMARK, WordmarkFill } from "./logo"
 
 const OUT = [0.2, 0.8, 0.2, 1] as const
 
@@ -50,19 +41,30 @@ export function Preloader({
   ready,
   onOpen,
 }: {
-  exit: "iris" | "lift" | "doors"
+  exit: "lift" | "doors"
   /** The bird is ready to be shown. */
   ready: boolean
   onOpen: () => void
 }) {
   const [drawn, setDrawn] = useState(false)
+  const [brief, setBrief] = useState(false)
   const [stage, setStage] = useState<"draw" | "leaving" | "gone">("draw")
   const open = useRef(onOpen)
   open.current = onOpen
+  const { skip } = useCopy()
 
   useEffect(() => {
     const quick = matchMedia("(prefers-reduced-motion: reduce)").matches
-    const a = setTimeout(() => setDrawn(true), quick ? 0 : 2150)
+    // The full drawing plays once per visit; coming back to the homepage is quick.
+    let seen = false
+    try {
+      seen = !!sessionStorage.getItem("vs-intro")
+      sessionStorage.setItem("vs-intro", "1")
+    } catch {
+      // Storage can be blocked; the intro then simply plays again.
+    }
+    setBrief(seen)
+    const a = setTimeout(() => setDrawn(true), quick ? 0 : seen ? 500 : 2150)
     // Never hold the reader for longer than this.
     const b = setTimeout(() => setStage((s) => (s === "draw" ? "leaving" : s)), 8000)
     return () => {
@@ -95,7 +97,13 @@ export function Preloader({
         animate={leaving ? { opacity: 0, scale: 1.06 } : {}}
         transition={{ duration: 0.35 }}
       >
-        <svg viewBox={LOGO_VIEWBOX} className="w-[min(62vw,340px)]" role="img" aria-label="VietSolve">
+        <svg
+          key={brief ? "brief" : "full"}
+          viewBox={LOGO_VIEWBOX}
+          className="w-[min(62vw,340px)]"
+          role="img"
+          aria-label="VietSolve"
+        >
           <defs>
             <WordmarkFill id="logo-load" />
           </defs>
@@ -104,7 +112,7 @@ export function Preloader({
             fillRule="evenodd"
             stroke="#db0004"
             strokeWidth={3}
-            initial={{ pathLength: 0, fill: "rgba(219,0,4,0)" }}
+            initial={brief ? false : { pathLength: 0, fill: "rgba(219,0,4,0)" }}
             animate={{ pathLength: 1, fill: "rgba(219,0,4,1)" }}
             transition={{
               pathLength: { duration: 1.15, ease: "easeInOut" },
@@ -115,7 +123,7 @@ export function Preloader({
             d={WORDMARK}
             fill="url(#logo-load)"
             fillRule="evenodd"
-            initial={{ clipPath: "inset(0 100% 0 0)" }}
+            initial={brief ? false : { clipPath: "inset(0 100% 0 0)" }}
             animate={{ clipPath: "inset(0 0% 0 0)" }}
             transition={{ delay: 1.05, duration: 0.6, ease: OUT }}
           />
@@ -135,7 +143,7 @@ export function Preloader({
           onClick={() => setStage("leaving")}
           className="absolute bottom-6 right-6 min-h-[44px] px-3 text-sm text-black/50 hover:text-black"
         >
-          Bỏ qua
+          {skip}
         </button>
       )}
     </div>
@@ -150,67 +158,6 @@ export function ProgressBar({ color = "var(--red)" }: { color?: string }) {
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left"
       style={{ scaleX: scrollYProgress, background: color }}
     />
-  )
-}
-
-/** Header that recolours itself over dark, red and light sections. */
-export function TopBar({ look = "pill" }: { look?: "pill" | "white" | "bar" }) {
-  const [tone, setTone] = useState<string>("light")
-  useEffect(() => {
-    let id = 0
-    const read = () => {
-      id = 0
-      let found = "light"
-      document.querySelectorAll<HTMLElement>("[data-tone]").forEach((el) => {
-        const r = el.getBoundingClientRect()
-        if (r.top <= 44 && r.bottom > 44 && r.left < innerWidth && r.right > 0) found = el.dataset.tone!
-      })
-      setTone(found)
-    }
-    const on = () => (id ||= requestAnimationFrame(read))
-    read()
-    addEventListener("scroll", on, { passive: true })
-    addEventListener("resize", on)
-    return () => {
-      cancelAnimationFrame(id)
-      removeEventListener("scroll", on)
-      removeEventListener("resize", on)
-    }
-  }, [])
-  const light = tone === "light"
-  const ink = light ? "#15161a" : "#ffffff"
-  return (
-    <header className="fixed inset-x-0 top-0 z-50 transition-colors duration-300" style={{ color: ink }}>
-      <div className="m-wrap flex h-[76px] items-center justify-between gap-6">
-        <a href="#top" aria-label="VietSolve, về đầu trang" className="flex min-h-[44px] items-center">
-          <Logo id="logo-top" mono={!light} className="h-11" />
-        </a>
-        <nav
-          aria-label="Mục trong trang"
-          className={
-            "hidden items-center lg:flex " +
-            (look === "pill"
-              ? "rounded-full bg-[#15161a]/85 px-2 text-white"
-              : look === "bar"
-                ? "gap-2 border-b border-current/20"
-                : "rounded-full bg-white px-2 text-[#15161a]")
-          }
-        >
-          {nav.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="flex min-h-[44px] items-center px-4 text-[15px] font-medium opacity-85 transition-opacity hover:opacity-100"
-            >
-              {n.label}
-            </a>
-          ))}
-        </nav>
-        <ArrowButton href="/contact" look={light ? "red" : "white"} small>
-          Trao đổi dự án
-        </ArrowButton>
-      </div>
-    </header>
   )
 }
 
@@ -259,24 +206,6 @@ export function ArrowButton({
         </span>
       </Link>
     </motion.span>
-  )
-}
-
-export function Streaks({
-  rows,
-}: {
-  rows: Array<[top: string, width: string, height: number, t: number, d: number]>
-}) {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {rows.map(([top, width, height, t, d], i) => (
-        <span
-          key={i}
-          className="m-streak"
-          style={{ top, width, height, "--t": `${t}s`, "--d": `${d}s` } as React.CSSProperties}
-        />
-      ))}
-    </div>
   )
 }
 
@@ -396,111 +325,6 @@ export function Rise({
   )
 }
 
-/** Pinned section that turns vertical scroll into a sideways run. */
-export function Rail({
-  id,
-  head,
-  children,
-  backdrop,
-}: {
-  id: string
-  head: (p: MotionValue<number>) => ReactNode
-  children: ReactNode
-  backdrop?: (p: MotionValue<number>) => ReactNode
-}) {
-  const host = useRef<HTMLElement>(null)
-  const track = useRef<HTMLDivElement>(null)
-  const [run, setRun] = useState(0)
-  useEffect(() => {
-    const el = track.current
-    if (!el) return
-    const fit = () => setRun(innerWidth >= 1024 ? Math.max(0, el.scrollWidth - innerWidth) : 0)
-    const ro = new ResizeObserver(fit)
-    ro.observe(el)
-    addEventListener("resize", fit)
-    fit()
-    return () => {
-      ro.disconnect()
-      removeEventListener("resize", fit)
-    }
-  }, [])
-  const { scrollYProgress } = useScroll({ target: host, offset: ["start start", "end end"] })
-  const x = useTransform(scrollYProgress, [0, 1], [0, -run])
-  return (
-    <section ref={host} id={id} style={{ height: run ? `calc(100vh + ${run}px)` : undefined }}>
-      <div className="lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden">
-        {backdrop?.(scrollYProgress)}
-        <div className="relative flex h-full flex-col justify-center gap-10 py-20 lg:pb-10 lg:pt-24">
-          {head(scrollYProgress)}
-          {/* Phones swipe the same track sideways */}
-          <div className="overflow-x-auto [scrollbar-width:none] lg:overflow-visible">
-            <motion.div ref={track} className="flex w-max gap-4 px-5 lg:gap-6 lg:px-10" style={{ x }}>
-              {children}
-            </motion.div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/** The logo bird circles in along a spiral while the heading arrives. */
-export function Spiral({ className = "", color = "#15161a" }: { className?: string; color?: string }) {
-  const host = useRef<HTMLDivElement>(null)
-  const path = useRef<SVGPathElement>(null)
-  const bird = useRef<SVGGElement>(null)
-  const { scrollYProgress } = useScroll({ target: host, offset: ["start 90%", "end 40%"] })
-  const place = (p: number) => {
-    const el = path.current
-    if (!el || !bird.current) return
-    const L = el.getTotalLength()
-    const s = Math.min(0.999, Math.max(0.001, p)) * L
-    const a = el.getPointAtLength(s)
-    const b = el.getPointAtLength(Math.min(L, s + 2))
-    // The logo bird already points 34° up; cancel that before following the path.
-    const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 34
-    bird.current.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${deg})`)
-  }
-  useMotionValueEvent(scrollYProgress, "change", place)
-  useEffect(() => place(scrollYProgress.get()), [scrollYProgress])
-  const pts: string[] = []
-  for (let i = 0; i <= 220; i++) {
-    const k = i / 220
-    const a = k * Math.PI * 5.2 + 0.6
-    const r = 40 + 420 * Math.pow(1 - k, 1.05)
-    pts.push(
-      `${i ? "L" : "M"}${(500 + Math.cos(a) * r).toFixed(1)} ${(470 + Math.sin(a) * r * 0.92).toFixed(1)}`,
-    )
-  }
-  return (
-    <div ref={host} className={className} aria-hidden="true">
-      <svg viewBox="0 0 1000 940" className="h-full w-full" fill="none">
-        <path d={pts.join("")} stroke={color} strokeOpacity={0.1} />
-        <motion.path
-          ref={path}
-          d={pts.join("")}
-          stroke="#db0004"
-          strokeWidth={1.6}
-          style={{ pathLength: scrollYProgress }}
-        />
-        <g ref={bird}>
-          <svg
-            x={-32}
-            y={-34}
-            width={64}
-            height={68}
-            viewBox={`${BIRD_BOX.x} ${BIRD_BOX.y} ${BIRD_BOX.w} ${BIRD_BOX.h}`}
-            fill="#db0004"
-            fillRule="evenodd"
-          >
-            <path d={BIRD_FULL} />
-          </svg>
-        </g>
-      </svg>
-    </div>
-  )
-}
-
 /** Partner logos in full colour. Real partners only. */
 export function PartnerMarquee({
   plate = "bg-white",
@@ -509,6 +333,7 @@ export function PartnerMarquee({
   plate?: string
   reverse?: boolean
 }) {
+  const { partnerOf } = useCopy()
   const group = (hidden: boolean) => (
     <ul className="flex shrink-0 gap-4 pr-4 lg:gap-6 lg:pr-6" aria-hidden={hidden}>
       {[...partners, ...partners].map((p, i) => (
@@ -521,7 +346,7 @@ export function PartnerMarquee({
           <img
             src={p.logo}
             decoding="async"
-            alt={hidden || i >= partners.length ? "" : `${p.name}, đối tác của VietSolve`}
+            alt={hidden || i >= partners.length ? "" : `${p.name}, ${partnerOf}`}
             className="max-h-20 w-auto max-w-[68%] object-contain lg:max-h-24"
           />
         </li>
@@ -535,36 +360,5 @@ export function PartnerMarquee({
         {group(true)}
       </div>
     </div>
-  )
-}
-
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`flex items-center gap-2.5 text-[15px] font-semibold ${className}`}>
-      <LacMark className="h-5 w-5" />
-      {children}
-    </p>
-  )
-}
-
-/** Jump between the samples while comparing them. */
-export function SampleSwitch({ at }: { at: 1 | 2 | 3 }) {
-  return (
-    <nav
-      aria-label="Chọn mẫu"
-      className="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2 flex items-center gap-1 rounded-full bg-white p-1.5 text-sm font-semibold text-[#15161a] shadow-[0_6px_28px_rgba(0,0,0,.22)]"
-    >
-      <span className="pl-3 pr-1 text-black/55">Mẫu</span>
-      {[1, 2, 3].map((n) => (
-        <Link
-          key={n}
-          href={`/mau/${n}`}
-          aria-current={n === at ? "page" : undefined}
-          className={`grid h-9 w-9 place-items-center rounded-full ${n === at ? "bg-[#db0004] text-white" : "hover:bg-black/5"}`}
-        >
-          {n}
-        </Link>
-      ))}
-    </nav>
   )
 }

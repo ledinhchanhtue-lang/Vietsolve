@@ -167,7 +167,7 @@ export const translations = {
       contactTitle: "Liên hệ",
       address: "",
       startProject: "Bắt đầu dự án của bạn",
-      copyright: "Đã đăng ký bản quyền.",
+      copyright: "Bảo lưu mọi quyền.",
       privacy: "Chính sách bảo mật",
       terms: "Điều khoản sử dụng",
       cookie: "Chính sách Cookie",

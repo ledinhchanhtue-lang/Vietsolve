@@ -1,4 +1,4 @@
-/* Homepage samples — /mau/1, /mau/2, /mau/3. Prefix: m- */
+/* Shared look of both websites (vietsolve.com and vietsolve.vn). Prefix: m- */
 
 html.lenis,
 html.lenis body {
@@ -11,14 +11,47 @@ html.lenis body {
   overflow: hidden;
 }
 
-.m-root {
+:root {
   --red: #db0004;
-  --ember: #8a0003;
   --ink: #15161a;
   --graphite: #4b4f57;
-  --steel: #c9ced4;
-  --mist: #f2f3f5;
   --paper: #ffffff;
+}
+.site-com {
+  --body: var(--display);
+  --paper: #f4f5f6;
+}
+.site-display {
+  font-family: var(--display);
+}
+.site-com .site-display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+.site-vn .site-display {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+/* Inner pages: same body, headings in the voice of each site. */
+.page :is(h1, h2) {
+  font-family: var(--display);
+}
+.site-com .page :is(h1, h2) {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.site-vn .page :is(h1, h2) {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  /* The poster face is narrow: draw it larger at the same nominal size. */
+  font-size-adjust: 0.74;
+  line-height: 1.32;
+}
+
+.m-root {
   position: relative;
   isolation: isolate;
   overflow-x: clip;
@@ -36,27 +69,6 @@ html.lenis body {
 @media (min-width: 1024px) {
   .m-wrap {
     width: min(100% - 5rem, 1360px);
-  }
-}
-
-/* ── Light streaks ─────────────────────────────────────────────────── */
-.m-streak {
-  position: absolute;
-  left: 0;
-  border-radius: 999px;
-  filter: blur(6px);
-  mix-blend-mode: screen;
-  background: linear-gradient(90deg, transparent, #b00003 20%, #ff1a14 45%, #ffd2cc 55%, #ff1a14 70%, transparent);
-  animation: m-streak var(--t, 9s) cubic-bezier(0.45, 0, 0.3, 1) var(--d, 0s) infinite;
-  transform: translate3d(-110%, 0, 0);
-}
-@keyframes m-streak {
-  0% {
-    transform: translate3d(-110%, 0, 0);
-  }
-  70%,
-  100% {
-    transform: translate3d(330%, 0, 0);
   }
 }
 
@@ -175,11 +187,6 @@ html.lenis body {
 }
 
 /* ── Preloader ─────────────────────────────────────────────────────── */
-@property --hole {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: -1%;
-}
 .m-load {
   position: fixed;
   inset: 0;
@@ -194,13 +201,6 @@ html.lenis body {
   to {
     visibility: hidden;
   }
-}
-.m-load[data-exit="iris"] {
-  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.4%));
-}
-.m-load[data-exit="iris"][data-leaving="true"] {
-  --hole: 110%;
-  transition: --hole 1.05s cubic-bezier(0.7, 0, 0.25, 1);
 }
 .m-load[data-exit="lift"][data-leaving="true"] {
   clip-path: inset(0 0 100% 0);
@@ -254,15 +254,11 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .m-streak,
   .m-pill,
   .m-marquee,
   .m-spin,
   .m-ping::after {
     animation: none;
-  }
-  .m-streak {
-    transform: translate3d(40%, 0, 0);
   }
   .m-load {
     display: none;

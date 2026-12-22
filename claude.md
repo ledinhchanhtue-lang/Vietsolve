@@ -14,16 +14,28 @@ AI/Automation là năng lực nổi bật mới, **không lấn át** Branding/M
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind 3 · framer-motion · static export (`output: 'export'`).
 ```bash
 npm install
-npm run dev
-npm run build    # → out/
-npx wrangler pages deploy out --project-name=vietsolve --branch=main --commit-dirty=true
+npm run dev         # .vn  → localhost:3000
+npm run dev:com     # .com → localhost:3000 (chạy 1 bản mỗi lần, máy 8GB RAM)
+npm run build       # cả hai → out-vn/ và out-com/ (hoặc build:vn, build:com)
+npm run preview     # xem bản đã build: .com → localhost:3001, .vn → localhost:3002
+# Deploy .vn (chỉ khi chủ website bảo): 
+npx wrangler pages deploy out-vn --project-name=vietsolve --branch=main --commit-dirty=true
 ```
 
-## ⚠️ THEME TRẮNG — ĐỪNG ĐỔI SANG DARK
-Website đã từng bị redesign thành dark AI-agency rồi **hoàn nguyên về theme trắng** (khôi phục từ commit `6a3c307`). Bản dark nằm ở branch `backup/dark-ai-redesign`.
-- Nền trắng, font Inter (+ Pacifico cho chữ nhấn), màu đỏ nhận diện `red-600/700`.
-- Header nổi bo tròn `navbar.tsx`, menu: **Trang chủ · Về chúng tôi · Dịch vụ · Case Study · Blog · Liên hệ** + VI/EN + CTA "Liên hệ ngay".
-- **KHÔNG** dùng lại: obsidian bg, system-node graph, workflow canvas, chim Lạc data-constellation, menu "Năng lực/Hệ thống AI/Dự án".
+## ⭐ MỘT CODE, HAI WEBSITE (chủ website chốt 22/12/2026)
+| | **vietsolve.com** | **vietsolve.vn** |
+|---|---|---|
+| Trang chủ | "Tháo lắp": xưởng trắng, chim tự ráp rồi tháo từng bộ phận = 6 nhóm dịch vụ | "Áp phích đỏ": nền đỏ, chữ rất lớn, dịch vụ xếp chồng |
+| Chim | Thép + men đỏ, cổ ngắn (`livery="brand"`) | Chim Lạc khắc hoa văn trống đồng, cổ chữ S, mỏ và mào dài, mặt trống sáng ở khớp vai (`livery="lac"`) |
+| Font | Archivo | Big Shoulders (tiêu đề) + Be Vietnam Pro |
+| Thanh menu, chân trang của trang trong | trắng | đỏ |
+
+- `NEXT_PUBLIC_SITE=com|vn` chọn bản build (`lib/site-variant.ts`, mặc định `vn`). `siteConfig.url`, sitemap, canonical tự đổi theo. Email vẫn là `contact@vietsolve.vn`.
+- File khác nhau giữa hai web nằm ở `components/site/com/` và `components/site/vn/`, import bằng `@site/…` (`paths` trong `tsconfig.json` = vn, `tsconfig.com.json` = com; `next.config.mjs` chọn file theo `NEXT_PUBLIC_SITE`. **Đừng** thay bằng alias webpack: `paths` thắng alias, bản .com sẽ ra trang chủ .vn).
+- Dùng chung: `components/site/chrome.tsx` (menu, menu điện thoại, chân trang), `copy.ts` (câu chữ VI/EN của trang chủ), `fx.tsx` (effect), `logo.tsx`, `bird/`. Các trang trong (About, Services…) dùng chung 100%.
+- **Màu:** đỏ `#db0004`, trắng, charcoal `#15161a`. `red-600` của Tailwind đã được đổi thành đúng đỏ này.
+- Tham khảo mgagency.vn **chỉ về effect**, không lấy nội dung, không lấy font Inter Tight.
+- Bản dark cũ ở branch `backup/dark-ai-redesign`. Trang chủ trước đó (trống đồng SVG): commit `4ca0487`.
 
 ## ⚠️ Ảnh doanh nghiệp THẬT — `public/images/company/` (22/07/2026)
 14 ảnh WebP thật do chủ website cấp (đội ngũ + ê-kíp sản xuất: podcast, TVC, nấu ăn, chụp sản phẩm, dựng phim, hậu trường). Metadata ở `lib/content/company-media.ts`, hiển thị qua `components/company/production-gallery.tsx`.
@@ -42,7 +54,7 @@ Website đã từng bị redesign thành dark AI-agency rồi **hoàn nguyên v�
 ## Cấu trúc
 ```
 app/
-  page.tsx           # Homepage (6 section)
+  page.tsx           # Trang chủ: lấy @site/home theo NEXT_PUBLIC_SITE
   services/ case-studies/ about/ blog/ contact/ privacy/ terms/
   sitemap.ts robots.ts not-found.tsx layout.tsx
 lib/
@@ -56,9 +68,7 @@ components/
   ui-kit/button.tsx  # ⭐ 4 loại button duy nhất của cả site
   tech/              # ⭐ lớp hiệu ứng công nghệ (backdrop, layer, hero, logo LED, divider)
   project-visual.tsx # visual sinh theo slug khi dự án chưa có ảnh thật
-  navbar.tsx animated-footer.tsx hero.tsx
-  three-pillars.tsx innovative-services.tsx featured-projects.tsx
-  how-we-work.tsx
+  site/              # ⭐ khung + trang chủ của 2 website (com/, vn/, bird/)
   solutions-page.tsx (services) about-page.tsx case-studies-page.tsx
   contact-page.tsx blog-page.tsx legal-page.tsx
   ui/ (shadcn)
@@ -82,12 +92,8 @@ Rail 6 tab · stage canvas · cột phải (Deliverables + Dự án liên quan +
 ## ⚠️ Project Builder /services = `services/capability-stack.tsx`
 5 bài toán → mỗi bài toán ráp 5 module, **mỗi module có Glyph SVG mini riêng** (không phải pill chữ) + LED rail + **output preview trực quan** riêng (brand-kit/growth-system/product/campaign-wall/automation) + CTA `?service=` đúng (5 CTA khác nhau). Đừng rút gọn về danh sách chữ.
 
-## Homepage journey (6 section)
-Hero → 3 trụ cột (Intelligent/Creative/Innovation) → Hệ sinh thái dịch vụ (6 nhóm) → Đối tác đồng hành (logo wall `featured-projects.tsx`) → Quy trình (3 bước) → Footer.
-**AI/Automation** là 1 trong 6 nhóm dịch vụ — không có section AI riêng, không workflow demo trên homepage.
-
 ## ⚠️ CTA cuối trang = DUY NHẤT ở footer (toàn site)
-Chủ website yêu cầu gom CTA về 1 chỗ. **Đã bỏ section "Final CTA" riêng ở MỌI trang** (Trang chủ, Dịch vụ, Case Study, About) vì nó là 1 dải tối chồng ngay trên footer (cũng tối) → lặp. `components/home-cta.tsx` đã xóa. CTA đóng trang giờ nằm ở **đầu `animated-footer.tsx`** (heading `t.homeCta.title` + body + 1 nút `PrimaryButton` → `/contact`), hiện trên mọi route. **Đừng thêm lại** section CTA riêng ở bất kỳ trang nào. Hero của từng trang vẫn được giữ CTA riêng (không phải "final CTA").
+Chủ website yêu cầu gom CTA về 1 chỗ. CTA đóng trang nằm ở đầu `SiteFooter`, hiện trên mọi trang trong. Hai trang chủ có cảnh liên hệ riêng với chim nên truyền `cta={false}`. **Đừng thêm lại** section CTA riêng ở bất kỳ trang nào. Hero của từng trang vẫn được giữ CTA riêng.
 
 ## 6 nhóm dịch vụ (`lib/content/services.ts`)
 Branding & Strategy · Marketing & Growth · Media & Creative · Website & Digital Products · AI Agents & Automation · Data, SEO & Analytics.
@@ -119,7 +125,7 @@ Homepage: tên + 1 câu + 3 highlight + link. `/services`: danh sách đầy đ�
 | `pillar-visual.tsx` | 3 micro-drawing giá trị cốt lõi (dùng chung homepage + About) |
 
 ## ⚠️ Language switcher VI/EN
-Segmented switch trong `navbar.tsx` (`LanguageToggle`): capsule trắng viền xám, **thumb đỏ trượt** bằng `translate-x` (compositor-only, tắt ở reduced-motion), 2 cell cố định `w-10` để thumb trượt đúng 1 slot, `aria-pressed` cho trạng thái. **Đừng đổi lại thành 2 ô đỏ đặc kiểu utility.**
+`LanguageSwitch` trong `components/site/chrome.tsx`: capsule viền, **thumb trượt** bằng `translate-x`, tự lấy màu của nền đang đứng, 2 cell cố định `w-10`, `aria-pressed`. **Đừng đổi thành 2 ô đỏ đặc kiểu utility.** Cả hai web hiện mở mặc định tiếng Việt.
 
 ## ⚠️ Services showcase — `components/service-showcase.tsx`
 Desktop (lg+): rail 6 tab trái + stage phải, đúng semantics tablist/tab/tabpanel + phím mũi tên (roving tabindex). Mobile giữ card xếp chồng (vẫn mang `id` anchor). Deep-link `/services#<group.id>` tự chọn tab. **Đừng xóa card mobile** — anchor từ homepage phụ thuộc vào chúng.
@@ -127,39 +133,20 @@ Desktop (lg+): rail 6 tab trái + stage phải, đúng semantics tablist/tab/tab
 ## ⚠️ Contact = Project Brief Builder
 Cột trái có **Live Project Preview** (đổi theo tile đã chọn — tái dùng `ServiceVisual`, ghi rõ "Interface demo"; chưa chọn → mosaic 4 dự án thật). Form có **Tóm tắt brief** + progress rail 4 điểm (thông tin liên hệ / loại dự án / nội dung / consent) — pure UI state, không gửi gì thêm.
 
-## ⚠️ Hero homepage = Chim Lạc bay khỏi mặt trống đồng (22/12/2026)
-Chủ website yêu cầu bỏ video nền ("nhìn xấu quá") và lấy logo làm nhân vật chính (tham khảo mgagency.vn). `components/tech/lac-flight.tsx`:
-- **Mặt trống Đông Sơn** vẽ bằng SVG: sao 14 cánh đứng yên, vành hoa văn quay thuận 220s, đàn 10 chim nét viền bay **ngược chiều kim đồng hồ** 80s (đúng chiều trên trống thật).
-- **Chim lớn = path logo thật**, tách 3 lớp bằng clip polygon (`BIRD_PARTS` trong `lib/lac-path.ts`), cánh xoay `rotate3d` quanh trục thân. Góc 0° = đúng logo. Trình tự: vẽ nét viền → đổ màu → đập cánh/lượn → cuộn trang thì bay lên góc phải. **Ở hero chim được tô đặc** (khác About: chỉ viền).
-- 1 vòng rAF, dừng khi ra khỏi màn hình, không chạy ở reduced-motion. Test trong Browser pane đang ẩn thì rAF đứng yên → không phải lỗi.
-- **Đừng thêm lại** video nền, 4 bảng "Interface demo", hay circuit trace vào hero: chúng tranh chỗ với chim.
-
-## 🧪 3 mẫu trang chủ đang chờ chủ website chọn (22/12/2026)
-Chủ website chê trang chủ hiện tại ("ko đẹp, chưa oke") và muốn xem mẫu trên localhost trước: hiện đại như mgagency.vn, **chỉ lấy effect của MG** (không lấy nội dung, không lấy font Inter Tight), giữ màu VietSolve, nhân vật chính là **chim sắt công nghệ**. Chưa deploy, chưa gắn tên miền.
-
-| Route | Mẫu | Ý chính | Font |
-|---|---|---|---|
-| `/mau` | Trang so sánh 3 mẫu | noindex, không link từ site | |
-| `/mau/1` | Đêm thép | Hero đen đỏ, chim lao tới, logo mở thành cổng vào trang trắng | Saira + Be Vietnam Pro |
-| `/mau/2` | Tháo lắp | Nền trắng, chim tự ráp rồi tháo từng bộ phận = 6 nhóm dịch vụ | Archivo |
-| `/mau/3` | Áp phích đỏ | Nền đỏ, chim toàn thép, chữ lớn, dịch vụ xếp chồng | Big Shoulders + Be Vietnam Pro |
-| `/mau/chim` | Bàn thử chim | `?tone=dark (hoặc light, red)&chrome=1&ry=&rx=&flap=&explode=&size=` | |
-
-- **Chim 3D** `components/mau/bird/`: three.js, hình khối và texture sinh bằng code (không có file model). `stage.tsx` là canvas cố định, chim bay giữa các `cues` theo cuộn trang. Trục: +X cánh phải, +Y lên, +Z mỏ.
-- Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng (từng để đỏ → chim đỏ lòm).
-- Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/mau/chim` ở dev, chạy `bakeStudio("dark")` trong console, lưu PNG thành WebP **lossless**. Lý do: lọc trong trình duyệt làm lần mở đầu đứng nhiều giây trên máy card Intel.
+## ⚠️ Chim 3D — `components/site/bird/`
+three.js, hình khối và texture sinh bằng code (không có file model). `stage.tsx` là canvas cố định, chim bay giữa các `cues` theo cuộn trang. Trục: +X cánh phải, +Y lên, +Z mỏ.
+- **Bàn thử:** `/chim?tone=red&lac=1&ry=&rx=&flap=&explode=&size=` — chỉ có khi chạy dev (`page.dev.tsx`), không vào bản build.
+- Chim .vn lấy **tinh thần** chim Lạc trong MV "Come My Way" (mỏ dài, mào hất sau, cổ chữ S), **không chép**: không chất gỗ, không kiểu chạm của họ, không cho người đứng lên chim (MV bị phản đối vì chi tiết đó).
+- Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng.
+- Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/chim` ở dev, chạy `bakeStudio("red")` trong console, lưu PNG thành WebP **lossless**.
 - Đừng bật lại `checkShaderErrors`: nó bắt trình duyệt biên dịch shader tuần tự (đo được 4,4 giây đứng hình).
 - Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
-- `fx.tsx`: bộ effect dùng chung. Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
+- Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
 - Không đặt `clip-path` che 100% lên chính phần tử có `whileInView`: nó không bao giờ được tính là đã vào màn hình.
-- **Logo đúng màu:** chim + VIET đỏ, SOLVE đen, 3 khe trắng trên đuôi. Dùng `components/mau/logo.tsx`; đừng vẽ thẳng `LOGO_TEXT_PATH` một màu (bản trace xếp nhầm 3 khe đuôi vào lớp chữ).
-- Mẫu chưa có: menu mobile, bản tiếng Anh. Làm khi đã chọn mẫu.
-- **Chọn xong:** áp style cho toàn site, xóa `app/mau`, 2 mẫu còn lại, `public/images/mau`, rồi cập nhật lại các mục theme/hero/font ở file này.
+- **Logo đúng màu:** chim + VIET đỏ, SOLVE đen, 3 khe trắng trên đuôi. Dùng `components/site/logo.tsx`; đừng vẽ thẳng `LOGO_TEXT_PATH` một màu (bản trace xếp nhầm 3 khe đuôi vào lớp chữ).
 
-## ⚠️ Chuyển động theo cuộn trang
-- `ui-kit/section-heading.tsx`: tiêu đề section homepage (eyebrow có chim `LacMark` + chữ trượt lên từng dòng, dòng cuối đỏ). Nội dung lấy từ `titleLines: [...]` trong i18n.
-- `how-we-work.tsx`: đường nối chạy theo cuộn, chim bay ở đầu đường, bước nào tới thì sáng. Mobile là ray dọc. Không ghim trang.
-- `navbar.tsx`: ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là hamburger.
+## ⚠️ Thanh menu — `SiteHeader` trong `components/site/chrome.tsx`
+Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. Trang trong có nền đặc. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
 
 ## ⚠️ Contact query param
 `?service=<id>` nhận mọi `group.id` thật (kể cả `data-seo-analytics` → map về Marketing & Growth vì form không có option Data riêng), auto-select tile + scroll tới `#contact-form`. Thêm nhóm dịch vụ mới thì phải thêm mapping trong `contact-page.tsx`.
@@ -211,7 +198,9 @@ Chủ website yêu cầu (22/07/2026): **tự lưu CLAUDE.md và cập nhật Gi
 
 ## Kiểm tra trước khi deploy
 ```bash
-npx tsc --noEmit     # phải 0 lỗi — next.config có ignoreBuildErrors: true nên build KHÔNG bắt lỗi type
+npx tsc --noEmit                        # .vn, phải 0 lỗi
+npx tsc --noEmit -p tsconfig.com.json   # .com, phải 0 lỗi
+# — next.config có ignoreBuildErrors: true nên build KHÔNG bắt lỗi type
 npm run build
 ```
 

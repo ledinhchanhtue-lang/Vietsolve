@@ -4,26 +4,24 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { useRef, useState } from "react"
-import type { AnchorName } from "./bird/build"
-import type { Cue, Shot, StageFrame } from "./bird/stage"
-import { cta, intro, partners, serviceById, steps } from "./content"
-import { SampleFooter } from "./footer"
+import type { AnchorName } from "../bird/build"
+import type { Cue, Shot, StageFrame } from "../bird/stage"
+import { SiteFooter, SiteHeader } from "../chrome"
+import { partners, useCopy } from "../copy"
 import {
   ArrowButton,
   DrawLine,
   Preloader,
   ProgressBar,
   Rise,
-  SampleSwitch,
   SlideLines,
-  TopBar,
   WordReveal,
   useSmoothScroll,
-} from "./fx"
+} from "../fx"
 
-const BirdStage = dynamic(() => import("./bird/stage"), { ssr: false })
+const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
 
-/* Sample 2 — "Tháo lắp". A white workshop. The bird assembles itself, then the
+/* vietsolve.com — "Tháo lắp". A white workshop. The bird assembles itself, then the
    page takes it apart: every assembly of the machine is one VietSolve service. */
 
 const base: Shot = {
@@ -40,47 +38,41 @@ const base: Shot = {
   beat: 1,
 }
 
-type Station = { id: string; anchor: AnchorName; part: string; shot: Partial<Shot>; mobile: Partial<Shot> }
+type Station = { id: string; anchor: AnchorName; shot: Partial<Shot>; mobile: Partial<Shot> }
 const stations: Station[] = [
   {
     id: "branding-strategy",
     anchor: "eye",
-    part: "Mắt: nhìn đúng hướng",
     shot: { x: -0.42, y: -0.42, size: 1.9, rx: 0.1, ry: 0.95, flap: 0.5, explode: 0.3 },
     mobile: { x: -0.7, y: 0.12, size: 1 },
   },
   {
     id: "marketing-growth",
     anchor: "wing",
-    part: "Cánh: tạo lực nâng",
     shot: { x: -0.1, y: 0, size: 1.12, rx: 0.95, ry: 0.35, flap: 0.12, explode: 0.42 },
     mobile: { x: 0, y: 0.42, size: 0.52 },
   },
   {
     id: "media-creative",
     anchor: "tail",
-    part: "Đuôi: giữ dáng bay",
     shot: { x: 0, y: 0.12, size: 1.2, rx: 0.55, ry: 2.45, flap: 0.35, explode: 0.36 },
     mobile: { x: 0, y: 0.45, size: 0.55 },
   },
   {
     id: "website-digital",
     anchor: "chest",
-    part: "Thân: khung chịu lực",
     shot: { x: -0.06, y: 0.02, size: 1.4, rx: -0.5, ry: 0.55, flap: 0.3, explode: 0.5 },
     mobile: { x: 0, y: 0.45, size: 0.6 },
   },
   {
     id: "ai-automation",
     anchor: "core",
-    part: "Lõi: nguồn năng lượng",
     shot: { x: -0.04, y: -0.12, size: 1.42, rx: 0.12, ry: 1.05, flap: 0.6, explode: 0.9, power: 1.5 },
     mobile: { x: 0, y: 0.3, size: 0.58 },
   },
   {
     id: "data-seo-analytics",
     anchor: "wrist",
-    part: "Khớp cánh: tinh chỉnh từng nhịp",
     shot: { x: -0.16, y: -0.05, size: 1.25, rx: 0.6, ry: -0.3, flap: 0.2, explode: 0.34 },
     mobile: { x: -0.4, y: 0.42, size: 0.62 },
   },
@@ -142,7 +134,8 @@ const cues: Cue[] = [
   },
 ]
 
-export default function SampleTwo() {
+export default function Home() {
+  const c = useCopy()
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
   useSmoothScroll(open)
@@ -180,17 +173,13 @@ export default function SampleTwo() {
   }
 
   const s = stations[step]
-  const service = serviceById(s.id)
+  const service = c.serviceById(s.id)
 
   return (
-    <div
-      className="m-root"
-      style={{ fontFamily: "var(--display)", "--paper": "#f4f5f6" } as React.CSSProperties}
-    >
+    <div className="m-root">
       <Preloader exit="lift" ready={ready} onOpen={() => setOpen(true)} />
       <ProgressBar />
-      <TopBar look="white" />
-      <SampleSwitch at={2} />
+      <SiteHeader overlay />
       <BirdStage
         tone="light"
         cues={cues}
@@ -212,7 +201,7 @@ export default function SampleTwo() {
                 className="max-w-[12ch] text-[clamp(2.7rem,min(6.6vw,12vh),7rem)] font-semibold leading-[1.06] tracking-[-0.045em]"
                 style={{ fontStretch: "112%" }}
               >
-                {["Sáu năng lực.", "Một cỗ máy", "tăng trưởng."].map((l, i) => (
+                {c.com.title.map((l, i) => (
                   <span key={l} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                     <motion.span
                       className={`block ${i ? "" : "text-[var(--red)]"}`}
@@ -231,9 +220,9 @@ export default function SampleTwo() {
                 animate={open ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.9, duration: 0.8 }}
               >
-                <p className="text-lg leading-relaxed text-[var(--graphite)]">{intro}</p>
+                <p className="text-lg leading-relaxed text-[var(--graphite)]">{c.intro}</p>
                 <ArrowButton href="/contact" look="red">
-                  Trao đổi dự án
+                  {c.cta.primary}
                 </ArrowButton>
               </motion.div>
             </div>
@@ -245,14 +234,14 @@ export default function SampleTwo() {
           <div className="m-wrap relative z-20 py-32 lg:py-52">
             <WordReveal
               className="max-w-[17ch] text-[clamp(2.2rem,5.4vw,5.4rem)] font-semibold leading-[1.12] tracking-[-0.045em] sm:max-w-[60%]"
-              text="Mỗi bộ phận làm một việc. Ráp lại đúng cách, | cả doanh nghiệp cất cánh."
+              text={c.com.statement}
             />
           </div>
         </section>
 
         {/* ── The machine, taken apart ── */}
         <section ref={area} id="dich-vu" data-tone="light" style={{ height: `${SPAN}vh` }}>
-          <h2 className="sr-only">Dịch vụ</h2>
+          <h2 className="sr-only">{c.servicesTitle}</h2>
           {/* Drawing under the bird, text above it: two pinned layers */}
           <div className="sticky top-0 h-screen overflow-hidden">
             <Blueprint faint />
@@ -298,7 +287,7 @@ export default function SampleTwo() {
                         className="h-[3px] rounded-full bg-[var(--red)] transition-all duration-500"
                         style={{ width: i === step ? 28 : 0 }}
                       />
-                      {serviceById(x.id).name}
+                      {c.serviceById(x.id).name}
                     </button>
                   </li>
                 ))}
@@ -312,7 +301,7 @@ export default function SampleTwo() {
                   transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
                   className="rounded-2xl bg-white p-5 lg:p-7"
                 >
-                  <p className="text-base font-semibold text-[var(--red)]">{s.part}</p>
+                  <p className="text-base font-semibold text-[var(--red)]">{c.com.parts[s.id]}</p>
                   <h3 className="mt-2 text-[clamp(1.7rem,2.6vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
                     {service.name}
                   </h3>
@@ -330,7 +319,7 @@ export default function SampleTwo() {
                     href={`/services#${s.id}`}
                     className="mt-2 inline-flex min-h-[44px] items-center text-base font-semibold underline decoration-[var(--red)] decoration-2 underline-offset-[6px]"
                   >
-                    Xem dịch vụ
+                    {c.seeService}
                   </Link>
                 </motion.div>
               </div>
@@ -347,7 +336,7 @@ export default function SampleTwo() {
           <div className="m-wrap">
             <SlideLines
               className="text-[clamp(2.4rem,5.4vw,5.2rem)] font-semibold leading-[1.08] tracking-[-0.045em]"
-              lines={["Đối tác đồng hành", "cùng VietSolve"]}
+              lines={[...c.t.featured.titleLines]}
             />
             <ul className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-6 lg:mt-20 lg:gap-5">
               {partners.map((p, i) => (
@@ -364,7 +353,7 @@ export default function SampleTwo() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.logo}
-                    alt={`${p.name}, đối tác của VietSolve`}
+                    alt={`${p.name}, ${c.partnerOf}`}
                     loading="lazy"
                     decoding="async"
                     className="max-h-20 max-w-[62%] object-contain lg:max-h-28"
@@ -384,10 +373,10 @@ export default function SampleTwo() {
           <div className="m-wrap">
             <SlideLines
               className="text-[clamp(2.4rem,5.4vw,5.2rem)] font-semibold leading-[1.08] tracking-[-0.045em]"
-              lines={["Từ bài toán", "đến kết quả"]}
+              lines={c.com.process}
             />
             <ol className="mt-16 grid gap-12 md:grid-cols-3 md:gap-0 lg:mt-24">
-              {steps.map((x, i) => (
+              {c.steps.map((x, i) => (
                 <li key={x.name}>
                   <div className="relative">
                     <DrawLine color="#ff3b33" delay={i * 0.35} />
@@ -401,7 +390,9 @@ export default function SampleTwo() {
                     />
                   </div>
                   <Rise delay={i * 0.2} className="pr-10 pt-8">
-                    <p className="text-base text-white/65">Bước {i + 1}</p>
+                    <p className="text-base text-white/65">
+                      {c.step} {i + 1}
+                    </p>
                     <h3 className="mt-2 text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-[-0.035em]">
                       {x.name}
                     </h3>
@@ -420,18 +411,18 @@ export default function SampleTwo() {
               className="max-w-[11ch] text-[clamp(2.7rem,6.6vw,6.8rem)] font-semibold leading-[1.06] tracking-[-0.05em]"
               style={{ fontStretch: "110%" }}
             >
-              Bạn có một bài toán cần giải?
+              {c.com.contact}
             </h2>
-            <p className="max-w-md text-lg leading-relaxed text-[var(--graphite)]">{cta.body}</p>
+            <p className="max-w-md text-lg leading-relaxed text-[var(--graphite)]">{c.cta.body}</p>
             <div>
               <ArrowButton href="/contact" look="red">
-                Trao đổi dự án
+                {c.cta.primary}
               </ArrowButton>
             </div>
           </div>
         </section>
       </main>
-      <SampleFooter tone="light" />
+      <SiteFooter cta={false} />
     </div>
   )
 }

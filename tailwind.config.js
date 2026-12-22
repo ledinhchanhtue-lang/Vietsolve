@@ -12,6 +12,20 @@ module.exports = {
     },
     extend: {
       colors: {
+        // Brand red #db0004 is red-600; the other steps are mixed from it.
+        red: {
+          50: "#fff3f2",
+          100: "#ffe3e1",
+          200: "#ffc9c6",
+          300: "#ff9d98",
+          400: "#ff5f58",
+          500: "#f3221d",
+          600: "#db0004",
+          700: "#b00003",
+          800: "#8a0003",
+          900: "#5f0002",
+          950: "#360001",
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

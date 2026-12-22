@@ -6,7 +6,7 @@ import { createStudio, type StudioTone } from "./materials"
  *
  * Filtering them in the browser compiles the heaviest shaders of the page and
  * froze the first visit for seconds on office laptops. So the filtering is done
- * once on the bench (/mau/chim, window.bakeStudio) and shipped as one lossless
+ * once on the bench (/chim, window.bakeStudio) and shipped as one lossless
  * WebP per tone: 6 cube faces side by side, the roughness levels below each
  * other. Change createStudio() → bake again.
  */

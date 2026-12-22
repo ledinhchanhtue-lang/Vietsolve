@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import Navbar from "@/components/navbar"
-import AnimatedFooter from "@/components/animated-footer"
+import { SiteFooter, SiteHeader } from "@/components/site/chrome"
 import AboutPage from "@/components/about-page"
 
 export const metadata: Metadata = {
@@ -12,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="page min-h-screen bg-white">
+      <SiteHeader />
       <AboutPage />
-      <AnimatedFooter />
+      <SiteFooter />
     </div>
   )
 }

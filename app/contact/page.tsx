@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import TechBackdrop from "@/components/tech/tech-backdrop"
-import Navbar from "@/components/navbar"
-import AnimatedFooter from "@/components/animated-footer"
+import { SiteFooter, SiteHeader } from "@/components/site/chrome"
 import ContactPage from "@/components/contact-page"
 
 export const metadata: Metadata = {
@@ -13,13 +12,13 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="relative min-h-screen bg-white">
+    <div className="page relative min-h-screen bg-white">
       <TechBackdrop />
 
       <div className="relative z-10">
-        <Navbar />
+        <SiteHeader />
         <ContactPage />
-        <AnimatedFooter />
+        <SiteFooter />
       </div>
     </div>
   )

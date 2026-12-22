@@ -35,6 +35,7 @@
   body {
     /* Changed from bg-black text-foreground to light theme */
     @apply bg-white text-gray-900;
+    font-family: var(--body), system-ui, sans-serif;
   }
   /* Safety net for mobile: framer-motion entrance states that translate on X
      (and the wide decorative SVG paths) pushed the document ~24px past a 375px
@@ -98,7 +99,7 @@
    ========================================================================== */
 
 :root {
-  --vs-red: 220 38 38; /* red-600 — the accent */
+  --vs-red: 219 0 4; /* red-600, #db0004 — the accent */
   --vs-red-bright: 239 68 68; /* red-500 — "electric" highlight */
   --vs-coral: 251 113 133; /* rose-400 — warm second accent */
   --vs-cyan: 6 182 212; /* cyan-500 — hairlines only, never a surface */

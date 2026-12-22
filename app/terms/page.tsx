@@ -1,5 +1,4 @@
-import Navbar from "@/components/navbar"
-import AnimatedFooter from "@/components/animated-footer"
+import { SiteFooter, SiteHeader } from "@/components/site/chrome"
 import LegalPage from "@/components/legal-page"
 
 export const metadata = {
@@ -11,10 +10,10 @@ export const metadata = {
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="page min-h-screen bg-white">
+      <SiteHeader />
       <LegalPage kind="terms" />
-      <AnimatedFooter />
+      <SiteFooter />
     </div>
   )
 }

@@ -2,18 +2,18 @@
 
 import dynamic from "next/dynamic"
 import { useEffect, useState } from "react"
-import type { Shot } from "@/components/mau/bird/stage"
+import type { Shot } from "@/components/site/bird/stage"
 
-const BirdStage = dynamic(() => import("@/components/mau/bird/stage"), { ssr: false })
+const BirdStage = dynamic(() => import("@/components/site/bird/stage"), { ssr: false })
 
-/** Bench for looking at the bird alone: /mau/chim?tone=dark&ry=0.6&explode=0.5 */
+/** Bench for looking at the bird alone: /chim?tone=dark&ry=0.6&explode=0.5 */
 export default function Bench() {
   const [q, setQ] = useState<URLSearchParams | null>(null)
   useEffect(() => {
     setQ(new URLSearchParams(location.search))
     // Re-bake the reflections after editing createStudio(): see bird/studio.ts
     if (process.env.NODE_ENV === "development")
-      import("@/components/mau/bird/studio").then((m) => Object.assign(window, { bakeStudio: m.bakeStudio }))
+      import("@/components/site/bird/studio").then((m) => Object.assign(window, { bakeStudio: m.bakeStudio }))
   }, [])
   if (!q) return null
   const n = (k: string, d: number) => Number(q.get(k) ?? d)

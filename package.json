@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "lint": "next lint",
-    "start": "next start"
+    "dev": "node scripts/site.mjs dev vn 3000",
+    "dev:com": "node scripts/site.mjs dev com 3000",
+    "build": "npm run build:vn && npm run build:com",
+    "build:vn": "node scripts/site.mjs build vn",
+    "build:com": "node scripts/site.mjs build com",
+    "preview": "node scripts/preview.mjs",
+    "lint": "next lint"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.2.1",

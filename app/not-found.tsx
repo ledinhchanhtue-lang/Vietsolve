@@ -1,11 +1,10 @@
 import Link from "next/link"
-import Navbar from "@/components/navbar"
-import AnimatedFooter from "@/components/animated-footer"
+import { SiteFooter, SiteHeader } from "@/components/site/chrome"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
+    <div className="page min-h-screen bg-white">
+      <SiteHeader />
       <main className="flex min-h-[65vh] items-center bg-gradient-to-br from-white via-red-50/30 to-gray-50/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <span className="text-sm font-semibold text-red-600 uppercase tracking-wider">404</span>
@@ -31,7 +30,7 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <AnimatedFooter />
+      <SiteFooter />
     </div>
   )
 }
