@@ -64,7 +64,7 @@ const words = {
     vn: {
       h1: "Đưa doanh nghiệp Việt cất cánh",
       top: ["Doanh nghiệp", "Việt"],
-      big: "Cất cánh",
+      big: ["Cất", "cánh"],
       statement: "VIETSOLVE KẾT HỢP CHIẾN LƯỢC, SÁNG TẠO VÀ CÔNG NGHỆ AI TRONG CÙNG MỘT ĐỘI NGŨ.",
       partners: ["Đối tác", "đồng hành"],
       contact: "Bạn có bài toán?",
@@ -101,7 +101,7 @@ const words = {
     vn: {
       h1: "Helping Vietnamese businesses take off",
       top: ["Vietnamese", "business"],
-      big: "Takes off",
+      big: ["Takes", "off"],
       statement: "VIETSOLVE BRINGS STRATEGY, CREATIVITY AND AI TECHNOLOGY TOGETHER IN ONE TEAM.",
       partners: ["Our", "partners"],
       contact: "Got a problem?",

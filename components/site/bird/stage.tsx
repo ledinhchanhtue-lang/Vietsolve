@@ -224,12 +224,13 @@ export default function BirdStage({
         slow = 0
       }
       last = now
-      const target = sample(scrollY)
+      const target = (window as any).__shot ?? sample(scrollY) /*TMP*/
       if (!target) return
       if (!still) t += dt
       if (playing.current) built = Math.min(1, built + dt / 2.1)
       cur = cur && !still ? mix(cur, target, 1 - Math.exp(-dt * 7)) : target
 
+      ;(window as any).__cur = cur /*TMP*/
       // Off the page: stop drawing, keep listening.
       const reach = 2.4 * cur.size
       const away =

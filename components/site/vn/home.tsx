@@ -118,30 +118,33 @@ export default function Home() {
           ref={top}
           id="top"
           data-tone="red"
-          className="relative h-screen min-h-[620px] overflow-hidden bg-[var(--red)] text-white"
-          style={{ "--big": c.lang === "vi" ? "min(23.5vw, 48vh)" : "min(21.5vw, 46vh)" } as CSSProperties}
+          className="relative h-screen min-h-[480px] overflow-hidden bg-[var(--red)] text-white"
+          style={
+            (c.lang === "vi"
+              ? { "--small": "min(11.6vw, 21vh)", "--big": "min(23.5vw, 48vh)" }
+              : { "--small": "min(10.4vw, 21vh)", "--big": "min(21.5vw, 48vh)" }) as CSSProperties
+          }
         >
           <h1 className="sr-only">{c.vn.h1}</h1>
-          {/* On desktop these lines stand on the accents of the big word, whatever the screen shape. */}
+          {/* Behind the bird: beak and wings cross this line. */}
           <motion.p
             aria-hidden="true"
-            className="absolute inset-x-0 top-[11vh] z-20 text-center lg:inset-x-auto lg:bottom-[calc(1.19*var(--big)-2vh)] lg:right-[4.6vw] lg:top-auto lg:text-left"
+            className="absolute inset-x-0 top-[max(10.5vh,78px)] text-center text-[17.5vw] lg:text-[length:var(--small)]"
             style={{ ...poster, y: up, lineHeight: 1.16 }}
           >
             {c.vn.top.map((l, i) => (
-              <span
-                key={l}
-                className="block overflow-hidden text-[17.5vw] lg:text-[min(6.7vw,10.5vh)] lg:leading-[1.12]"
-              >
+              <span key={l} className="block overflow-hidden lg:inline-block lg:align-top">
                 <motion.span className="block" {...line(0.3 + i * 0.07)}>
                   {l}
+                  {i === 0 && <span className="hidden lg:inline">&nbsp;</span>}
                 </motion.span>
               </span>
             ))}
           </motion.p>
+          {/* In front of the bird. The gap leaves room for its body. */}
           <motion.p
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-[12vh] z-20 overflow-hidden text-center lg:bottom-[-2vh]"
+            className="absolute inset-x-0 bottom-[12vh] z-20 overflow-hidden whitespace-nowrap text-center lg:bottom-[-2vh]"
             style={{
               ...poster,
               y: down,
@@ -151,7 +154,9 @@ export default function Home() {
             }}
           >
             <motion.span className="block" {...line(0.42)}>
-              {c.vn.big}
+              {c.vn.big[0]}
+              <span className="inline-block w-[0.34em]" />
+              {c.vn.big[1]}
             </motion.span>
           </motion.p>
         </section>
