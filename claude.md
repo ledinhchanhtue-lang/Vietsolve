@@ -18,9 +18,11 @@ npm run dev         # .vn  → localhost:3000
 npm run dev:com     # .com → localhost:3000 (chạy 1 bản mỗi lần, máy 8GB RAM)
 npm run build       # cả hai → out-vn/ và out-com/ (hoặc build:vn, build:com)
 npm run preview     # xem bản đã build: .com → localhost:3001, .vn → localhost:3002
-# Deploy .vn (chỉ khi chủ website bảo): 
-npx wrangler pages deploy out-vn --project-name=vietsolve --branch=main --commit-dirty=true
+# Deploy (chỉ khi chủ website bảo). Mỗi website một dự án Pages, đừng đưa nhầm:
+npx wrangler pages deploy out-vn  --project-name=vietsolve     --branch=main --commit-dirty=true
+npx wrangler pages deploy out-com --project-name=vietsolve-com --branch=main --commit-dirty=true
 ```
+Token wrangler trên máy này đã hết hạn (12/2026). Cách khác: nén **nội dung** `out-vn/` hoặc `out-com/` thành zip rồi tải lên ở dash → Workers & Pages → dự án → Create deployment.
 
 ## ⭐ MỘT CODE, HAI WEBSITE (chủ website chốt 22/12/2026)
 | | **vietsolve.com** | **vietsolve.vn** |
@@ -221,14 +223,15 @@ npm run build
 Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative, Technology & Growth Agency". Organization schema (chỉ dữ liệu verified). sitemap/robots có `dynamic="force-static"`. 1 H1/trang.
 
 ## Hạ tầng
-- **Hosting:** Cloudflare Pages, project `vietsolve` → https://vietsolve.pages.dev
-- **vietsolve.vn** — 🟢 LIVE (zone `757478975aeea2fa2c4719e1181b606d`, NS adele/damian).
-- **Email Lark GIỮ NGUYÊN:** MX×3 larksuite.com + SPF + verify TXT. **ĐỪNG ĐỘNG MX.**
-- **vietsolve.com** — Mắt Bão đã gỡ khóa, chưa trỏ.
+- **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Cả hai đã lên bản mới ngày 22/12/2026.
+- **Tên miền:** cả hai đăng ký tại **iNET** (22/12/2026 → 22/12/2027), đã thêm vào Cloudflare gói Free. Nameserver phải là `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`.
+- ⏳ **Đang dở (22/12/2026):** iNET đòi chủ tài khoản xác thực lại mới cho đổi nameserver. Đổi xong, chờ zone "Active" rồi mới gắn được `@` + `www` vào từng dự án Pages (Custom domains). Trong zone còn các bản ghi A/AAAA của trang chờ OneSite, phải thay bằng CNAME của Pages lúc gắn. Liên kết `vietsolve.vn` cũ (lỗi) đã gỡ khỏi dự án `vietsolve` để gắn lại; `www.vietsolve.vn` vẫn còn dòng lỗi.
+- **Email: Oxmail của iNET**, không còn Lark. Mỗi tên miền 5 bản ghi: MX `gw.oxmail.vn`, `mail` (DNS only), SPF, DMARC, DKIM. **ĐỪNG ĐỘNG.** Bản gốc và cách quay lại: `docs/dns-2026-12-22.md`.
 - **Sau deploy: purge cache** (dash → Caching → Purge Everything) — route mới có thể bị edge cache 404 lúc propagate.
 
 ## Email công ty
-Lark Standard F3, org `LJKNZL57744`, admin `ujpwldb6q2it.jp.larksuite.com/admin`.
+- Hiện tại: gói dùng thử Oxmail Ox-1 ở iNET cho cả hai tên miền, **chưa tạo hộp thư nào (0/1)** tính tới 22/12/2026, nên `contact@vietsolve.vn` trên web chưa nhận được thư.
+- Trước đây: Lark Standard F3, org `LJKNZL57744`, admin `ujpwldb6q2it.jp.larksuite.com/admin`. Bản ghi MX của Lark không còn trong DNS.
 
 ## Baseline QA (đo thật trên vietsolve.vn, 375×812 — 2026-07-21)
 | Chỉ số | Giá trị |
@@ -247,7 +250,7 @@ Lark Standard F3, org `LJKNZL57744`, admin `ujpwldb6q2it.jp.larksuite.com/admin`
 ## 🔧 NỢ KỸ THUẬT — việc còn lại
 1. **`next.config.mjs` vẫn bật `ignoreBuildErrors: true` + `ignoreDuringBuilds: true`.** Chính nó đã che 2 lỗi type thật (`variant="slim"` ở hero, union type i18n). Giờ tsc đã sạch → **nên tắt** để build tự bắt lỗi. Chờ chủ website quyết vì đổi hành vi build.
 2. **Form vẫn fallback mailto** tới khi có endpoint.
-3. **`vietsolve.com` chưa trỏ** — Mắt Bão đã gỡ khóa, cần đổi zone + NS (có OTP).
+3. **Hai tên miền chưa trỏ xong** — xem mục "Đang dở" ở phần Hạ tầng.
 4. **Modal case-study chưa verify bằng click thật** — `requestAnimationFrame` không chạy trong browser điều khiển qua CDP. Fix phòng thủ đã vào (bỏ `AnimatePresence` vì exit animation giữ overlay vô hình nuốt mọi click), cần click thử trên máy thật.
 
 ---
