@@ -56,11 +56,14 @@ export const siteConfig = {
     phone: unverified<string>(),
 
     /**
-     * TODO — NEEDS VERIFICATION.
-     * The previous site contained two contradictory addresses
-     * (Tôn Đức Thắng vs. Saigon Centre / Lê Lợi). Both removed.
+     * Registered head office, exactly as on the business registration
+     * certificate (first issued 21/12/2026). Footer, contact page and
+     * schema.org all read it from here.
      */
-    address: unverified<{ line1: string; line2: string; mapUrl?: string }>(),
+    address: verified<{ line1: string; line2: string; mapUrl?: string }>({
+      line1: "655 Đường Điện Biên Phủ, Phường Thạnh Mỹ Tây",
+      line2: "Thành phố Hồ Chí Minh, Việt Nam",
+    }),
 
     /** TODO — NEEDS VERIFICATION. Response-time promises must be operationally real. */
     responseTime: unverified<{ vi: string; en: string }>(),

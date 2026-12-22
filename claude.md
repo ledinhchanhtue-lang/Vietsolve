@@ -246,7 +246,7 @@ Lark Standard F3, org `LJKNZL57744`, admin `ujpwldb6q2it.jp.larksuite.com/admin`
 |---|---|---|
 | Xác nhận `contact@vietsolve.vn` có người đọc | `site-config.ts` | Đang render ở footer + contact |
 | Hotline thật | `site-config.ts` → `contact.phone` | Chưa hiện |
-| Địa chỉ thật | `site-config.ts` → `contact.address` | Chưa hiện |
+| ~~Địa chỉ thật~~ | `site-config.ts` → `contact.address` | ✅ 655 Đường Điện Biên Phủ, P. Thạnh Mỹ Tây, TP.HCM (theo giấy ĐKDN 21/12/2026). Hiện ở footer, trang Liên hệ, schema.org |
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
 | Ảnh dự án | `/public/images/work/` → `projects.ts` `image` | ✅ 2Phong · Nam Hải · MJade đã có ảnh thật (cover full-bleed). Các dự án mới vẫn dùng visual sinh tự động tới khi có ảnh |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |

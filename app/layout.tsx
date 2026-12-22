@@ -58,6 +58,16 @@ const organizationSchema = {
   name: siteConfig.name,
   url: siteConfig.url,
   logo: `${siteConfig.url}/images/logo-vietsolve-official.png`,
+  ...(siteConfig.contact.address.verified && siteConfig.contact.address.value
+    ? {
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.contact.address.value.line1,
+          addressLocality: "Thành phố Hồ Chí Minh",
+          addressCountry: "VN",
+        },
+      }
+    : {}),
   ...(siteConfig.contact.email.verified && siteConfig.contact.email.value
     ? {
         contactPoint: {
