@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Radar, Shapes, Waypoints } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
+import { SectionHeading } from "@/components/ui-kit/section-heading"
 import { IconTile } from "@/components/ui-kit/icon-tile"
 import { PillarVisual } from "@/components/pillar-visual"
 
@@ -22,20 +23,9 @@ export default function ThreePillars() {
   ]
 
   return (
-    <section className="py-16 lg:py-24 bg-white">
+    <section className="py-16 lg:py-24 bg-gradient-to-b from-white/0 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16"
-        >
-          <p className="text-xs sm:text-sm font-semibold text-red-600 uppercase tracking-wider">
-            {t.pillars.eyebrow}
-          </p>
-          <h2 className="mt-3 text-3xl lg:text-4xl font-bold text-gray-900">{t.pillars.title}</h2>
-        </motion.div>
+        <SectionHeading eyebrow={t.pillars.eyebrow} lines={t.pillars.titleLines} className="mb-12 lg:mb-16" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {pillars.map((p, index) => (

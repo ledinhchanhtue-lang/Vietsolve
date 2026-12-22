@@ -4,7 +4,7 @@ import Link from "next/link"
 import { LedLogo } from "@/components/tech/led-logo"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { PrimaryButton } from "@/components/ui-kit/button"
 import { useLanguage } from "@/lib/i18n"
 import { hasInsights } from "@/lib/content/insights"
@@ -14,6 +14,21 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { lang, toggle, t } = useLanguage()
   const pathname = usePathname()
+  const [isHidden, setIsHidden] = useState(false)
+
+  /* Steps aside while reading down, returns on the first scroll up. The 8px
+     threshold ignores trackpad jitter and iOS rubber-banding. */
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 8) return
+      setIsHidden(y > last && y > 400)
+      last = y
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   /* Blog is hidden until there is a real article; the /blog route stays live. */
   const links = [
@@ -37,7 +52,14 @@ export default function Navbar() {
         Chuyển tới nội dung chính
       </a>
 
-    <header className="fixed top-4 left-4 right-4 z-50 mx-auto max-w-7xl">
+    <header
+      className={cn(
+        "fixed top-4 left-4 right-4 z-50 mx-auto max-w-7xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        // Keyboard focus always brings it back; an open menu never leaves.
+        "has-[:focus-visible]:translate-y-0",
+        isHidden && !isMenuOpen && "-translate-y-[160%]",
+      )}
+    >
       <nav
         className="relative bg-white/80 backdrop-blur-md border rounded-2xl shadow-lg overflow-hidden"
         style={{ borderColor: "rgb(var(--vs-red) / 0.3)" }}
@@ -57,7 +79,7 @@ export default function Navbar() {
               </Link>
             </div>
 
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <div className="flex items-center space-x-6">
                 {links.map((link) => (
                   <Link
@@ -77,7 +99,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="hidden md:flex items-center space-x-4">
+            <div className="hidden lg:flex items-center space-x-4">
               <LanguageToggle lang={lang} toggle={toggle} />
               {/* Last two AnimatedButton call sites, replaced so the header CTA
                   shares the light-sweep and glow of every other primary. */}
@@ -86,7 +108,7 @@ export default function Navbar() {
               </PrimaryButton>
             </div>
 
-            <div className="md:hidden flex items-center space-x-2">
+            <div className="lg:hidden flex items-center space-x-2">
               <LanguageToggle lang={lang} toggle={toggle} />
               <button
                 type="button"
@@ -107,7 +129,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-gray-200 bg-white/90 backdrop-blur-md rounded-b-2xl">
+          <div className="lg:hidden border-t border-gray-200 bg-white/90 backdrop-blur-md rounded-b-2xl">
             <div className="px-6 py-4 space-y-3">
               {links.map((link) => (
                 <Link

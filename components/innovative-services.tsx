@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { useLanguage } from "@/lib/i18n"
+import { SectionHeading } from "@/components/ui-kit/section-heading"
 import { serviceGroups } from "@/lib/content/services"
 import { TextLink, SecondaryButton } from "@/components/ui-kit/button"
 import { TechLayer } from "@/components/tech/tech-layer"
@@ -53,21 +54,12 @@ export default function InnovativeServices() {
       </TechLayer>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-12 lg:mb-16"
-        >
-          <p className="text-xs sm:text-sm font-semibold text-red-600 uppercase tracking-wider">
-            {t.ecosystem.eyebrow}
-          </p>
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
-            {t.ecosystem.title}
-          </h2>
-          <p className="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">{t.ecosystem.subtitle}</p>
-        </motion.div>
+        <SectionHeading
+          eyebrow={t.ecosystem.eyebrow}
+          lines={t.ecosystem.titleLines}
+          subtitle={t.ecosystem.subtitle}
+          className="mb-12 lg:mb-16"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {serviceGroups.map((group, index) => {

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/i18n"
+import { SectionHeading } from "@/components/ui-kit/section-heading"
 import { TextLink } from "@/components/ui-kit/button"
 import { TechLayer } from "@/components/tech/tech-layer"
 
@@ -39,25 +40,12 @@ export default function FeaturedProjects() {
       </TechLayer>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12"
-        >
-          <div>
-            <p className="text-xs sm:text-sm font-semibold text-red-600 uppercase tracking-wider">
-              {t.featured.eyebrow}
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
-              {t.featured.title}
-            </h2>
-          </div>
+        <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeading eyebrow={t.featured.eyebrow} lines={t.featured.titleLines} align="left" />
           <div className="shrink-0">
             <TextLink href="/case-studies">{t.featured.viewAll}</TextLink>
           </div>
-        </motion.div>
+        </div>
 
         {/* Logo wall — real partner logos in bordered plates, full colour, a
             subtle lift and LED edge on hover. One system, honest assets. */}

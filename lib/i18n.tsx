@@ -34,7 +34,7 @@ export const translations = {
     },
     pillars: {
       eyebrow: "CÁCH VIETSOLVE TẠO GIÁ TRỊ",
-      title: "Trí tuệ · Sáng tạo · Đổi mới",
+      titleLines: ["Trí tuệ · Sáng tạo · Đổi mới"],
       p1Title: "Trí tuệ",
       p1En: "Intelligent",
       p1Desc: "Dữ liệu, insight và tư duy chiến lược giúp xác định đúng bài toán.",
@@ -47,14 +47,14 @@ export const translations = {
     },
     ecosystem: {
       eyebrow: "HỆ SINH THÁI DỊCH VỤ",
-      title: "Sáu nhóm dịch vụ trong một hệ thống",
+      titleLines: ["Sáu nhóm dịch vụ", "trong một hệ thống"],
       subtitle: "Từ chiến lược thương hiệu đến công nghệ và automation — kết nối trong cùng một đội ngũ.",
       viewAll: "Xem tất cả dịch vụ",
       explore: "Xem dịch vụ",
     },
     featured: {
       eyebrow: "ĐỐI TÁC",
-      title: "Đối tác đồng hành cùng VietSolve",
+      titleLines: ["Đối tác đồng hành", "cùng VietSolve"],
       subtitle: "Mỗi dự án là một bài toán riêng về thương hiệu, sản phẩm số và tăng trưởng.",
       viewAll: "Xem tất cả dự án",
     },
@@ -140,7 +140,7 @@ export const translations = {
       workStripTitle: "Một số dự án VietSolve đã thực hiện",
     },
     howWeWork: {
-      title: "Cách chúng tôi làm việc",
+      titleLines: ["Cách chúng tôi", "làm việc"],
       subtitle: "Một quy trình rõ ràng, đồng hành cùng bạn từ bài toán đến kết quả.",
       step1Title: "Khám phá",
       step1Desc: "Phân tích mục tiêu, khách hàng, thương hiệu và bài toán vận hành.",
@@ -201,7 +201,7 @@ export const translations = {
     },
     pillars: {
       eyebrow: "HOW VIETSOLVE CREATES VALUE",
-      title: "Intelligent · Creative · Innovation",
+      titleLines: ["Intelligent · Creative · Innovation"],
       p1Title: "Intelligent",
       p1En: "Trí tuệ",
       p1Desc: "Data, insight and strategic thinking to define the right problem.",
@@ -214,14 +214,14 @@ export const translations = {
     },
     ecosystem: {
       eyebrow: "SERVICE ECOSYSTEM",
-      title: "Six service groups in one system",
+      titleLines: ["Six service groups", "in one system"],
       subtitle: "From brand strategy to technology and automation — connected inside one team.",
       viewAll: "View all services",
       explore: "View service",
     },
     featured: {
       eyebrow: "PARTNERS",
-      title: "Partners who work with VietSolve",
+      titleLines: ["Partners who work", "with VietSolve"],
       subtitle: "Each project is its own problem across brand, digital products and growth.",
       viewAll: "View all projects",
     },
@@ -301,7 +301,7 @@ export const translations = {
       workStripTitle: "A few projects VietSolve has delivered",
     },
     howWeWork: {
-      title: "How We Work",
+      titleLines: ["How we work,", "step by step"],
       subtitle: "A clear process that stays with you from problem to result.",
       step1Title: "Discover",
       step1Desc: "We analyse goals, customers, brand and the operating problem.",

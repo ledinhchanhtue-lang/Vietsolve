@@ -42,7 +42,7 @@ Website đã từng bị redesign thành dark AI-agency rồi **hoàn nguyên v�
 ## Cấu trúc
 ```
 app/
-  page.tsx           # Homepage (7 section)
+  page.tsx           # Homepage (6 section)
   services/ case-studies/ about/ blog/ contact/ privacy/ terms/
   sitemap.ts robots.ts not-found.tsx layout.tsx
 lib/
@@ -50,7 +50,7 @@ lib/
   i18n.tsx           # VI/EN (translations.vi / .en, as const)
   content/
     services.ts      # ⭐ 6 nhóm dịch vụ (homepage + /services dùng chung)
-    projects.ts      # 4 dự án thật
+    projects.ts      # 3 dự án thật
     insights.ts      # rỗng (Blog empty state)
 components/
   ui-kit/button.tsx  # ⭐ 4 loại button duy nhất của cả site
@@ -58,7 +58,7 @@ components/
   project-visual.tsx # visual sinh theo slug khi dự án chưa có ảnh thật
   navbar.tsx animated-footer.tsx hero.tsx
   three-pillars.tsx innovative-services.tsx featured-projects.tsx
-  how-we-work.tsx home-cta.tsx
+  how-we-work.tsx
   solutions-page.tsx (services) about-page.tsx case-studies-page.tsx
   contact-page.tsx blog-page.tsx legal-page.tsx
   ui/ (shadcn)
@@ -127,14 +127,22 @@ Desktop (lg+): rail 6 tab trái + stage phải, đúng semantics tablist/tab/tab
 ## ⚠️ Contact = Project Brief Builder
 Cột trái có **Live Project Preview** (đổi theo tile đã chọn — tái dùng `ServiceVisual`, ghi rõ "Interface demo"; chưa chọn → mosaic 4 dự án thật). Form có **Tóm tắt brief** + progress rail 4 điểm (thông tin liên hệ / loại dự án / nội dung / consent) — pure UI state, không gửi gì thêm.
 
-## ⚠️ Hero homepage = Agency Operating Table
-4 module artifact trong `hero-tech.tsx`: brand board · media timeline (có playhead) · browser window · AI chat + chip CRM. LED sáng tuần tự Brand→Media→Website→AI 1 lần khi load. Hover: module tiến lên, module khác mờ. Mỗi module ghi "Interface demo". **Đừng thay bằng skeleton bar hay hình trừu tượng.**
+## ⚠️ Hero homepage = Chim Lạc bay khỏi mặt trống đồng (22/12/2026)
+Chủ website yêu cầu bỏ video nền ("nhìn xấu quá") và lấy logo làm nhân vật chính (tham khảo mgagency.vn). `components/tech/lac-flight.tsx`:
+- **Mặt trống Đông Sơn** vẽ bằng SVG: sao 14 cánh đứng yên, vành hoa văn quay thuận 220s, đàn 10 chim nét viền bay **ngược chiều kim đồng hồ** 80s (đúng chiều trên trống thật).
+- **Chim lớn = path logo thật**, tách 3 lớp bằng clip polygon (`BIRD_PARTS` trong `lib/lac-path.ts`), cánh xoay `rotate3d` quanh trục thân. Góc 0° = đúng logo. Trình tự: vẽ nét viền → đổ màu → đập cánh/lượn → cuộn trang thì bay lên góc phải. **Ở hero chim được tô đặc** (khác About: chỉ viền).
+- 1 vòng rAF, dừng khi ra khỏi màn hình, không chạy ở reduced-motion. Test trong Browser pane đang ẩn thì rAF đứng yên → không phải lỗi.
+- **Đừng thêm lại** video nền, 4 bảng "Interface demo", hay circuit trace vào hero: chúng tranh chỗ với chim.
+
+## ⚠️ Chuyển động theo cuộn trang
+- `ui-kit/section-heading.tsx`: tiêu đề section homepage (eyebrow có chim `LacMark` + chữ trượt lên từng dòng, dòng cuối đỏ). Nội dung lấy từ `titleLines: [...]` trong i18n.
+- `how-we-work.tsx`: đường nối chạy theo cuộn, chim bay ở đầu đường, bước nào tới thì sáng. Mobile là ray dọc. Không ghim trang.
+- `navbar.tsx`: ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là hamburger.
 
 ## ⚠️ Contact query param
 `?service=<id>` nhận mọi `group.id` thật (kể cả `data-seo-analytics` → map về Marketing & Growth vì form không có option Data riêng), auto-select tile + scroll tới `#contact-form`. Thêm nhóm dịch vụ mới thì phải thêm mapping trong `contact-page.tsx`.
 
-## ⚠️ Pseudo-3D depth — dùng đúng 2 pattern này
-- **Panel stack** (hero): container `perspective` + `preserve-3d`, layer con `translateZ` âm dần + shadow làm depth. Chỉ hiện ≥ xl **và hero content phải giữ `xl:pr-[360px]`** — bỏ padding đó là headline chui xuống dưới stack (đã đo 96px chồng thật ở 1280).
+## ⚠️ Pseudo-3D depth — dùng đúng pattern này
 - **Offset plate**: `<span aria-hidden className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl border border-red-100/80 bg-gradient-to-br from-red-50/70 to-gray-50" />` đặt TRƯỚC card trong 1 wrapper `relative` (form Contact, featured project, visual Blog). Không nghiêng xoay liên tục, không 3D nặng.
 
 ## ⚠️ Button system — dùng `components/ui-kit/button.tsx`
@@ -150,7 +158,9 @@ Lớp hiệu ứng công nghệ dùng chung cho cả site. **Đừng tự chế 
 |---|---|
 | `tech-backdrop.tsx` | Nền tĩnh toàn site (grid + aura + circuit). **Thay cho** `animated-background/background-paths/background-stripes` đã xóa |
 | `tech-layer.tsx` | Bọc mọi lớp trang trí có animation; IntersectionObserver bật/tắt `data-tech-active` → CSS pause khi ngoài viewport |
-| `hero-tech.tsx` | Nền hero: grid L2 + 3 trace + node + parallax chuột |
+| `hero-tech.tsx` | Nền hero: grid L2 + 1 quầng đỏ, mờ dần ở đáy |
+| `lac-flight.tsx` | Trống đồng + chim Lạc bay ở hero |
+| `lac-mark.tsx` | Chim Lạc dạng icon nhỏ (`currentColor`) |
 | `led-logo.tsx` | Logo + dải sáng LED (mask bằng chính file PNG → sáng chạy theo contour chim Lạc) |
 | `tech-divider.tsx` | Divider có đèn chạy + node pulse |
 
@@ -165,7 +175,7 @@ Lớp hiệu ứng công nghệ dùng chung cho cả site. **Đừng tự chế 
 - Mọi animation lặp phải có class `.vs-anim` → mới pause được khi ngoài viewport và tắt được ở `prefers-reduced-motion`.
 - Layer chỉ desktop thì thêm `.vs-desktop`.
 - Neon chỉ ở hover / active / line / 1 từ trong heading. **Không** glow thường trực cả box.
-- Tỷ lệ màu: ~85% trắng/charcoal, ~12% đỏ brand, ≤3% cyan (chỉ 1 trace duy nhất ở hero).
+- Tỷ lệ màu: ~85% trắng/charcoal, ~12% đỏ brand, ≤3% cyan.
 - `.vs-dash` (stroke-dashoffset) **tắt trên mobile** — nó repaint SVG mỗi frame, không chạy trên compositor.
 
 ## ⚠️ Mobile: đừng animate `x` trên element full-width
@@ -184,7 +194,7 @@ npm run build
 ```
 
 ## Asset
-- `public/videos/hero-bg.mp4` — drone footage thật của VietSolve (720p/30fps/no-audio/faststart, ~9.6MB).
+- Video nền hero cũ (`public/videos/hero-bg.mp4`, drone footage thật, ~9.6MB) đã gỡ 22/12/2026. Lấy lại: `git checkout cc3788c -- public/videos`.
 - `app/icon.png` + `app/apple-icon.png` — chim Lạc đỏ cắt từ logo chính thức (file convention của Next, **đừng** thêm block `icons` vào `layout.tsx`).
 - `public/og.png` — og:image + twitter:image.
 

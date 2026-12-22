@@ -481,6 +481,72 @@
   animation: vs-ring 1.9s ease-out infinite;
 }
 
+/* ---------- Masked headline lines -----------------------------------------
+   The padding/negative-margin pair gives Vietnamese stacked accents and the
+   script word room inside the mask without changing the line height. */
+.vs-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.2em 0.3em;
+  margin-block: -0.2em -0.3em;
+}
+.vs-line-in {
+  display: block;
+  animation: vs-line-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes vs-line-up {
+  from {
+    transform: translateY(130%);
+  }
+}
+
+/* ---------- Lạc flight (components/tech/lac-flight.tsx) ------------------- */
+@keyframes lac-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lac-spin {
+  animation: lac-spin 120s linear infinite;
+  will-change: transform;
+}
+/* Outline draws for 1.7s (.vs-draw); the fill fades in over it and stays. */
+.lac-fill {
+  perspective: 640px; /* must sit on the direct parent of the wings */
+  animation: vs-fill-in 0.6s ease-out 1.25s backwards;
+}
+.lac-outline {
+  opacity: 0;
+  animation: lac-outline-out 0.4s ease-out 1.7s backwards;
+}
+@keyframes lac-outline-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.lac-streak {
+  background: linear-gradient(90deg, transparent, rgb(var(--vs-red) / 0.75));
+  opacity: 0;
+  animation: lac-streak 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes lac-streak {
+  0% {
+    transform: translateX(34%) scaleX(0.2);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: translateX(-42%) scaleX(1);
+    opacity: 0;
+  }
+}
+
 /* ---------- Pause anything outside the viewport ---------------------------
    TechLayer flips data-tech-active; an animation nobody can see should not
    cost a frame. */
@@ -522,6 +588,9 @@
     animation: none !important;
     stroke-dasharray: none;
     stroke-dashoffset: 0;
+  }
+  .vs-line-in {
+    animation: none !important;
   }
   /* Scene entrances collapse to an instant show */
   .vs-scene {
