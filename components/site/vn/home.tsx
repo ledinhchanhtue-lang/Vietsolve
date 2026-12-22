@@ -49,6 +49,9 @@ const cues: Cue[] = [
     mobile: { size: 0.9 },
   },
   { el: "#gioi-thieu", at: 0.3, view: 0.5, shot: { ...base, x: 1.4, y: 2.9, size: 1.2, ry: 1.2, rz: 0.5 } },
+  // Gone while the sheets stack up: the last one shrinks and would show a stray wing.
+  { el: "#dich-vu", at: 0, view: 0.4, shot: { ...base, x: 1.4, y: 2.9, size: 0.01, ry: 1.2, rz: 0.5 } },
+  { el: "#lien-he", at: 0, view: 1.2, shot: { ...base, x: -1.3, y: -2, size: 0.01, ry: 1, rz: 0.4 } },
   {
     el: "#lien-he",
     at: 0,
@@ -296,9 +299,13 @@ function StepRow({ n, name, children }: { n: number; name: string; children: Rea
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 72%"] })
   const x = useTransform(scrollYProgress, [0, 1], [n % 2 ? "-30%" : "30%", "0%"])
   return (
-    <li ref={ref} className="overflow-hidden border-t-2 border-[#15161a] py-8 lg:py-10">
+    <li ref={ref} className="overflow-hidden border-t-2 border-[#15161a] py-6 lg:py-7">
       <div className="m-wrap grid gap-3 lg:grid-cols-[8fr_4fr] lg:items-center">
-        <motion.h3 className="text-[clamp(3.6rem,12vw,12rem)]" style={{ ...poster, x: still ? 0 : x }}>
+        {/* Own layer: stacked Vietnamese accents rise above the line box and left a trail while sliding. */}
+        <motion.h3
+          className="text-[clamp(3.6rem,12vw,12rem)]"
+          style={{ ...poster, lineHeight: 1.2, willChange: "transform", x: still ? 0 : x }}
+        >
           <span className="text-[var(--red)]">{n}.</span> {name}
         </motion.h3>
         <p className="max-w-sm text-lg leading-relaxed text-[var(--graphite)]">{children}</p>
