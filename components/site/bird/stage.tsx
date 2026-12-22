@@ -43,11 +43,49 @@ export type StageFrame = {
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
-const ease = (x: number) => x * x * (3 - 2 * x)
 
 function mix(a: Shot, b: Shot, k: number): Shot {
   const out = {} as Shot
   for (const key of Object.keys(a) as Array<keyof Shot>) out[key] = lerp(a[key], b[key], k)
+  return out
+}
+
+type Mark = { y: number; shot: Shot; slope: Shot }
+
+/**
+ * How fast every value should be changing as the bird passes each mark. Without this it
+ * would brake to a stop at every mark. Monotone cubic (Fritsch–Butland): the bird never
+ * overshoots a shot, and two equal shots in a row still hold it still.
+ */
+function chart(list: Array<{ y: number; shot: Shot }>): Mark[] {
+  const at = [...list].sort((a, b) => a.y - b.y)
+  return at.map((m, i) => {
+    const slope = {} as Shot
+    const [a, b] = [at[i - 1], at[i + 1]]
+    for (const key of Object.keys(m.shot) as Array<keyof Shot>) {
+      slope[key] = 0
+      if (!a || !b) continue
+      const h0 = m.y - a.y || 1
+      const h1 = b.y - m.y || 1
+      const d0 = (m.shot[key] - a.shot[key]) / h0
+      const d1 = (b.shot[key] - m.shot[key]) / h1
+      if (d0 * d1 > 0) slope[key] = (3 * (h0 + h1)) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1)
+    }
+    return { ...m, slope }
+  })
+}
+
+function between(a: Mark, b: Mark, y: number): Shot {
+  const h = b.y - a.y || 1
+  const k = (y - a.y) / h
+  const [k2, k3] = [k * k, k * k * k]
+  const out = {} as Shot
+  for (const key of Object.keys(a.shot) as Array<keyof Shot>)
+    out[key] =
+      (2 * k3 - 3 * k2 + 1) * a.shot[key] +
+      (k3 - 2 * k2 + k) * h * a.slope[key] +
+      (3 * k2 - 2 * k3) * b.shot[key] +
+      (k3 - k2) * h * b.slope[key]
   return out
 }
 
@@ -151,17 +189,18 @@ export default function BirdStage({
 
     let w = 1
     let h = 1
-    let marks: Array<{ y: number; shot: Shot }> = []
+    let marks: Mark[] = []
     const measure = () => {
       const m = small()
-      marks = cueRef.current
-        .flatMap((c) => {
+      marks = chart(
+        cueRef.current.flatMap((c) => {
           const box = document.querySelector(c.el)?.getBoundingClientRect()
           if (!box) return []
           const y = box.top + scrollY + box.height * c.at - innerHeight * (c.view ?? 0)
           return [{ y, shot: m && c.mobile ? { ...c.shot, ...c.mobile } : c.shot }]
-        })
-        .sort((a, b) => a.y - b.y)
+        }),
+      )
+      ;(window as any).__marks = marks.map((q) => [Math.round(q.y), q.shot.x, q.shot.y, q.shot.size]) /*TMP*/
     }
     const resize = () => {
       w = el.clientWidth
@@ -175,10 +214,7 @@ export default function BirdStage({
       if (!marks.length) return null
       if (y <= marks[0].y) return marks[0].shot
       for (let i = 1; i < marks.length; i++)
-        if (y < marks[i].y) {
-          const a = marks[i - 1]
-          return mix(a.shot, marks[i].shot, ease((y - a.y) / (marks[i].y - a.y || 1)))
-        }
+        if (y < marks[i].y) return between(marks[i - 1], marks[i], y)
       return marks[marks.length - 1].shot
     }
 
@@ -207,6 +243,8 @@ export default function BirdStage({
     let t = 0
     let built = still || !intro ? 1 : 0
     let slow = 0
+    let flight = 0 // 0 = hovering, 1 = crossing the page
+    let phase = 0 // of the wing beat
     let hidden = false
     let live = false // shaders compiled, reflections loaded
     let gone = false // component removed
@@ -228,7 +266,12 @@ export default function BirdStage({
       if (!target) return
       if (!still) t += dt
       if (playing.current) built = Math.min(1, built + dt / 2.1)
-      cur = cur && !still ? mix(cur, target, 1 - Math.exp(-dt * 7)) : target
+      const from: Shot = cur ?? target
+      cur = still ? target : mix(from, target, 1 - Math.exp(-dt * 7))
+      // The wings work harder while the bird travels.
+      const speed = dt ? Math.hypot(cur.x - from.x, cur.y - from.y) / dt : 0
+      flight = lerp(flight, Math.min(1, speed / 1.6), 1 - Math.exp(-dt * 3))
+      if (!still) phase += dt * (2.1 + flight * 4)
 
       ;(window as any).__cur = cur /*TMP*/
       // Off the page: stop drawing, keep listening.
@@ -268,7 +311,7 @@ export default function BirdStage({
       )
       bird.setPose(
         {
-          flap: cur.flap + wave * 0.24 * cur.beat * arrive,
+          flap: cur.flap + Math.sin(phase) * (0.24 + flight * 0.12) * cur.beat * arrive,
           spread: cur.spread * (0.35 + 0.65 * arrive),
           explode: Math.max(cur.explode, 1.25 * (1 - arrive)),
           power: cur.power * (0.2 + 0.8 * arrive),
@@ -282,7 +325,9 @@ export default function BirdStage({
       scene.environmentRotation.y = t * 0.1 + pointer.sx * 0.35
       key.target.position.copy(rig.position)
       key.position.copy(rig.position).add(v.set(3, 7, 6))
+      const __a = performance.now() /*TMP*/
       renderer.render(scene, camera)
+      ;(window as any).__cost = [__a - now, performance.now() - __a, renderer.info.render.calls, renderer.info.render.triangles] /*TMP*/
       if (!el.dataset.ready) {
         el.dataset.ready = "1"
         ready.current?.()

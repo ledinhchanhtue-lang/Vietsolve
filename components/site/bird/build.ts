@@ -8,6 +8,7 @@ import {
   loftGeometry,
   plateGeometry,
 } from "./geometry"
+import { fuse } from "./fuse"
 import { createMaterials, glowTexture, seeded, type Livery } from "./materials"
 
 /** Places a callout line can point at. */
@@ -340,7 +341,8 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
   anchor("tail", tail, [0, 0.05, -0.8])
 
   /* ── Wings ────────────────────────────────────────────────────────────── */
-  const joints: Array<{ shoulder: THREE.Group; elbow: THREE.Group; wrist: THREE.Group }> = []
+  const joints: Array<Record<"mirror" | "shoulder" | "elbow" | "wrist", THREE.Group>> = []
+  const drums: THREE.Group[] = []
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
 
   const makeWing = (side: 1 | -1) => {
@@ -359,7 +361,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
     const wrist = new THREE.Group()
     wrist.position.copy(Wr)
     elbow.add(wrist)
-    joints.push({ shoulder, elbow, wrist })
+    joints.push({ mirror, shoulder, elbow, wrist })
 
     const bones: Array<[THREE.Group, THREE.Vector3, number, number, number]> = [
       [shoulder, E, 0.155, 0.135, 2],
@@ -483,6 +485,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
       drum.position.set(0.352, -0.04, 0.1)
       drum.rotation.set(0, P / 2 + 0.06, 0)
       mirror.add(drum)
+      drums.push(drum)
       const face = add(drum, new THREE.CircleGeometry(0.3, 56), mat.drum)
       face.position.z = 0.03
       spins.push(face)
@@ -510,15 +513,11 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
 
   const lit = [...mat.flight, ...mat.covert]
 
-  /** Drive every joint and plate from one pose. */
-  function setPose({ flap, explode, spread, power }: BirdPose, t: number) {
-    for (const { shoulder, elbow, wrist } of joints) {
-      // Each joint lags the one before it: that is what reads as a wing beat.
-      shoulder.rotation.z = flap * 0.8
-      shoulder.rotation.x = -flap * 0.12
-      elbow.rotation.z = flap * 0.35 - 0.1
-      wrist.rotation.z = flap * 0.45 - 0.06
-    }
+  /* Closed armour is hundreds of plates that do not move against each other. Drawn one
+     by one they cost about 570 draw calls a frame, so while the bird is whole it shows
+     one merged copy per joint instead. */
+  let whole = false
+  const placeParts = (explode: number, spread: number) => {
     for (const f of feathers) f.mesh.rotation.y = f.closed + (f.open - f.closed) * spread
     for (const p of parts) {
       const e = explode <= 0 ? 0 : ease(clamp(explode * 1.3 - p.delay))
@@ -529,6 +528,26 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
         p.rest.z + p.turn.z * e * 0.35,
       )
     }
+  }
+  placeParts(0, 1)
+  const fused = fuse(
+    [root, head, tail, ...drums, ...joints.flatMap((j) => [j.mirror, j.shoulder, j.elbow, j.wrist])],
+    new Set<THREE.Object3D>([inner, core, ...spins]),
+  )
+
+  /** Drive every joint and plate from one pose. */
+  function setPose({ flap, explode, spread, power }: BirdPose, t: number) {
+    for (const { shoulder, elbow, wrist } of joints) {
+      // Each joint lags the one before it: that is what reads as a wing beat.
+      shoulder.rotation.z = flap * 0.8
+      shoulder.rotation.x = -flap * 0.12
+      elbow.rotation.z = flap * 0.35 - 0.1
+      wrist.rotation.z = flap * 0.45 - 0.06
+    }
+    const closed = explode < 0.001 && spread > 0.999
+    if (!closed || !whole) placeParts(closed ? 0 : explode, closed ? 1 : spread)
+    if (closed !== whole) fused.show(closed)
+    whole = closed
     for (const o of spins) o.rotation.z = t * 0.3
     core.rotation.set(t * 0.5, t * 0.7, 0)
     const beat = 1 + Math.sin(t * 2.4) * 0.12
@@ -546,6 +565,8 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
   }
 
   function dispose() {
+    fused.show(false)
+    fused.dispose()
     root.traverse((o) => {
       if (o instanceof THREE.Mesh) o.geometry.dispose()
     })

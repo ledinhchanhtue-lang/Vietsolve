@@ -27,28 +27,28 @@ const base: Shot = {
   power: 1,
   beat: 1,
 }
-/* The bird always flies in three-quarter view, beak to the right. */
+/* The bird always flies in three-quarter view, beak to the right. Cues run in scroll order:
+   a cue that lands before the one above it makes the bird turn back. */
 const cues: Cue[] = [
+  // Taking off between the two lines: head over the first, body in the gap of the second.
   {
     el: "#top",
     at: 0,
-    shot: { ...base, x: -0.1, y: -0.02, size: 1.1, rx: 0.06, ry: 0.94, rz: 0.12, flap: 0.68, beat: 0.6 },
-    mobile: { x: 0.02, y: -0.1, size: 0.54 },
+    shot: { ...base, x: -0.03, y: -0.19, size: 1.18, rx: -0.5, ry: 0.8, rz: 0.15, flap: 0.42, beat: 0.6 },
+    mobile: { x: 0, y: -0.02, size: 0.6 },
   },
   {
     el: "#top",
-    at: 0.35,
-    shot: { ...base, x: 0.06, y: 0.12, size: 1.5, rx: 0.16, ry: 1.12, rz: 0.24, flap: 0.3 },
-    mobile: { x: 0.04, y: 0.16, size: 0.62 },
+    at: 0.3,
+    shot: { ...base, x: 0.06, y: 0.34, size: 1.36, rx: -0.42, ry: 0.88, rz: 0.2, flap: 0.46 },
+    mobile: { x: 0.06, y: 0.4, size: 0.66 },
   },
   {
     el: "#top",
-    at: 1,
-    view: 0.9,
-    shot: { ...base, x: 0.9, y: 1.7, size: 1.9, rx: 0.1, ry: 1.2, rz: 0.5, flap: 0.75 },
-    mobile: { size: 0.9 },
+    at: 0.85,
+    shot: { ...base, x: 0.5, y: 2.5, size: 1.6, rx: -0.3, ry: 1, rz: 0.3, flap: 0.6 },
+    mobile: { x: 0.5, y: 1.9, size: 0.8 },
   },
-  { el: "#gioi-thieu", at: 0.3, view: 0.5, shot: { ...base, x: 1.4, y: 2.9, size: 1.2, ry: 1.2, rz: 0.5 } },
   // Gone while the sheets stack up: the last one shrinks and would show a stray wing.
   { el: "#dich-vu", at: 0, view: 0.4, shot: { ...base, x: 1.4, y: 2.9, size: 0.01, ry: 1.2, rz: 0.5 } },
   { el: "#lien-he", at: 0, view: 1.2, shot: { ...base, x: -1.3, y: -2, size: 0.01, ry: 1, rz: 0.4 } },
@@ -249,8 +249,13 @@ function Sheet({ s, i }: { s: Service; i: number }) {
   const look = looks[i % 3]
   return (
     <div ref={ref} data-tone={look.tone} className="sticky top-0 z-20 h-screen min-h-[600px]">
+      {/* A gradient, not a box-shadow: the blur of a sheet this large froze the page for 80 ms. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 -top-5 h-14 bg-gradient-to-t from-black/[.14] to-transparent"
+      />
       <motion.article
-        className="relative grid h-full overflow-hidden rounded-t-[28px] shadow-[0_-6px_24px_rgba(0,0,0,.16)] lg:grid-cols-[7fr_5fr]"
+        className="relative grid h-full overflow-hidden rounded-t-[28px] lg:grid-cols-[7fr_5fr]"
         style={{
           background: look.background,
           color: look.color,
