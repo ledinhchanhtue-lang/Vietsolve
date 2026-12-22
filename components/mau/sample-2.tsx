@@ -144,6 +144,7 @@ const cues: Cue[] = [
 
 export default function SampleTwo() {
   const [open, setOpen] = useState(false)
+  const [ready, setReady] = useState(false)
   useSmoothScroll(open)
 
   const area = useRef<HTMLElement>(null)
@@ -186,11 +187,18 @@ export default function SampleTwo() {
       className="m-root"
       style={{ fontFamily: "var(--display)", "--paper": "#f4f5f6" } as React.CSSProperties}
     >
-      <Preloader exit="lift" onOpen={() => setOpen(true)} />
+      <Preloader exit="lift" ready={ready} onOpen={() => setOpen(true)} />
       <ProgressBar />
       <TopBar look="white" />
       <SampleSwitch at={2} />
-      <BirdStage tone="light" cues={cues} play={open} onFrame={onFrame} className="z-10" />
+      <BirdStage
+        tone="light"
+        cues={cues}
+        play={open}
+        onReady={() => setReady(true)}
+        onFrame={onFrame}
+        className="z-10"
+      />
 
       <main id="main">
         {/* ── Opening ── */}
@@ -358,6 +366,7 @@ export default function SampleTwo() {
                     src={p.logo}
                     alt={`${p.name}, đối tác của VietSolve`}
                     loading="lazy"
+                    decoding="async"
                     className="max-h-20 max-w-[62%] object-contain lg:max-h-28"
                   />
                 </motion.li>

@@ -2,13 +2,7 @@
 
 import dynamic from "next/dynamic"
 import Link from "next/link"
-import {
-  motion,
-  useMotionValueEvent,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "framer-motion"
+import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { useRef, useState } from "react"
 import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
 import type { Cue, Shot } from "./bird/stage"
@@ -59,7 +53,7 @@ const cues: Cue[] = [
   {
     el: "#top",
     at: 0,
-    shot: { ...base, x: 0.4, y: 0.1, size: 1.14, rx: -0.72, ry: 0.42, rz: 0.12, flap: 0.46 },
+    shot: { ...base, x: 0.4, y: 0.1, size: 1.14, rx: -0.72, ry: 0.42, rz: 0.12, flap: 0.34, beat: 0.6 },
     mobile: { x: 0.12, y: 0.16, size: 0.5 },
   },
   {
@@ -215,6 +209,7 @@ const giant = {
 
 export default function SampleOne() {
   const [open, setOpen] = useState(false)
+  const [ready, setReady] = useState(false)
   useSmoothScroll(open)
   const calm = useCalm()
 
@@ -242,11 +237,17 @@ export default function SampleOne() {
 
   return (
     <div className="m-root" style={{ fontFamily: "var(--body)" }}>
-      <Preloader exit="iris" onOpen={() => setOpen(true)} />
+      <Preloader exit="iris" ready={ready} onOpen={() => setOpen(true)} />
       <ProgressBar />
       <TopBar />
       <SampleSwitch at={1} />
-      <BirdStage tone="dark" cues={calm ? calmCues : cues} play={open} className="z-10" />
+      <BirdStage
+        tone="dark"
+        cues={calm ? calmCues : cues}
+        play={open}
+        onReady={() => setReady(true)}
+        className="z-10"
+      />
       {!calm && <Gate p={p} />}
 
       <main id="main">
@@ -380,6 +381,7 @@ export default function SampleOne() {
                   src={s.photo.src}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-[72%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   style={{ objectPosition: s.photo.at }}
                 />

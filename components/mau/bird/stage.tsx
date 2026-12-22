@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
 import { buildBird, type AnchorName, type BirdPose, type SteelBird } from "./build"
-import { createStudio, type Livery, type StudioTone } from "./materials"
+import type { Livery, StudioTone } from "./materials"
+import { loadStudio } from "./studio"
 
 /** Where the bird is and what it is doing at one point of the page. */
 export type Shot = BirdPose & {
@@ -61,6 +62,7 @@ export default function BirdStage({
   play = true,
   intro = true,
   onFrame,
+  onReady,
   className = "",
 }: {
   tone: StudioTone
@@ -71,15 +73,19 @@ export default function BirdStage({
   /** false = start fully assembled. */
   intro?: boolean
   onFrame?: (f: StageFrame) => void
+  /** The first picture is on screen (or WebGL is not available). */
+  onReady?: () => void
   className?: string
 }) {
   const host = useRef<HTMLDivElement>(null)
   const playing = useRef(play)
   const frame = useRef(onFrame)
+  const ready = useRef(onReady)
   const cueRef = useRef(cues)
   const [failed, setFailed] = useState(false)
   playing.current = play
   frame.current = onFrame
+  ready.current = onReady
   cueRef.current = cues
 
   useEffect(() => {
@@ -94,6 +100,7 @@ export default function BirdStage({
       })
     } catch {
       setFailed(true)
+      ready.current?.()
       return
     }
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -104,16 +111,14 @@ export default function BirdStage({
     renderer.setClearColor(0, 0)
     renderer.toneMapping = THREE.NeutralToneMapping
     renderer.toneMappingExposure = tone === "light" ? 1.02 : 1.1
+    // Reading the shader log forces the browser to finish each compile in turn.
+    renderer.debug.checkShaderErrors = false
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
     el.appendChild(renderer.domElement)
     renderer.domElement.style.cssText = "display:block;width:100%;height:100%"
 
     const scene = new THREE.Scene()
-    const pmrem = new THREE.PMREMGenerator(renderer)
-    const studio = createStudio(tone)
-    const env = pmrem.fromScene(studio, 0.015)
-    scene.environment = env.texture
     scene.environmentIntensity = { light: 1.05, dark: 1.3, red: 1.25 }[tone]
 
     const key = new THREE.DirectionalLight("#ffffff", tone === "light" ? 1.6 : 2)
@@ -203,6 +208,8 @@ export default function BirdStage({
     let built = still || !intro ? 1 : 0
     let slow = 0
     let hidden = false
+    let live = false // shaders compiled, reflections loaded
+    let gone = false // component removed
 
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick)
@@ -225,11 +232,11 @@ export default function BirdStage({
 
       // Off the page: stop drawing, keep listening.
       const reach = 2.4 * cur.size
-      const gone =
+      const away =
         Math.abs(cur.y) * (VIEW / 2) - reach > VIEW / 2 ||
         Math.abs(cur.x) * (VIEW / 2) * camera.aspect - reach * 1.4 > (VIEW / 2) * camera.aspect ||
         cur.size < 0.02
-      if (gone) {
+      if (away) {
         if (!hidden) {
           renderer.clear()
           // An empty canvas still costs a full-screen blend; take it out.
@@ -275,33 +282,41 @@ export default function BirdStage({
       key.target.position.copy(rig.position)
       key.position.copy(rig.position).add(v.set(3, 7, 6))
       renderer.render(scene, camera)
-      el.dataset.ready = "1"
+      if (!el.dataset.ready) {
+        el.dataset.ready = "1"
+        ready.current?.()
+      }
       frame.current?.({ bird, t, project, scroll: scrollY })
     }
     const wake = () => {
       cancelAnimationFrame(raf)
-      if (!document.hidden) {
+      if (live && !document.hidden) {
         last = performance.now()
         raf = requestAnimationFrame(tick)
       }
     }
     document.addEventListener("visibilitychange", wake)
-    wake()
+    let env: THREE.Texture | null = null
+    const start = async () => {
+      env = await loadStudio(tone).catch(() => null)
+      if (gone) return env?.dispose()
+      scene.environment = env
+      // Compiles in the background, so the preloader keeps moving.
+      await renderer.compileAsync(scene, camera)
+      if (gone) return
+      live = true
+      wake()
+    }
+    start()
 
     return () => {
+      gone = true
       cancelAnimationFrame(raf)
       document.removeEventListener("visibilitychange", wake)
       removeEventListener("pointermove", onMove)
       ro.disconnect()
       bird.dispose()
-      env.dispose()
-      pmrem.dispose()
-      studio.traverse((o) => {
-        if (o instanceof THREE.Mesh) {
-          o.geometry.dispose()
-          ;(o.material as THREE.Material).dispose()
-        }
-      })
+      env?.dispose()
       renderer.dispose()
       renderer.domElement.remove()
     }

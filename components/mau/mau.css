@@ -188,7 +188,7 @@ html.lenis body {
   place-items: center;
   background: #fff;
   /* Never trap the reader if scripts fail. */
-  animation: m-load-off 0.01s 7s forwards;
+  animation: m-load-off 0.01s 10s forwards;
 }
 @keyframes m-load-off {
   to {

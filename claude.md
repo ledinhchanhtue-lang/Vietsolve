@@ -147,6 +147,8 @@ Chủ website chê trang chủ hiện tại ("ko đẹp, chưa oke") và muốn 
 
 - **Chim 3D** `components/mau/bird/`: three.js, hình khối và texture sinh bằng code (không có file model). `stage.tsx` là canvas cố định, chim bay giữa các `cues` theo cuộn trang. Trục: +X cánh phải, +Y lên, +Z mỏ.
 - Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng (từng để đỏ → chim đỏ lòm).
+- Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/mau/chim` ở dev, chạy `bakeStudio("dark")` trong console, lưu PNG thành WebP **lossless**. Lý do: lọc trong trình duyệt làm lần mở đầu đứng nhiều giây trên máy card Intel.
+- Đừng bật lại `checkShaderErrors`: nó bắt trình duyệt biên dịch shader tuần tự (đo được 4,4 giây đứng hình).
 - Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
 - `fx.tsx`: bộ effect dùng chung. Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
 - Không đặt `clip-path` che 100% lên chính phần tử có `whileInView`: nó không bao giờ được tính là đã vào màn hình.

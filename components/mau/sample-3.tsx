@@ -91,6 +91,7 @@ const poster = {
 
 export default function SampleThree() {
   const [open, setOpen] = useState(false)
+  const [ready, setReady] = useState(false)
   useSmoothScroll(open)
   const top = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: top, offset: ["start start", "end start"] })
@@ -105,10 +106,17 @@ export default function SampleThree() {
 
   return (
     <div className="m-root" style={{ fontFamily: "var(--body)" }}>
-      <Preloader exit="doors" onOpen={() => setOpen(true)} />
+      <Preloader exit="doors" ready={ready} onOpen={() => setOpen(true)} />
       <TopBar look="bar" />
       <SampleSwitch at={3} />
-      <BirdStage tone="red" livery="chrome" cues={cues} play={open} className="z-10" />
+      <BirdStage
+        tone="red"
+        livery="chrome"
+        cues={cues}
+        play={open}
+        onReady={() => setReady(true)}
+        className="z-10"
+      />
 
       <main id="main">
         {/* ── Poster ── */}
@@ -275,6 +283,7 @@ function Sheet({ s, i }: { s: Service; i: number }) {
             src={s.photo.src}
             alt=""
             loading="lazy"
+            decoding="async"
             className="absolute inset-0 h-[112%] w-full object-cover"
             style={{ objectPosition: s.photo.at, y: still ? 0 : drift }}
           />

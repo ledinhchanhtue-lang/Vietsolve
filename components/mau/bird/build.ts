@@ -108,9 +108,19 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
     add(root, new THREE.TubeGeometry(curve, closed ? 40 : 60, r, 6, closed), m).castShadow = false
   }
   for (let t = 0.08; t < 0.97; t += 0.074)
-    tube(Array.from({ length: 14 }, (_, i) => inside(t, (i / 14) * P * 2, 0.8)), 0.011, true, mat.steel)
+    tube(
+      Array.from({ length: 14 }, (_, i) => inside(t, (i / 14) * P * 2, 0.8)),
+      0.011,
+      true,
+      mat.steel,
+    )
   for (const a of [0, P, P * 0.62, -P * 0.62])
-    tube(Array.from({ length: 16 }, (_, i) => inside(0.03 + (i / 15) * 0.94, a, 0.8)), a ? 0.012 : 0.022, false, mat.dark)
+    tube(
+      Array.from({ length: 16 }, (_, i) => inside(0.03 + (i / 15) * 0.94, a, 0.8)),
+      a ? 0.012 : 0.022,
+      false,
+      mat.dark,
+    )
   const rows = [0.03, 0.15, 0.27, 0.385, 0.49, 0.585, 0.665]
   for (let i = 0; i < rows.length - 1; i++) {
     const [t0, t1] = [rows[i], rows[i + 1]]
@@ -398,7 +408,10 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
 
     specs.forEach((f, i) => {
       const pivot = new THREE.Group()
-      pivot.position.copy(f.end).multiplyScalar(f.s).add(V(0, -0.012 - i * 0.0012, -0.03))
+      pivot.position
+        .copy(f.end)
+        .multiplyScalar(f.s)
+        .add(V(0, -0.012 - i * 0.0012, -0.03))
       f.g.add(pivot)
       const primary = f.g === wrist
       const flight = add(
@@ -492,7 +505,7 @@ export function buildBird(livery: Livery = "brand", coreGain = 1) {
       mat.inner,
       mat.enamel,
       mat.glow,
-    ] as THREE.MeshPhysicalMaterial[]) {
+    ] as THREE.MeshStandardMaterial[]) {
       for (const k of ["map", "roughnessMap", "emissiveMap"] as const) m[k]?.dispose()
       m.dispose()
     }

@@ -198,7 +198,7 @@ export function createMaterials(livery: Livery) {
   const scratch = brushed(7)
   const feather = (seed: number, style: FeatherStyle) => {
     const { map, orm, glow } = featherMaps(seed, style, livery)
-    return new THREE.MeshPhysicalMaterial({
+    return new THREE.MeshStandardMaterial({
       map,
       roughnessMap: orm,
       metalnessMap: orm,
@@ -207,8 +207,6 @@ export function createMaterials(livery: Livery) {
       emissiveMap: glow,
       emissive: new THREE.Color("#ff2a1c"),
       emissiveIntensity: 1.4,
-      clearcoat: style === "steel" ? 0 : 0.7,
-      clearcoatRoughness: 0.2,
       side: THREE.DoubleSide,
     })
   }
@@ -282,12 +280,7 @@ export function createStudio(tone: StudioTone) {
   }[tone]
   scene.background = new THREE.Color(room)
 
-  const panel = (
-    color: string,
-    power: number,
-    size: [number, number],
-    at: [number, number, number],
-  ) => {
+  const panel = (color: string, power: number, size: [number, number], at: [number, number, number]) => {
     const m = new THREE.Mesh(
       new THREE.PlaneGeometry(...size),
       new THREE.MeshBasicMaterial({

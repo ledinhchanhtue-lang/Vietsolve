@@ -44,16 +44,34 @@ export function useSmoothScroll(ready = true) {
 }
 
 /** The logo draws itself, fills with red, then the page opens. */
-export function Preloader({ exit, onOpen }: { exit: "iris" | "lift" | "doors"; onOpen: () => void }) {
+export function Preloader({
+  exit,
+  ready,
+  onOpen,
+}: {
+  exit: "iris" | "lift" | "doors"
+  /** The bird is ready to be shown. */
+  ready: boolean
+  onOpen: () => void
+}) {
+  const [drawn, setDrawn] = useState(false)
   const [stage, setStage] = useState<"draw" | "leaving" | "gone">("draw")
   const open = useRef(onOpen)
   open.current = onOpen
 
   useEffect(() => {
     const quick = matchMedia("(prefers-reduced-motion: reduce)").matches
-    const a = setTimeout(() => setStage("leaving"), quick ? 0 : 2150)
-    return () => clearTimeout(a)
+    const a = setTimeout(() => setDrawn(true), quick ? 0 : 2150)
+    // Never hold the reader for longer than this.
+    const b = setTimeout(() => setStage((s) => (s === "draw" ? "leaving" : s)), 8000)
+    return () => {
+      clearTimeout(a)
+      clearTimeout(b)
+    }
   }, [])
+  useEffect(() => {
+    if (drawn && ready) setStage((s) => (s === "draw" ? "leaving" : s))
+  }, [drawn, ready])
   useEffect(() => {
     if (stage !== "leaving") return
     open.current()
@@ -505,6 +523,7 @@ export function PartnerMarquee({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={p.logo}
+            decoding="async"
             alt={hidden || i >= partners.length ? "" : `${p.name}, đối tác của VietSolve`}
             className="max-h-20 w-auto max-w-[68%] object-contain lg:max-h-24"
           />

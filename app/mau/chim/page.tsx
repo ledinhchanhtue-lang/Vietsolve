@@ -9,7 +9,12 @@ const BirdStage = dynamic(() => import("@/components/mau/bird/stage"), { ssr: fa
 /** Bench for looking at the bird alone: /mau/chim?tone=dark&ry=0.6&explode=0.5 */
 export default function Bench() {
   const [q, setQ] = useState<URLSearchParams | null>(null)
-  useEffect(() => setQ(new URLSearchParams(location.search)), [])
+  useEffect(() => {
+    setQ(new URLSearchParams(location.search))
+    // Re-bake the reflections after editing createStudio(): see bird/studio.ts
+    if (process.env.NODE_ENV === "development")
+      import("@/components/mau/bird/studio").then((m) => Object.assign(window, { bakeStudio: m.bakeStudio }))
+  }, [])
   if (!q) return null
   const n = (k: string, d: number) => Number(q.get(k) ?? d)
   const tone = (q.get("tone") ?? "dark") as "dark" | "light" | "red"

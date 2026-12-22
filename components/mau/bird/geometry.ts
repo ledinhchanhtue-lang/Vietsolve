@@ -166,8 +166,14 @@ export function hull(t: number, a: number) {
   const cy = Math.sign(o) * Math.pow(Math.abs(o), e)
   const rx = profile(RX, k)
   const ry = profile(RY, k)
-  const p = c.clone().addScaledVector(X, rx * sx).addScaledVector(up, ry * cy)
-  const n = new THREE.Vector3().addScaledVector(X, s / rx).addScaledVector(up, o / ry).normalize()
+  const p = c
+    .clone()
+    .addScaledVector(X, rx * sx)
+    .addScaledVector(up, ry * cy)
+  const n = new THREE.Vector3()
+    .addScaledVector(X, s / rx)
+    .addScaledVector(up, o / ry)
+    .normalize()
   return { p, n, c }
 }
 
@@ -290,12 +296,7 @@ export function loftGeometry(sections: Array<Array<[number, number, number]>>, c
 }
 
 /** Armour segment along a wing bone: a blunt aerofoil from p0 to p1. */
-export function armGeometry(
-  p0: THREE.Vector3,
-  p1: THREE.Vector3,
-  r0: number,
-  r1: number,
-) {
+export function armGeometry(p0: THREE.Vector3, p1: THREE.Vector3, r0: number, r1: number) {
   const dir = p1.clone().sub(p0)
   const len = dir.length()
   dir.normalize()
@@ -316,7 +317,10 @@ export function armGeometry(
   const ring = (s: number, r: number, inset: number) => {
     const c = p0.clone().addScaledVector(dir, len * s)
     return shape.map(([b, u]) => {
-      const p = c.clone().addScaledVector(back, b * r * inset).addScaledVector(up, u * r * inset)
+      const p = c
+        .clone()
+        .addScaledVector(back, b * r * inset)
+        .addScaledVector(up, u * r * inset)
       return [p.x, p.y, p.z] as [number, number, number]
     })
   }
