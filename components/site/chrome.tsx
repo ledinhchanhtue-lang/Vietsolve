@@ -105,8 +105,17 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         style={overlay ? { color: PAINT[tone].color } : PAINT[tone]}
       >
         <div className="m-wrap flex h-[76px] items-center justify-between gap-4">
-          <Link href="/" aria-label={c.home} className="flex min-h-[44px] items-center">
-            <Logo id="logo-top" mono={!light} className="h-11" />
+          <Link
+            href="/"
+            aria-label={c.home}
+            className={cn(
+              "flex min-h-[44px] items-center",
+              // Same white label as the menu: the bird's wing passes behind the logo too.
+              overlay && "-ml-3 bg-white px-3 py-1",
+              overlay && SITE === "com" && "rounded-2xl",
+            )}
+          >
+            <Logo id="logo-top" mono={!overlay && !light} className="h-11" />
           </Link>
           <nav
             aria-label={c.pages}

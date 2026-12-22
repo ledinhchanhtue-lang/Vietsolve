@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
-import { useRef, useState, type ReactNode } from "react"
+import { useRef, useState, type CSSProperties, type ReactNode } from "react"
 import type { Cue, Shot } from "../bird/stage"
 import { SiteFooter, SiteHeader } from "../chrome"
 import { useCopy, type Service } from "../copy"
@@ -119,17 +119,19 @@ export default function Home() {
           id="top"
           data-tone="red"
           className="relative h-screen min-h-[620px] overflow-hidden bg-[var(--red)] text-white"
+          style={{ "--big": c.lang === "vi" ? "min(23.5vw, 48vh)" : "min(21.5vw, 46vh)" } as CSSProperties}
         >
           <h1 className="sr-only">{c.vn.h1}</h1>
+          {/* On desktop these lines stand on the accents of the big word, whatever the screen shape. */}
           <motion.p
             aria-hidden="true"
-            className="absolute inset-x-0 top-[11vh] z-20 text-center lg:inset-x-auto lg:right-[4.6vw] lg:top-[34vh] lg:text-left"
+            className="absolute inset-x-0 top-[11vh] z-20 text-center lg:inset-x-auto lg:bottom-[calc(1.19*var(--big)-2vh)] lg:right-[4.6vw] lg:top-auto lg:text-left"
             style={{ ...poster, y: up, lineHeight: 1.16 }}
           >
             {c.vn.top.map((l, i) => (
               <span
                 key={l}
-                className="block overflow-hidden text-[17.5vw] lg:text-[min(6.7vw,12vh)] lg:leading-[1.12]"
+                className="block overflow-hidden text-[17.5vw] lg:text-[min(6.7vw,10.5vh)] lg:leading-[1.12]"
               >
                 <motion.span className="block" {...line(0.3 + i * 0.07)}>
                   {l}
@@ -143,7 +145,7 @@ export default function Home() {
             style={{
               ...poster,
               y: down,
-              fontSize: c.lang === "vi" ? "min(23.5vw, 48vh)" : "min(21.5vw, 46vh)",
+              fontSize: "var(--big)",
               lineHeight: 1.16,
               paddingTop: "0.14em",
             }}

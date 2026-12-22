@@ -148,7 +148,7 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 - **Logo đúng màu:** chim + VIET đỏ, SOLVE đen, 3 khe trắng trên đuôi. Dùng `components/site/logo.tsx`; đừng vẽ thẳng `LOGO_TEXT_PATH` một màu (bản trace xếp nhầm 3 khe đuôi vào lớp chữ).
 
 ## ⚠️ Thanh menu — `SiteHeader` trong `components/site/chrome.tsx`
-Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. Trang trong có nền đặc. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
+Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. Logo và menu nằm trên **nhãn trắng đặc** vì cánh chim bay qua phía sau; đừng bỏ nhãn. Trang trong có nền đặc. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
 
 ## ⚠️ Contact query param
 `?service=<id>` nhận mọi `group.id` thật (kể cả `data-seo-analytics` → map về Marketing & Growth vì form không có option Data riêng), auto-select tile + scroll tới `#contact-form`. Thêm nhóm dịch vụ mới thì phải thêm mapping trong `contact-page.tsx`.
@@ -224,8 +224,9 @@ Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative
 
 ## Hạ tầng
 - **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Cả hai đã lên bản mới ngày 22/12/2026.
-- **Tên miền:** cả hai đăng ký tại **iNET** (22/12/2026 → 22/12/2027), đã thêm vào Cloudflare gói Free. Nameserver phải là `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`.
-- ⏳ **Đang dở (22/12/2026):** iNET đòi chủ tài khoản xác thực lại mới cho đổi nameserver. Đổi xong, chờ zone "Active" rồi mới gắn được `@` + `www` vào từng dự án Pages (Custom domains). Trong zone còn các bản ghi A/AAAA của trang chờ OneSite, phải thay bằng CNAME của Pages lúc gắn. Liên kết `vietsolve.vn` cũ (lỗi) đã gỡ khỏi dự án `vietsolve` để gắn lại; `www.vietsolve.vn` vẫn còn dòng lỗi.
+- 🟢 **vietsolve.vn và vietsolve.com đều LIVE từ 22/12/2026**, cả `@` và `www`, HTTPS tự động.
+- **Tên miền:** đăng ký tại **iNET** (22/12/2026 → 22/12/2027), nameserver `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`, zone Cloudflare gói Free. Đổi nameserver ở iNET cần chủ tài khoản tự xác thực lại.
+- Máy nào còn thấy trang "Thiết kế bởi OneSite.vn" là do mạng đó còn nhớ nameserver cũ (tối đa 12 giờ với .vn, 2 ngày với .com tính từ 22/12/2026). Kiểm tra thật: `nslookup vietsolve.vn 1.1.1.1`.
 - **Email: Oxmail của iNET**, không còn Lark. Mỗi tên miền 5 bản ghi: MX `gw.oxmail.vn`, `mail` (DNS only), SPF, DMARC, DKIM. **ĐỪNG ĐỘNG.** Bản gốc và cách quay lại: `docs/dns-2026-12-22.md`.
 - **Sau deploy: purge cache** (dash → Caching → Purge Everything) — route mới có thể bị edge cache 404 lúc propagate.
 
@@ -250,7 +251,7 @@ Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative
 ## 🔧 NỢ KỸ THUẬT — việc còn lại
 1. **`next.config.mjs` vẫn bật `ignoreBuildErrors: true` + `ignoreDuringBuilds: true`.** Chính nó đã che 2 lỗi type thật (`variant="slim"` ở hero, union type i18n). Giờ tsc đã sạch → **nên tắt** để build tự bắt lỗi. Chờ chủ website quyết vì đổi hành vi build.
 2. **Form vẫn fallback mailto** tới khi có endpoint.
-3. **Hai tên miền chưa trỏ xong** — xem mục "Đang dở" ở phần Hạ tầng.
+3. **Hai website dùng chung nội dung trang trong** (About, Services, Case Study, Contact). Google có thể coi là trùng lặp và chỉ xếp hạng một bên.
 4. **Modal case-study chưa verify bằng click thật** — `requestAnimationFrame` không chạy trong browser điều khiển qua CDP. Fix phòng thủ đã vào (bỏ `AnimatePresence` vì exit animation giữ overlay vô hình nuốt mọi click), cần click thử trên máy thật.
 
 ---
