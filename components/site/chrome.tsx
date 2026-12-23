@@ -104,27 +104,27 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         )}
         style={overlay ? { color: PAINT[tone].color } : PAINT[tone]}
       >
-        <div className="m-wrap flex h-[76px] items-center justify-between gap-4">
-          <Link
-            href="/"
-            aria-label={c.home}
-            className={cn(
-              "flex min-h-[44px] items-center",
-              // Same white label as the menu: the bird's wing passes behind the logo too.
-              overlay && "-ml-3 bg-white px-3 py-1",
-              overlay && SITE === "com" && "rounded-2xl",
-            )}
-          >
-            <Logo id="logo-top" mono={!overlay && !light} className="h-11" />
+        {/* .vn: the page's own colour, solid behind the text and gone by the bottom edge, so
+            the headline and the bird slide under the bar instead of running through it. */}
+        {overlay && SITE === "vn" && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 transition-colors duration-500 [mask-image:linear-gradient(#000_80%,transparent)] motion-reduce:transition-none"
+            style={{ background: PAINT[tone].background }}
+          />
+        )}
+        {/* Equal side columns keep the menu in the middle of the page, in line with the bird. */}
+        <div className="m-wrap flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" aria-label={c.home} className="flex min-h-[44px] items-center justify-self-start">
+            <Logo id="logo-top" mono={!light} className="h-11" />
           </Link>
           <nav
             aria-label={c.pages}
             className={cn(
               "hidden items-center lg:flex",
-              // Over the bird the menu is a solid white label, so a wing can pass behind it.
-              overlay && "bg-white px-2 text-[#15161a]",
-              overlay && SITE === "com" && "rounded-full",
-              !overlay && SITE === "vn" && "gap-2 border-b border-current/25",
+              // .com: a solid white pill, so a wing can pass behind it.
+              overlay && SITE === "com" && "rounded-full bg-white px-2 text-[#15161a]",
+              SITE === "vn" && "gap-2 border-b border-current",
             )}
           >
             {pages.map((p) => (
@@ -139,14 +139,15 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                   aria-hidden="true"
                   className={cn(
                     "absolute inset-x-4 h-0.5 origin-left transition-transform duration-300",
-                    !overlay && SITE === "vn" ? "-bottom-px bg-white" : "bottom-1.5 bg-[var(--red)]",
+                    SITE === "vn" ? "-bottom-px" : "bottom-1.5",
+                    SITE === "vn" && !light ? "bg-white" : "bg-[var(--red)]",
                     p.here ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                   )}
                 />
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2 lg:gap-4">
+          <div className="flex items-center gap-2 lg:gap-4 lg:justify-self-end">
             <LanguageSwitch className="hidden lg:flex" />
             <ArrowButton href="/contact" look={light ? "red" : "white"} small>
               {c.cta.primary}

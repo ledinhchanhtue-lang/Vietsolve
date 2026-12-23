@@ -153,7 +153,7 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 - **Logo đúng màu:** chim + VIET đỏ, SOLVE đen, 3 khe trắng trên đuôi. Dùng `components/site/logo.tsx`; đừng vẽ thẳng `LOGO_TEXT_PATH` một màu (bản trace xếp nhầm 3 khe đuôi vào lớp chữ).
 
 ## ⚠️ Thanh menu — `SiteHeader` trong `components/site/chrome.tsx`
-Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. Logo và menu nằm trên **nhãn trắng đặc** vì cánh chim bay qua phía sau; đừng bỏ nhãn. Trang trong có nền đặc. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
+Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. **Đúng như mẫu chủ website đã chốt (23/12/2026):** logo trần, không ô trắng phía sau; .vn menu chữ trần với một gạch mảnh bên dưới, .com menu nằm trong viên trắng. Menu luôn ở **giữa trang** (lưới 1fr auto 1fr). Ở .vn có dải cùng màu nền, mờ dần ở mép dưới, để chữ lớn và chim trượt xuống dưới thanh menu thay vì đè lên chữ. **Đừng thêm lại ô trắng cho logo hay menu .vn.** Trang trong có nền đặc. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
 
 ## ⚠️ Contact query param
 `?service=<id>` nhận mọi `group.id` thật (kể cả `data-seo-analytics` → map về Marketing & Growth vì form không có option Data riêng), auto-select tile + scroll tới `#contact-form`. Thêm nhóm dịch vụ mới thì phải thêm mapping trong `contact-page.tsx`.
