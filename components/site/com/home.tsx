@@ -4,7 +4,9 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { useRef, useState } from "react"
+import { preload } from "react-dom"
 import type { AnchorName } from "../bird/build"
+import { studioImage } from "../bird/studio-image"
 import type { Cue, Shot, StageFrame } from "../bird/stage"
 import { SiteFooter, SiteHeader } from "../chrome"
 import { partners, useCopy } from "../copy"
@@ -19,7 +21,10 @@ import {
   useSmoothScroll,
 } from "../fx"
 
-const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
+const load = () => import("../bird/stage")
+const BirdStage = dynamic(load, { ssr: false })
+// The cover waits for the bird, so fetch it before React gets to it.
+if (typeof window !== "undefined") void load()
 
 /* vietsolve.com — "Tháo lắp". A white workshop. The bird assembles itself, then the
    page takes it apart: every assembly of the machine is one VietSolve service. */
@@ -135,6 +140,7 @@ const cues: Cue[] = [
 ]
 
 export default function Home() {
+  preload(studioImage("light"), { as: "image" })
   const c = useCopy()
   const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)

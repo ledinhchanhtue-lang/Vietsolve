@@ -4,14 +4,19 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { preload } from "react-dom"
 import type { Cue } from "../bird/stage"
+import { studioImage } from "../bird/studio-image"
 import { SiteFooter, SiteHeader } from "../chrome"
 import { useCopy, type Service } from "../copy"
 import { ArrowButton, PartnerMarquee, Preloader, Rise, WordReveal, useCalm, useSmoothScroll } from "../fx"
 import { base, looks, poster } from "./poster"
 import { behindDoors, useOpen } from "./shell"
 
-const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
+const load = () => import("../bird/stage")
+const BirdStage = dynamic(load, { ssr: false })
+// The cover waits for the bird, so fetch it before React gets to it.
+if (typeof window !== "undefined") void load()
 
 /* vietsolve.vn — "Áp phích đỏ". One poster in the brand red, the engraved Lạc bird in
    flight, type as large as the wall. The services stack up like sheets. */
@@ -67,6 +72,7 @@ const plan = (gap: number): Cue[] => [
 const plans = { vi: plan(-0.08), en: plan(0.2) }
 
 export default function Home() {
+  preload(studioImage("red"), { as: "image" })
   const c = useCopy()
   // Coming from another page, the doors already show the logo: they take the place of the cover.
   const [cover] = useState(() => !behindDoors())

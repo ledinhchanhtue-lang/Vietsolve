@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { createStudio, type StudioTone } from "./materials"
+import { studioImage } from "./studio-image"
 
 /**
  * The studio reflections, baked to a small image.
@@ -17,8 +18,6 @@ const row = (level: number) => LEVELS.slice(0, level).reduce((a, b) => a + b, 0)
 
 /** Lets the browser draw and react to clicks between two pieces of work. */
 export const pause = () => new Promise<void>((r) => setTimeout(r))
-
-export const studioImage = (tone: StudioTone) => `/images/studio/${tone}.webp`
 
 export async function loadStudio(tone: StudioTone) {
   const img = new Image()

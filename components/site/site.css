@@ -195,6 +195,7 @@ html.lenis body {
   --lag: 0.36s; /* the colour follows the outline */
   position: relative;
   width: min(76vw, 480px);
+  will-change: transform, opacity;
   transition: opacity 0.3s, transform 0.35s;
 }
 .l-draw {
@@ -313,6 +314,8 @@ html[data-seen] .m-load .l-logo {
   position: absolute;
   inset: 0;
   background: #fff;
+  /* A layer of its own from the start: nothing has to be prepared on the beat it opens. */
+  will-change: transform;
   transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1);
 }
 [data-exit="doors"] > .m-door {
