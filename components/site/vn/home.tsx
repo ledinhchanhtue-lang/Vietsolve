@@ -9,6 +9,7 @@ import { SiteFooter, SiteHeader } from "../chrome"
 import { useCopy, type Service } from "../copy"
 import { ArrowButton, PartnerMarquee, Preloader, Rise, WordReveal, useCalm, useSmoothScroll } from "../fx"
 import { base, looks, poster } from "./poster"
+import { behindDoors, useOpen } from "./shell"
 
 const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
 
@@ -67,7 +68,11 @@ const plans = { vi: plan(-0.08), en: plan(0.2) }
 
 export default function Home() {
   const c = useCopy()
-  const [open, setOpen] = useState(false)
+  // Coming from another page, the doors already show the logo: they take the place of the cover.
+  const [cover] = useState(() => !behindDoors())
+  const [shown, setShown] = useState(false)
+  const past = useOpen()
+  const open = cover ? shown : past
   const [ready, setReady] = useState(false)
   useSmoothScroll(open)
   const top = useRef<HTMLElement>(null)
@@ -83,7 +88,11 @@ export default function Home() {
 
   return (
     <div className="m-root">
-      <Preloader exit="doors" ready={ready} onOpen={() => setOpen(true)} />
+      {cover ? (
+        <Preloader exit="doors" ready={ready} onOpen={() => setShown(true)} />
+      ) : (
+        !ready && <span hidden data-bird-wait />
+      )}
       <SiteHeader overlay />
       <BirdStage
         tone="red"

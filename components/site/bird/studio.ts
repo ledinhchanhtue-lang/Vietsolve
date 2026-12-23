@@ -15,9 +15,14 @@ const LEVELS = [256, 128, 64, 32, 16, 8]
 const MAX = 8 // brightest value kept; stored as its square root in 8 bits
 const row = (level: number) => LEVELS.slice(0, level).reduce((a, b) => a + b, 0)
 
+/** Lets the browser draw and react to clicks between two pieces of work. */
+export const pause = () => new Promise<void>((r) => setTimeout(r))
+
+export const studioImage = (tone: StudioTone) => `/images/studio/${tone}.webp`
+
 export async function loadStudio(tone: StudioTone) {
   const img = new Image()
-  img.src = `/images/studio/${tone}.webp`
+  img.src = studioImage(tone)
   await img.decode()
   const el = document.createElement("canvas")
   el.width = img.width
@@ -29,7 +34,7 @@ export async function loadStudio(tone: StudioTone) {
   for (let i = 0; i < 256; i++) half[i] = THREE.DataUtils.toHalfFloat((i / 255) ** 2 * MAX)
   const one = THREE.DataUtils.toHalfFloat(1)
 
-  const faces = Array.from({ length: 6 }, (_, f) => ({
+  const face = (f: number) => ({
     width: SIZE,
     height: SIZE,
     format: THREE.RGBAFormat,
@@ -44,7 +49,12 @@ export async function loadStudio(tone: StudioTone) {
       }
       return { data, width: s, height: s }
     }),
-  }))
+  })
+  const faces = []
+  for (let f = 0; f < 6; f++) {
+    faces.push(face(f))
+    await pause()
+  }
   // three.js accepts ready-made roughness levels only through this class.
   const texture = new THREE.CompressedCubeTexture(
     faces as unknown as THREE.CompressedTexture[],

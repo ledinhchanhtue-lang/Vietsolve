@@ -186,14 +186,115 @@ html.lenis body {
   }
 }
 
-/* ── Preloader ─────────────────────────────────────────────────────── */
+/* ── The logo that draws itself (drawn-logo.tsx) ───────────────────── */
+/* A window slides in from the left while its picture slides the other way: the picture stands
+   still and is uncovered. Transforms and opacities only, see the note in drawn-logo.tsx. */
+.l-logo {
+  --t: 1s; /* one sweep */
+  --go: 0.1s; /* before the outline starts */
+  --lag: 0.36s; /* the colour follows the outline */
+  position: relative;
+  width: min(76vw, 480px);
+  transition: opacity 0.3s, transform 0.35s;
+}
+.l-draw {
+  position: relative;
+  aspect-ratio: 1067 / 158;
+}
+.l-win {
+  position: absolute;
+  inset: -4px;
+  overflow: hidden;
+  animation: l-win var(--t) var(--at) cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+.l-win > span {
+  position: absolute;
+  inset: 0;
+  animation: l-hold var(--t) var(--at) cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+.l-win > span > svg {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+}
+.l-line {
+  --at: var(--go);
+  /* The outline would thicken the fine cuts of the wing and the letters. */
+  animation-name: l-win, l-out;
+  animation-duration: var(--t), 0.3s;
+  animation-delay: var(--at), calc(var(--go) + var(--lag) + var(--t) * 0.8);
+}
+.l-ink {
+  --at: calc(var(--go) + var(--lag));
+}
+.l-drum {
+  position: absolute;
+  left: calc(4px + (100% - 8px) * 0.58064);
+  top: calc(4px + (100% - 8px) * 0.33918);
+  width: calc((100% - 8px) * 0.09745);
+  aspect-ratio: 1;
+  animation: l-roll var(--t) var(--at) cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+.l-drum > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* How far along we are is unknown, so the line slows down but never stands still, and
+   complete() runs it to its end once everything is ready. */
+.l-bar {
+  display: block;
+  width: 8rem;
+  height: 2px;
+  margin: 2.5rem auto 0;
+  overflow: hidden;
+  background: rgba(21, 22, 26, 0.1);
+}
+.l-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transform-origin: 0 50%;
+  animation: l-wait 7s var(--go) cubic-bezier(0.12, 0.6, 0.3, 1) both;
+}
+@keyframes l-win {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes l-hold {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes l-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes l-roll {
+  from {
+    transform: rotate(-400deg);
+  }
+}
+@keyframes l-wait {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.94);
+  }
+}
+
+/* ── Cover of the homepages ────────────────────────────────────────── */
 .m-load {
   position: fixed;
   inset: 0;
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #fff;
+  overflow: hidden;
   /* Never trap the reader if scripts fail. */
   animation: m-load-off 0.01s 10s forwards;
 }
@@ -202,30 +303,37 @@ html.lenis body {
     visibility: hidden;
   }
 }
-.m-load[data-exit="lift"][data-leaving="true"] {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.m-load[data-exit="lift"] {
-  clip-path: inset(0 0 0 0);
-}
-.m-load[data-exit="doors"] {
-  background: none;
+/* Seen on this visit: the logo is there at once. */
+html[data-seen] .m-load .l-logo {
+  --t: 0.01s;
+  --go: 0s;
+  --lag: 0s;
 }
 .m-door {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 50.2%;
+  inset: 0;
   background: #fff;
   transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.m-door + .m-door {
-  inset: 0 0 0 auto;
+[data-exit="doors"] > .m-door {
+  right: auto;
+  width: 50.2%;
 }
-[data-leaving="true"] > .m-door {
+[data-exit="doors"] > .m-door + .m-door {
+  right: 0;
+  left: auto;
+}
+[data-leaving="true"] > .l-logo {
+  opacity: 0;
+  transform: scale(1.06);
+}
+[data-exit="lift"][data-leaving="true"] > .m-door {
+  transform: translateY(-101%);
+}
+[data-exit="doors"][data-leaving="true"] > .m-door {
   transform: translateX(-101%);
 }
-[data-leaving="true"] > .m-door + .m-door {
+[data-exit="doors"][data-leaving="true"] > .m-door + .m-door {
   transform: translateX(101%);
 }
 
@@ -440,35 +548,15 @@ html.lenis body {
 .v-doors[data-open="true"] > span + span {
   animation-name: v-part-r;
 }
-.v-doors > div {
-  position: relative;
+.v-doors > .l-logo {
+  --t: 0.46s;
+  --go: 0.14s;
+  --lag: 0.14s;
   width: min(66vw, 400px);
-  transition: opacity 0.3s, transform 0.35s;
 }
-.v-doors[data-open="true"] > div {
+.v-doors[data-open="true"] > .l-logo {
   opacity: 0;
   transform: scale(1.06);
-}
-.v-doors svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-.v-doors i {
-  display: block;
-  width: 7rem;
-  height: 2px;
-  margin: 2.2rem auto 0;
-  background: var(--red);
-  transform-origin: 0 50%;
-  animation: v-bar 1.3s 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-.v-mark {
-  stroke-dasharray: 1;
-  animation: v-draw 0.52s 0.1s ease-in-out both, v-ink 0.22s 0.54s both;
-}
-.v-text {
-  animation: v-wipe 0.4s 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes v-shut-l {
   from {
@@ -488,36 +576,6 @@ html.lenis body {
 @keyframes v-part-r {
   to {
     transform: translateX(101%);
-  }
-}
-@keyframes v-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes v-ink {
-  from {
-    fill-opacity: 0;
-  }
-  to {
-    fill-opacity: 1;
-    stroke-opacity: 0;
-  }
-}
-@keyframes v-wipe {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@keyframes v-bar {
-  from {
-    transform: scaleX(0);
   }
 }
 html[data-doors="closed"] :is(.s-rise, .s-follow) {

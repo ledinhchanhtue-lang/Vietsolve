@@ -5,9 +5,8 @@ import { motion, useScroll, useSpring, useTransform, type MotionValue } from "fr
 import Lenis from "lenis"
 import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { LOGO_TEXT_PATH, LOGO_VIEWBOX } from "@/lib/lac-path"
 import { partners, useCopy } from "./copy"
-import { LOGO_INK, LOGO_MARK, LOGO_RED } from "./logo"
+import { complete as finishLine, DrawnLogo, drawn } from "./drawn-logo"
 
 const OUT = [0.2, 0.8, 0.2, 1] as const
 
@@ -35,7 +34,11 @@ export function useSmoothScroll(ready = true) {
   }, [ready])
 }
 
-/** The logo draws itself, fills with red, then the page opens. */
+/**
+ * Cover of the homepage: the logo draws itself, the red line runs to its end the moment the bird
+ * is ready, and the page opens on that beat. On .com the drawing plays once per visit
+ * (`html[data-seen]`, see com/shell.tsx); on .vn every time.
+ */
 export function Preloader({
   exit,
   ready,
@@ -46,100 +49,50 @@ export function Preloader({
   ready: boolean
   onOpen: () => void
 }) {
-  const [drawn, setDrawn] = useState(false)
-  const [brief, setBrief] = useState(false)
+  const host = useRef<HTMLDivElement>(null)
+  const [complete, setComplete] = useState(false)
   const [stage, setStage] = useState<"draw" | "leaving" | "gone">("draw")
   const open = useRef(onOpen)
   open.current = onOpen
   const { skip } = useCopy()
+  const leave = () => setStage((s) => (s === "draw" ? "leaving" : s))
 
   useEffect(() => {
-    const quick = matchMedia("(prefers-reduced-motion: reduce)").matches
-    // .vn plays the full drawing every time: it is part of its poster. On .com it plays once per
-    // visit, and coming back to the homepage is quick.
-    let seen = false
-    try {
-      seen = exit === "lift" && !!sessionStorage.getItem("vs-intro")
-      sessionStorage.setItem("vs-intro", "1")
-    } catch {
-      // Storage can be blocked; the intro then simply plays again.
-    }
-    setBrief(seen)
-    const a = setTimeout(() => setDrawn(true), quick ? 0 : seen ? 500 : 2150)
+    if (host.current) drawn(host.current).then(() => setComplete(true))
     // Never hold the reader for longer than this.
-    const b = setTimeout(() => setStage((s) => (s === "draw" ? "leaving" : s)), 8000)
-    return () => {
-      clearTimeout(a)
-      clearTimeout(b)
-    }
-  }, [exit])
+    const id = setTimeout(leave, 8000)
+    return () => clearTimeout(id)
+  }, [])
   useEffect(() => {
-    if (drawn && ready) setStage((s) => (s === "draw" ? "leaving" : s))
-  }, [drawn, ready])
+    if (complete && ready && host.current) finishLine(host.current).then(leave)
+  }, [complete, ready])
   useEffect(() => {
     if (stage !== "leaving") return
     open.current()
-    const b = setTimeout(() => setStage("gone"), 1150)
-    return () => clearTimeout(b)
-  }, [stage])
+    const id = setTimeout(() => {
+      setStage("gone")
+      if (exit !== "lift") return
+      document.documentElement.dataset.seen = ""
+      try {
+        sessionStorage.setItem("vs-intro", "1")
+      } catch {
+        // Storage can be blocked; the drawing then plays again on the next load.
+      }
+    }, 1150)
+    return () => clearTimeout(id)
+  }, [stage, exit])
 
   if (stage === "gone") return null
   const leaving = stage === "leaving"
   return (
-    <div className="m-load" data-exit={exit} data-leaving={leaving}>
-      {exit === "doors" && (
-        <>
-          <span className="m-door" />
-          <span className="m-door" />
-        </>
-      )}
-      <motion.div
-        className="relative flex flex-col items-center gap-10"
-        animate={leaving ? { opacity: 0, scale: 1.06 } : {}}
-        transition={{ duration: 0.35 }}
-      >
-        <svg
-          key={brief ? "brief" : "full"}
-          viewBox={LOGO_VIEWBOX}
-          className="w-[min(76vw,480px)] overflow-visible"
-          role="img"
-          aria-label="VietSolve"
-        >
-          <motion.path
-            d={LOGO_MARK}
-            fillRule="evenodd"
-            stroke={LOGO_RED}
-            strokeWidth={2}
-            initial={brief ? false : { pathLength: 0, fill: "rgba(219,0,4,0)" }}
-            animate={{ pathLength: 1, fill: "rgba(219,0,4,1)", strokeOpacity: 0 }}
-            transition={{
-              pathLength: { duration: 1.15, ease: "easeInOut" },
-              fill: { delay: 1.05, duration: 0.3 },
-              // The outline would thicken the fine cuts of the wing and the star.
-              strokeOpacity: { delay: 1.2, duration: 0.3 },
-            }}
-          />
-          <motion.path
-            d={LOGO_TEXT_PATH}
-            fill={LOGO_INK}
-            initial={brief ? false : { clipPath: "inset(0 100% 0 0)" }}
-            animate={{ clipPath: "inset(0 0% 0 0)" }}
-            transition={{ delay: 1.05, duration: 0.6, ease: OUT }}
-          />
-        </svg>
-        <span className="h-0.5 w-32 overflow-hidden bg-black/10">
-          <motion.span
-            className="block h-full origin-left bg-[#db0004]"
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 2, ease: "easeInOut" }}
-          />
-        </span>
-      </motion.div>
+    <div ref={host} className="m-load" data-exit={exit} data-leaving={leaving}>
+      <span className="m-door" />
+      {exit === "doors" && <span className="m-door" />}
+      <DrawnLogo />
       {!leaving && (
         <button
           type="button"
-          onClick={() => setStage("leaving")}
+          onClick={leave}
           className="absolute bottom-6 right-6 min-h-[44px] px-3 text-sm text-black/50 hover:text-black"
         >
           {skip}

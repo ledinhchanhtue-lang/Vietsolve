@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
 import { buildBird, type AnchorName, type BirdPose, type SteelBird } from "./build"
-import type { Livery, StudioTone } from "./materials"
-import { loadStudio } from "./studio"
+import { createMaterials, type Livery, type StudioTone } from "./materials"
+import { loadStudio, pause } from "./studio"
 
 /** Where the bird is and what it is doing at one point of the page. */
 export type Shot = BirdPose & {
@@ -180,12 +180,9 @@ export default function BirdStage({
     const VIEW = 5.2 // world units that fit the screen height at z = 0
     camera.position.z = VIEW / 2 / Math.tan(THREE.MathUtils.degToRad(13))
 
-    const bird = buildBird(livery, tone === "light" ? 0.35 : 1)
+    let bird: SteelBird // built in start(); nothing below uses it before `live`
     const rig = new THREE.Group()
     rig.rotation.order = "YXZ"
-    // Turn around the chest, not around the tail.
-    bird.root.position.set(0, 0.05, -0.05)
-    rig.add(bird.root)
     scene.add(rig)
 
     let w = 1
@@ -350,24 +347,35 @@ export default function BirdStage({
     }
     document.addEventListener("visibilitychange", wake)
     let env: THREE.Texture | null = null
+    // In steps with a breath in between, so the page keeps answering while the bird is made.
     const start = async () => {
-      env = await loadStudio(tone).catch(() => null)
+      const room = loadStudio(tone).catch(() => null)
+      await pause()
+      if (gone) return
+      const mat = createMaterials(livery)
+      await pause()
+      if (gone) return
+      bird = buildBird(livery, tone === "light" ? 0.35 : 1, mat)
+      // Turn around the chest, not around the tail.
+      bird.root.position.set(0, 0.05, -0.05)
+      rig.add(bird.root)
+      scene.add(bird.skin)
+      scene.environment = env = await room
       if (gone) return env?.dispose()
-      scene.environment = env
-      // Compiles in the background, so the preloader keeps moving.
       await renderer.compileAsync(scene, camera)
       if (gone) return
-      // Hand both versions of the bird (loose plates, merged copies) to the graphics card now, too
-      // small to be seen. Otherwise the swap stalls the page just as the bird comes together.
+      // Hand everything to the graphics card now, too small to be seen.
       rig.scale.setScalar(1e-4)
-      for (const explode of [1, 0]) {
-        bird.setPose({ flap: 0, spread: 1, explode, power: 1 }, 0)
-        renderer.render(scene, camera)
-      }
+      bird.setPose({ flap: 0, spread: 1, explode: 0, power: 1 }, 0)
+      renderer.render(scene, camera)
       live = true
       wake()
     }
-    start()
+    start().catch(() => {
+      if (gone) return
+      setFailed(true)
+      ready.current?.()
+    })
 
     return () => {
       gone = true
@@ -375,7 +383,7 @@ export default function BirdStage({
       document.removeEventListener("visibilitychange", wake)
       removeEventListener("pointermove", onMove)
       ro.disconnect()
-      bird.dispose()
+      bird?.dispose()
       env?.dispose()
       renderer.dispose()
       renderer.domElement.remove()

@@ -2,11 +2,25 @@
 
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { LOGO_TEXT_PATH, LOGO_VIEWBOX } from "@/lib/lac-path"
-import { LOGO_INK, LOGO_MARK, LOGO_RED } from "../logo"
+import { complete, DrawnLogo, drawn } from "../drawn-logo"
 
 /** Fired once the doors start to open. `html[data-doors="closed"]` is set until then. */
 export const DOORS_OPEN = "vs-doors-open"
+
+/** The doors are shut in front of the page being built right now. */
+export const behindDoors = () => typeof document !== "undefined" && document.documentElement.dataset.doors === "closed"
+
+/** False while the doors are shut in front of this page. */
+export function useOpen() {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!behindDoors()) return setOpen(true)
+    const on = () => setOpen(true)
+    addEventListener(DOORS_OPEN, on)
+    return () => removeEventListener(DOORS_OPEN, on)
+  }, [])
+  return open
+}
 
 const tidy = (path: string) => path.replace(/\/$/, "") || "/"
 
@@ -23,6 +37,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [stage, setStage] = useState<"off" | "closed" | "open">("off")
   const trip = useRef<{ to: string; href: string; at: number; sent: boolean } | null>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
+  const doors = useRef<HTMLDivElement>(null)
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms))
@@ -42,8 +57,6 @@ export default function Shell({ children }: { children: ReactNode }) {
     timers.current = []
     delete document.documentElement.dataset.doors
     dispatchEvent(new Event(DOORS_OPEN))
-    // The homepage has its own, longer opening on the same white doors.
-    if (tidy(location.pathname) === "/") return setStage("off")
     setStage("open")
     later(() => setStage("off"), 1100)
   }
@@ -75,7 +88,13 @@ export default function Shell({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router])
 
-  // Arrived: open once the logo is complete and the bird of the new page is ready.
+  // The page changes once the logo is complete.
+  useEffect(() => {
+    if (stage === "closed" && doors.current) drawn(doors.current).then(leave)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage])
+
+  // Arrived: open once the bird of the new page is ready.
   useEffect(() => {
     const t = trip.current
     if (!t || t.to !== path) return
@@ -83,9 +102,10 @@ export default function Shell({ children }: { children: ReactNode }) {
     const id = setInterval(() => {
       const now = performance.now()
       const waiting = document.querySelector("[data-bird-wait]") && now - shown < 2600
-      if (now - t.at < 1250 || waiting) return
+      if (now - t.at < 1000 || waiting) return
       clearInterval(id)
-      open.current()
+      if (doors.current) complete(doors.current).then(() => open.current())
+      else open.current()
     }, 60)
     return () => clearInterval(id)
   }, [path])
@@ -94,21 +114,10 @@ export default function Shell({ children }: { children: ReactNode }) {
     <>
       {children}
       {stage !== "off" && (
-        <div
-          aria-hidden="true"
-          className="v-doors"
-          data-open={stage === "open"}
-          onAnimationEnd={(e) => e.animationName === "v-ink" && leave()}
-        >
+        <div ref={doors} aria-hidden="true" className="v-doors" data-open={stage === "open"}>
           <span />
           <span />
-          <div>
-            <svg viewBox={LOGO_VIEWBOX} fillRule="evenodd">
-              <path className="v-mark" pathLength={1} d={LOGO_MARK} fill={LOGO_RED} stroke={LOGO_RED} strokeWidth={2} />
-              <path className="v-text" d={LOGO_TEXT_PATH} fill={LOGO_INK} />
-            </svg>
-            <i />
-          </div>
+          <DrawnLogo />
         </div>
       )}
     </>

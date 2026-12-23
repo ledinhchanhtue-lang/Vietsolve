@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import type { Cue, Shot } from "../bird/stage"
 import { SiteFooter, SiteHeader } from "../chrome"
 import { useCalm, useSmoothScroll } from "../fx"
-import { DOORS_OPEN } from "./shell"
+import { useOpen } from "./shell"
 import { em } from "./wall"
 
 /* The language of vietsolve.vn, taken from its homepage: brand red, type as large as the wall
@@ -59,18 +59,6 @@ export function Page({ children, cta = true }: { children: ReactNode; cta?: bool
       <SiteFooter cta={cta} wide />
     </div>
   )
-}
-
-/** False while the doors are shut in front of this page. */
-function useOpen() {
-  const [open, setOpen] = useState(false)
-  useEffect(() => {
-    if (document.documentElement.dataset.doors !== "closed") return setOpen(true)
-    const on = () => setOpen(true)
-    addEventListener(DOORS_OPEN, on)
-    return () => removeEventListener(DOORS_OPEN, on)
-  }, [])
-  return open
 }
 
 /** The bird of an inner page. The doors wait for it, so its set-up is never seen. */
