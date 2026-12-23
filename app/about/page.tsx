@@ -1,11 +1,16 @@
 import type { Metadata } from "next"
 import AboutPage from "@site/pages/about"
+import { share } from "@/lib/share"
+
+const title = "Về VietSolve — Agency Sáng tạo & Công nghệ"
+const description =
+  "VietSolve là agency sáng tạo và công nghệ giúp doanh nghiệp Việt xây dựng thương hiệu, sản phẩm số và hệ thống tăng trưởng."
 
 export const metadata: Metadata = {
-  title: { absolute: "Về VietSolve — Agency Sáng tạo & Công nghệ" },
-  description:
-    "VietSolve là agency sáng tạo và công nghệ giúp doanh nghiệp Việt xây dựng thương hiệu, sản phẩm số và hệ thống tăng trưởng.",
+  title: { absolute: title },
+  description,
   alternates: { canonical: "/about" },
+  ...share("/about", title, description, "about"),
 }
 
 export default function About() {

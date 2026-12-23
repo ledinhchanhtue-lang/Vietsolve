@@ -87,6 +87,7 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 - **Chuyển trang ở .vn = cánh cửa logo** (`vn/shell.tsx`): bấm link → hai cánh trắng khép, logo tự vẽ, mở ra trang mới, chim ráp lại. Đổi trang chỉ khi logo vẽ xong (`v-ink`), cửa chờ chim sẵn sàng (`[data-bird-wait]`), tối đa 6 giây. Nút lùi của trình duyệt và chế độ giảm chuyển động thì không có cửa. Màn vẽ logo đầy đủ ở trang chủ .vn chạy **mỗi lần mở** (.com một lần mỗi lượt ghé).
 - Chữ cỡ tường của .vn ở `vn/wall.ts`. Dòng `top` cần rộng từ 4,5em (đầu chim che khoảng 1,2em ở giữa) và vẫn hiểu được khi mất chữ giữa. `em()` là bề rộng **đo thật**: thêm chữ mới thì đo rồi thêm vào bảng.
 - `Sheet` ghim khi đọc tới dòng cuối, nên tấm cao hơn màn hình vẫn đọc hết được, kể cả trên điện thoại.
+- Tấm hoặc danh sách cuối trang .vn chạy thẳng vào chân trang đỏ, không viền, không dải trống. Đừng dùng `border-current/NN`: Tailwind 3 bỏ qua độ mờ, ra vạch trắng đặc. Kiểm tra cả ở 1900px, không chỉ 1366.
 - `words.ts`: thêm chữ thì thêm cả VI và EN. Tiêu đề trong đó là của .com.
 - .com: cỡ chữ dùng class `s-h1 s-h2 s-h3 s-word s-pick` trong `site.css`. Đừng tự đặt `leading-none`.
 - Link sâu: `/services#<group.id>`, `/case-studies#<slug>`, `/contact?service=<group.id>` (nhận cả 6 id thật và tên cũ trong `alias`).
@@ -170,7 +171,7 @@ npm run build
 ## Asset
 - Video nền hero cũ (`public/videos/hero-bg.mp4`, drone footage thật, ~9.6MB) đã gỡ 22/12/2026. Lấy lại: `git checkout cc3788c -- public/videos`.
 - `app/icon.png` + `app/apple-icon.png` — chim Lạc trắng trên nền đỏ, `icon.png` là bản rút gọn hai lông cánh để rõ ở 16px (file convention của Next, **đừng** thêm block `icons` vào `layout.tsx`).
-- `public/og.png` — og:image + twitter:image, dùng chung cho hai web nên không ghi tên miền.
+- **Ảnh bìa khi chia sẻ link (Zalo, Facebook):** `public/share/<vn|com>-<trang>.jpg`, 1200 × 630, **chữ tiếng Anh** (chủ website yêu cầu 23/12/2026), mỗi web một phong cách, 5 trang chính mỗi trang một ảnh. Khai báo qua `share()` trong `lib/share.ts`. Đổi ảnh thì **đổi tên file**: Zalo và Facebook nhớ ảnh theo địa chỉ. `public/og.png` là ảnh cũ, chỉ giữ cho link đã chia sẻ trước đó.
 - `public/images/logo-vietsolve-official.png` — logo trên nền trắng vuông, cho schema.org (Google).
 
 ## SEO

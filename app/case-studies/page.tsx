@@ -1,11 +1,16 @@
 import type { Metadata } from "next"
 import WorkPage from "@site/pages/work"
+import { share } from "@/lib/share"
+
+const title = "Dự án Branding, Marketing, Website & AI"
+const description =
+  "Những dự án VietSolve đã thực hiện — từ xây dựng thương hiệu, phát triển nền tảng số đến triển khai công nghệ phục vụ tăng trưởng."
 
 export const metadata: Metadata = {
-  title: "Dự án Branding, Marketing, Website & AI",
-  description:
-    "Những dự án VietSolve đã thực hiện — từ xây dựng thương hiệu, phát triển nền tảng số đến triển khai công nghệ phục vụ tăng trưởng.",
+  title,
+  description,
   alternates: { canonical: "/case-studies" },
+  ...share("/case-studies", title, description, "case-studies"),
 }
 
 export default function CaseStudies() {

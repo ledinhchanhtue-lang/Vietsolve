@@ -5,6 +5,7 @@ import { fonts } from "@site/skin"
 import type React from "react"
 import type { Metadata } from "next"
 import { LanguageProvider } from "@/lib/i18n"
+import { share } from "@/lib/share"
 import { siteConfig } from "@/lib/site-config"
 import { SITE } from "@/lib/site-variant"
 
@@ -17,31 +18,11 @@ export const metadata: Metadata = {
   description:
     "VietSolve kết hợp branding, marketing, media, website, AI và automation để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
   applicationName: siteConfig.name,
-  openGraph: {
-    type: "website",
-    locale: "vi_VN",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: "VietSolve — Agency Sáng tạo & Công nghệ",
-    description:
-      "Branding, marketing, media, website, AI và automation cho doanh nghiệp Việt.",
-    /* Without this, `summary_large_image` renders an empty card on every share. */
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "VietSolve — Agency Sáng tạo & Công nghệ",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "VietSolve — Agency Sáng tạo & Công nghệ",
-    description:
-      "Branding, marketing, media, website, AI và automation cho doanh nghiệp Việt.",
-    images: ["/og.png"],
-  },
+  ...share(
+    "/",
+    "VietSolve — Agency Sáng tạo & Công nghệ",
+    "Branding, marketing, media, website, AI và automation cho doanh nghiệp Việt.",
+  ),
   robots: {
     index: true,
     follow: true,

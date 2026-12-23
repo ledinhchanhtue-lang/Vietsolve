@@ -335,7 +335,7 @@ export function SlideRow({
 /** Section heading, second line in red (or the first, on red ground, stays white). */
 export function Wall({ lines, className, accent = true }: { lines: readonly string[]; className?: string; accent?: boolean }) {
   return (
-    <h2 className={cn("text-[clamp(3.2rem,9vw,9rem)]", className)} style={{ ...poster, lineHeight: 1.1 }}>
+    <h2 className={cn("text-[clamp(3.2rem,9vw,9rem)]", className)} style={{ ...poster, lineHeight: 1.2 }}>
       {lines.map((l, i) => (
         <span key={l} className={cn("block", accent && i === lines.length - 1 && "text-[var(--red)]")}>
           {l}{" "}

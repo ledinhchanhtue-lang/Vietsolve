@@ -1,10 +1,15 @@
 import LegalPage from "@site/pages/legal"
+import { share } from "@/lib/share"
+
+const title = "Chính sách bảo mật"
+const description =
+  "Cách VietSolve thu thập, sử dụng và bảo vệ thông tin bạn gửi qua website: dữ liệu từ biểu mẫu liên hệ, lưu trữ ngôn ngữ trong trình duyệt và quyền của bạn."
 
 export const metadata = {
-  title: "Chính sách bảo mật",
-  description:
-    "Cách VietSolve thu thập, sử dụng và bảo vệ thông tin bạn gửi qua website: dữ liệu từ biểu mẫu liên hệ, lưu trữ ngôn ngữ trong trình duyệt và quyền của bạn.",
+  title,
+  description,
   alternates: { canonical: "/privacy" },
+  ...share("/privacy", title, description),
 }
 
 export default function Privacy() {

@@ -1,10 +1,15 @@
 import LegalPage from "@site/pages/legal"
+import { share } from "@/lib/share"
+
+const title = "Điều khoản sử dụng"
+const description =
+  "Điều khoản sử dụng website VietSolve: quyền sở hữu trí tuệ với nội dung và hình ảnh, phạm vi thông tin giới thiệu năng lực, liên kết bên ngoài và cách liên hệ."
 
 export const metadata = {
-  title: "Điều khoản sử dụng",
-  description:
-    "Điều khoản sử dụng website VietSolve: quyền sở hữu trí tuệ với nội dung và hình ảnh, phạm vi thông tin giới thiệu năng lực, liên kết bên ngoài và cách liên hệ.",
+  title,
+  description,
   alternates: { canonical: "/terms" },
+  ...share("/terms", title, description),
 }
 
 export default function Terms() {
