@@ -77,7 +77,7 @@ function Stack() {
                 src={p.cover}
                 alt=""
                 fetchPriority="high"
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </span>
             <span className="mt-3 block min-h-[24px] text-base font-semibold underline-offset-4 group-hover:underline">
