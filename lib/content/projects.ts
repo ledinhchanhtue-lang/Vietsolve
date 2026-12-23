@@ -154,18 +154,18 @@ export const projects: Project[] = [
       },
       {
         src: `${dir}/chan-roast/4.webp`,
-        name: { vi: "Phần mềm quản lý: sơ đồ bàn 3D", en: "Management software: 3D floor plan" },
+        name: { vi: "Sơ đồ bàn 3D", en: "3D floor plan" },
         line: {
-          vi: "Nhận đặt bàn trên sơ đồ quán. Kéo để xoay, bấm vào bàn để xem lịch của bàn đó.",
-          en: "Take bookings on a model of the restaurant. Drag to turn it, click a table to see its schedule.",
+          vi: "Phần mềm quản lý nhà hàng: nhận đặt bàn trên mô hình quán, bấm vào bàn để xem lịch của bàn đó.",
+          en: "Restaurant software: take bookings on a model of the room, click a table to see its schedule.",
         },
       },
       {
         src: `${dir}/chan-roast/5.webp`,
-        name: { vi: "Phần mềm quản lý: soạn menu", en: "Management software: menu editor" },
+        name: { vi: "Soạn menu", en: "Menu editor" },
         line: {
-          vi: "Sửa món và giá một lần, xuất ảnh 4K cho TV và bản in A3.",
-          en: "Edit dishes and prices once, export a 4K picture for the TV and an A3 print.",
+          vi: "Phần mềm quản lý nhà hàng: sửa món và giá một lần, xuất ảnh 4K cho TV và bản in A3.",
+          en: "Restaurant software: edit dishes and prices once, export a 4K picture for the TV and an A3 print.",
         },
       },
       {

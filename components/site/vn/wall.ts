@@ -5,7 +5,9 @@ import { useLanguage } from "@/lib/i18n"
 /**
  * The wall-size words that open every page of vietsolve.vn, plus the few lines only this site has.
  * `top` runs behind the bird, `big` stands in front of it with a gap for its body.
- * Keep `big` at two short words: the longer they are, the smaller the poster.
+ * Keep `big` at two short words: the longer they are, the smaller the poster. The head of the bird
+ * hides about 1.2 em in the middle of `top`, so `top` needs 4.5 em or more, and should still make
+ * sense without its middle word ("Bạn (đang) có", "Trang (này) đã").
  */
 const wall = {
   vi: {
@@ -28,24 +30,24 @@ const wall = {
     },
     work: {
       h1: "Dự án VietSolve đã làm",
-      top: "Dự án",
+      top: "Những dự án",
       big: ["Đã", "làm"],
       index: "Danh sách khách hàng",
     },
     contact: {
       h1: "Liên hệ VietSolve: bạn có bài toán?",
-      top: "Bạn có",
+      top: "Bạn đang có",
       big: ["Bài", "toán?"],
-      form: ["Viết", "cho chúng tôi"],
+      form: ["Viết cho", "chúng tôi"],
       next: ["Gửi xong,", "rồi sao?"],
     },
-    missing: { h1: "Trang này bay mất rồi", top: "Trang này", big: ["Bay", "mất"] },
-    blog: { h1: "Góc nhìn VietSolve", top: "VietSolve", big: ["Góc", "nhìn"] },
+    missing: { h1: "Trang này bay mất rồi", top: "Trang này đã", big: ["Bay", "mất"] },
+    blog: { h1: "Góc nhìn VietSolve", top: "Kiến thức &", big: ["Góc", "nhìn"] },
   },
   en: {
     services: {
       h1: "VietSolve services: six skills, one team",
-      top: "Six skills",
+      top: "Six key skills",
       big: ["One", "team"],
       say: "PICK THE PART YOU NEED, OR COMBINE SEVERAL INTO ONE PROJECT.",
       pick: ["What is", "your problem?"],
@@ -73,7 +75,7 @@ const wall = {
       form: ["Write", "to us"],
       next: ["Sent it.", "Now what?"],
     },
-    missing: { h1: "This page has flown away", top: "This page", big: ["Flew", "off"] },
+    missing: { h1: "This page has flown away", top: "This page just", big: ["Flew", "off"] },
     blog: { h1: "VietSolve insights", top: "VietSolve", big: ["Our", "view"] },
   },
 }
@@ -84,12 +86,12 @@ export function useWall() {
 
 /** Measured widths in em (Big Shoulders 800, capitals, −0.015em). Used to fill a line exactly. */
 const widths: Record<string, number> = {
-  "SÁU NĂNG LỰC": 5.34, MỘT: 1.69, ĐỘI: 1.25, "SIX SKILLS": 3.76, ONE: 1.49, TEAM: 2.09,
+  "SÁU NĂNG LỰC": 5.34, MỘT: 1.69, ĐỘI: 1.25, "SIX KEY SKILLS": 5.3, ONE: 1.49, TEAM: 2.09,
   "BÀI TOÁN VIỆT": 5.02, TRÍ: 1.11, VIỆT: 1.53, "VIETNAMESE PROBLEMS": 8.87, LOCAL: 2.21, MINDS: 2.56,
-  "DỰ ÁN": 2.23, ĐÃ: 1.01, LÀM: 1.65, "SELECTED PROJECTS": 7.34, REAL: 1.75, WORK: 2.26,
-  "BẠN CÓ": 2.71, BÀI: 1.17, "TOÁN?": 2.42, "GOT A PROBLEM?": 6.22, TELL: 1.58, US: 0.97,
-  "TRANG NÀY": 4.07, BAY: 1.32, MẤT: 1.68, "THIS PAGE": 3.62, FLEW: 2.02, OFF: 1.31,
-  VIETSOLVE: 3.74, GÓC: 1.47, NHÌN: 1.88, OUR: 1.46, VIEW: 1.94, CHIM: 2, LẠC: 1.34, BIRD: 1.66,
+  "NHỮNG DỰ ÁN": 5.07, ĐÃ: 1.01, LÀM: 1.65, "SELECTED PROJECTS": 7.34, REAL: 1.75, WORK: 2.26,
+  "BẠN ĐANG CÓ": 5, BÀI: 1.17, "TOÁN?": 2.42, "GOT A PROBLEM?": 6.22, TELL: 1.58, US: 0.97,
+  "TRANG NÀY ĐÃ": 5.28, BAY: 1.32, MẤT: 1.68, "THIS PAGE JUST": 5.65, FLEW: 2.02, OFF: 1.31,
+  "KIẾN THỨC &": 4.59, VIETSOLVE: 3.74, GÓC: 1.47, NHÌN: 1.88, OUR: 1.46, VIEW: 1.94, CHIM: 2, LẠC: 1.34, BIRD: 1.66,
   MJADE: 2.62, "NAM HẢI FURNITURE": 7.42, "CHAN ROAST": 4.56, "2PHONG": 3, VOKAYA: 2.74,
   "BRANDING & STRATEGY": 8.34, "MARKETING & GROWTH": 8.52, "MEDIA & CREATIVE": 6.75,
   "WEBSITE & DIGITAL PRODUCTS": 10.87, "AI AGENTS & AUTOMATION": 9.52, "DATA, SEO & ANALYTICS": 8.47,

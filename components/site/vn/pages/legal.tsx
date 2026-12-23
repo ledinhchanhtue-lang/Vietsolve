@@ -10,7 +10,7 @@ export default function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
     <Page cta={false}>
       <section id="top" data-tone="red" className="bg-[var(--red)] pb-20 pt-32 text-white lg:pb-24">
         <div className="v-edge grid gap-8 lg:grid-cols-[8fr_4fr] lg:items-end lg:gap-16">
-          <h1 className="text-[clamp(4.2rem,15vw,15.5rem)]" style={{ ...poster, lineHeight: 1.1 }}>
+          <h1 className="text-[clamp(3.8rem,12vw,13rem)]" style={{ ...poster, lineHeight: 1.1 }}>
             {title.map((l) => (
               <span key={l} className="block">
                 {l}{" "}

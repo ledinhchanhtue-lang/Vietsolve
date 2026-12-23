@@ -111,7 +111,7 @@ export default function BirdStage({
   /** false = start fully assembled. */
   intro?: boolean
   onFrame?: (f: StageFrame) => void
-  /** The first picture is on screen (or WebGL is not available). */
+  /** The bird runs smoothly (or is out of the picture, or WebGL is not available). */
   onReady?: () => void
   className?: string
 }) {
@@ -249,6 +249,13 @@ export default function BirdStage({
     let hidden = false
     let live = false // shaders compiled, reflections loaded
     let gone = false // component removed
+    let first = 0 // time of the first picture
+    let even = 0 // frames in a row without a stall
+    const settle = () => {
+      if (el.dataset.ready) return
+      el.dataset.ready = "1"
+      ready.current?.()
+    }
 
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick)
@@ -262,6 +269,7 @@ export default function BirdStage({
         renderer.setSize(w, h, false)
         slow = 0
       }
+      even = now - last < 45 ? even + 1 : 0
       last = now
       const target = sample(scrollY)
       if (!target) return
@@ -287,6 +295,7 @@ export default function BirdStage({
           renderer.domElement.style.visibility = "hidden"
         }
         hidden = true
+        settle()
         return
       }
       if (hidden) renderer.domElement.style.visibility = "visible"
@@ -326,10 +335,10 @@ export default function BirdStage({
       key.target.position.copy(rig.position)
       key.position.copy(rig.position).add(v.set(3, 7, 6))
       renderer.render(scene, camera)
-      if (!el.dataset.ready) {
-        el.dataset.ready = "1"
-        ready.current?.()
-      }
+      // The first pictures stall while the graphics card takes everything in. Whoever covers the
+      // bird (preloader, doors) should wait for that too, within reason.
+      first ||= now
+      if (even >= 8 || now - first > 1200) settle()
       frame.current?.({ bird, t, project, scroll: scrollY })
     }
     const wake = () => {
@@ -348,6 +357,13 @@ export default function BirdStage({
       // Compiles in the background, so the preloader keeps moving.
       await renderer.compileAsync(scene, camera)
       if (gone) return
+      // Hand both versions of the bird (loose plates, merged copies) to the graphics card now, too
+      // small to be seen. Otherwise the swap stalls the page just as the bird comes together.
+      rig.scale.setScalar(1e-4)
+      for (const explode of [1, 0]) {
+        bird.setPose({ flap: 0, spread: 1, explode, power: 1 }, 0)
+        renderer.render(scene, camera)
+      }
       live = true
       wake()
     }

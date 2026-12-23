@@ -253,7 +253,7 @@ export function Sheet({
     const read = () => {
       const h = box.current?.offsetHeight ?? 0
       const start = mark.current?.getBoundingClientRect().top ?? 0
-      at.current = { from: start + scrollY.get() + h - innerHeight, vh: innerHeight }
+      at.current = { from: start + scrollY.get() + Math.max(0, h - innerHeight), vh: Math.min(h, innerHeight) || 1 }
       setTop(Math.min(0, innerHeight - h))
     }
     read()

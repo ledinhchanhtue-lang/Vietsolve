@@ -132,9 +132,9 @@ function Client({ p, i, last }: { p: Project; i: number; last: boolean }) {
         <Window p={p} light={light} />
       </div>
 
-      <ul className="v-edge mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-x-8">
+      <ul className="v-edge mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-x-8">
         {p.screens.map((s, k) => (
-          <li key={s.src} className={p.screens.length % 3 ? "lg:col-span-3" : p.screens.length === 6 && k < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+          <li key={s.src} className={p.screens.length < 6 ? "lg:col-span-4" : k < 2 ? "lg:col-span-6" : "lg:col-span-3"}>
             <Plate s={s} light={light} />
           </li>
         ))}

@@ -21,11 +21,18 @@ export default function Shell({ children }: { children: ReactNode }) {
   const router = useRouter()
   const path = tidy(usePathname())
   const [stage, setStage] = useState<"off" | "closed" | "open">("off")
-  const trip = useRef<{ to: string; at: number } | null>(null)
+  const trip = useRef<{ to: string; href: string; at: number; sent: boolean } | null>(null)
   const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
   const later = (fn: () => void, ms: number) => {
     timers.current.push(setTimeout(fn, ms))
+  }
+  /** Changes the page. Called when the logo is complete, so building the page disturbs nothing. */
+  const leave = () => {
+    const t = trip.current
+    if (!t || t.sent) return
+    t.sent = true
+    router.push(t.href)
   }
   const open = useRef(() => {})
   open.current = () => {
@@ -52,16 +59,20 @@ export default function Shell({ children }: { children: ReactNode }) {
       e.preventDefault()
       e.stopPropagation()
       if (trip.current) return
-      trip.current = { to: tidy(url.pathname), at: performance.now() }
+      const href = url.pathname + url.search + url.hash
+      trip.current = { to: tidy(url.pathname), href, at: performance.now(), sent: false }
+      router.prefetch(href)
       document.documentElement.dataset.doors = "closed"
       setStage("closed")
-      const href = url.pathname + url.search + url.hash
-      later(() => router.push(href), 680)
+      // In case the drawing never reports its end (tab in the background).
+      later(leave, 1700)
       later(() => open.current(), 6000)
     }
     // Capture on window: before the click handler of next/link.
     addEventListener("click", onClick, true)
     return () => removeEventListener("click", onClick, true)
+    // `leave` and `later` only touch refs and the router.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router])
 
   // Arrived: open once the logo is complete and the bird of the new page is ready.
@@ -72,7 +83,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     const id = setInterval(() => {
       const now = performance.now()
       const waiting = document.querySelector("[data-bird-wait]") && now - shown < 2600
-      if (now - t.at < 1350 || waiting) return
+      if (now - t.at < 1250 || waiting) return
       clearInterval(id)
       open.current()
     }, 60)
@@ -83,7 +94,12 @@ export default function Shell({ children }: { children: ReactNode }) {
     <>
       {children}
       {stage !== "off" && (
-        <div aria-hidden="true" className="v-doors" data-open={stage === "open"}>
+        <div
+          aria-hidden="true"
+          className="v-doors"
+          data-open={stage === "open"}
+          onAnimationEnd={(e) => e.animationName === "v-ink" && leave()}
+        >
           <span />
           <span />
           <div>

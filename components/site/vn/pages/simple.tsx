@@ -14,8 +14,9 @@ const leaving: Partial<Shot> = { rx: -0.3, ry: 2.3, rz: 0.24, flap: 0.6, beat: 0
 
 function Foot({ text, href, action }: { text: string; href: string; action: string }) {
   return (
-    <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <p className="max-w-[32rem] text-lg leading-relaxed">{text}</p>
+    // On the right: the tail of the bird hangs over the left half.
+    <div className="flex flex-col gap-5 lg:ml-auto lg:w-[56%] lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <p className="max-w-[26rem] text-lg leading-relaxed">{text}</p>
       <ArrowButton href={href} look="white">
         {action}
       </ArrowButton>

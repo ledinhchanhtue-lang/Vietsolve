@@ -63,13 +63,13 @@ export default function AboutPage() {
       {/* ── Three values, three sheets ── */}
       <section aria-label={w.valuesTitle.join(" ")}>
         {w.values.map((v, i) => (
-          <Sheet key={v.name} look={looks[i]} last={i === w.values.length - 1} className="flex flex-col justify-between">
-            <p className="v-edge ml-auto w-full pt-28 text-[clamp(1.35rem,2.1vw,2rem)] font-semibold leading-snug sm:w-[62%] lg:w-[44%]">
+          <Sheet key={v.name} look={looks[i]} last={i === w.values.length - 1} className="flex flex-col justify-between max-lg:!min-h-[62vh]">
+            <p className="v-edge ml-auto w-full pt-24 text-[clamp(1.35rem,2.1vw,2rem)] font-semibold leading-snug sm:w-[62%] lg:w-[44%]">
               {v.line}
             </p>
             <h2
               className="v-edge whitespace-nowrap pb-4 lg:pb-0"
-              style={{ ...poster, lineHeight: 1.18, fontSize: fill(v.name, 62) }}
+              style={{ ...poster, lineHeight: 1.34, fontSize: fill(v.name, 56) }}
             >
               {v.name}
             </h2>
