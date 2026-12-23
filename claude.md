@@ -139,7 +139,7 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 - **Thứ tự cue = thứ tự cuộn.** Vị trí thật là `at × cao section − view × cao màn hình`. Từng đặt nhầm: chim bay ra ngoài, quay lại rồi bay ra lần nữa.
 - Chim không dừng ở mỗi cue: `chart()` + `between()` nội suy monotone cubic. Đừng quay lại ease từng đoạn.
 - `fuse.ts` gộp cả con chim thành **một lưới mỗi vật liệu**, mỗi mảnh là một "xương" riêng, nên rời hay nguyên đều chỉ 28–35 lượt vẽ (trước: 507–571). `add()` trong `build.ts` trả về một điểm giữ chỗ, muốn di chuyển mảnh thì di chuyển điểm đó. `bird.skin` phải được thêm vào scene riêng. Lưới gộp cần `boundingSphere` đặt sẵn, thiếu thì three.js báo lỗi và không vẽ gì.
-- `stage.tsx` dựng chim **từng bước, có nghỉ** (`pause()`), để trang không đứng hình. Gói chim và ảnh `studio/*.webp` được gọi sớm ngay ở đầu file `home.tsx`.
+- `rig.ts` dựng canvas + ánh sáng + chim **từng bước, có nghỉ** (`pause()`), để trang không đứng hình. Rời trang thì chim được **cất lại** (`parkRig`), trang sau lấy ra dùng tiếp (`takeRig`): cửa .vn mở sau 1,6–2,1 giây thay vì 2,4–4. Vì vậy mỗi web chỉ nên dùng **một** cặp `tone` + `livery` cho mọi trang. Gói chim và ảnh `studio/*.webp` được gọi sớm ngay ở đầu file `home.tsx`.
 - Đừng dùng `box-shadow` mờ cho tấm lớn (tấm dịch vụ .vn): đo được 80–100 ms đứng hình khi cuộn. Dùng dải gradient.
 - Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng.
 - Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/chim` ở dev, chạy `bakeStudio("red")` trong console, lưu PNG thành WebP **lossless**.
