@@ -56,6 +56,14 @@ const flight = (open: number): Cue[] => [
     shot: { ...still, x: 0.5, y: 0.02, size: 1.12, rx: 0.12, ry: -0.82, rz: -0.12, flap: 0.5, explode: open, beat: 0.4 },
     mobile: { x: 0.08, y: 0.46, size: 0.48 },
   },
+  // Keeps to the right until the opening text has gone, then crosses behind the form.
+  {
+    el: "#contact-form",
+    at: 0,
+    view: 0.32,
+    shot: { ...still, x: 0.46, y: 0.42, size: 0.98, rx: 0.1, ry: -0.6, rz: -0.08, flap: 0.5, explode: open, beat: 0.5 },
+    mobile: { x: 0.2, y: 1.7, size: 0.5 },
+  },
   {
     el: "#contact-form",
     at: 0,

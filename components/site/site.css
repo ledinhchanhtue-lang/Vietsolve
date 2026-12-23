@@ -296,7 +296,7 @@ html.lenis body {
   line-height: 1.2;
 }
 .site-vn .s-h1 {
-  font-size: clamp(3.7rem, min(11.4vw, 21vh), 12rem);
+  font-size: clamp(3.7rem, min(10vw, 17.5vh), 11rem);
   line-height: 1.13;
 }
 .site-vn .s-h2 {

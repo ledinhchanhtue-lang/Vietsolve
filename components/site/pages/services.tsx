@@ -19,7 +19,7 @@ const cues: Cue[] = [
   {
     el: "#top",
     at: 0,
-    shot: { ...still, x: 0.34, y: 0.04, size: 1.06, rx: 0.16, ry: 0.92, rz: 0.12, flap: 0.5, explode: 0.62, beat: 0.35 },
+    shot: { ...still, x: com ? 0.34 : 0.42, y: 0.04, size: com ? 1.06 : 0.94, rx: 0.16, ry: 0.92, rz: 0.12, flap: 0.5, explode: 0.62, beat: 0.35 },
     mobile: { x: 0.05, y: 0.42, size: 0.46 },
   },
   {
@@ -38,7 +38,7 @@ const labels: { id: string; anchor: AnchorName; left: string; top: string }[] = 
   { id: "branding-strategy", anchor: "eye", left: "83%", top: "24%" },
   { id: "ai-automation", anchor: "core", left: "82%", top: "62%" },
   { id: "website-digital", anchor: "chest", left: "70%", top: "80%" },
-  { id: "media-creative", anchor: "tail", left: "49%", top: "74%" },
+  { id: "media-creative", anchor: "tail", left: com ? "49%" : "52%", top: "74%" },
 ]
 
 export default function ServicesPage() {

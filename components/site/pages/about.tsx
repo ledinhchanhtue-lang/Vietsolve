@@ -18,7 +18,7 @@ const cues: Cue[] = [
     el: "#top",
     at: 0,
     shot: { ...still, x: 0.46, y: 0.24, size: 1.05, rx: 0.1, ry: -0.86, rz: -0.14, flap: 0.62 },
-    mobile: { x: 0.1, y: 0.5, size: 0.5 },
+    mobile: { x: -0.04, y: 0.42, size: 0.44 },
   },
   {
     el: "#top",
@@ -27,15 +27,28 @@ const cues: Cue[] = [
     mobile: { x: 0, y: 0.9, size: 0.5 },
   },
   { el: "#top", at: 1, view: 0.1, shot: { ...still, x: -0.3, y: 2.5, size: 1.1, rx: -0.4, ry: -1, rz: -0.3, flap: 0.8 } },
-  { el: "#chim-lac", at: 0, view: 1, shot: { ...still, x: 1.7, y: -1.2, size: 1, rx: 0.1, ry: -0.9, rz: -0.2, flap: 0.7 } },
   {
     el: "#chim-lac",
-    at: 0.5,
-    view: 0.5,
-    shot: { ...still, x: 0.52, y: -0.06, size: 1.02, rx: 0.05, ry: -0.9, rz: -0.12, flap: 0.6 },
-    mobile: { x: 0.1, y: -0.5, size: 0.46 },
+    at: 0,
+    view: 1,
+    shot: { ...still, x: 1.7, y: -1.2, size: 1, rx: 0.1, ry: -0.9, rz: -0.2, flap: 0.7 },
+    // On a phone it stays below the text and lands in the empty space under it.
+    mobile: { x: 0.3, y: -2.8, size: 0.46 },
   },
-  { el: "#chim-lac", at: 1, view: 0.15, shot: { ...still, x: -0.2, y: 2.4, size: 1.1, rx: -0.4, ry: -1, rz: -0.3, flap: 0.8 } },
+  {
+    el: "#chim-lac",
+    at: 1,
+    view: 1,
+    shot: { ...still, x: 0.52, y: -0.06, size: 1.02, rx: 0.05, ry: -0.9, rz: -0.12, flap: 0.6 },
+    mobile: com ? { x: 0.05, y: -0.52, size: 0.46 } : { x: 0.02, y: -0.6, size: 0.42 },
+  },
+  {
+    el: "#chim-lac",
+    at: 1,
+    view: 0.15,
+    shot: { ...still, x: -0.2, y: 2.4, size: 1.1, rx: -0.4, ry: -1, rz: -0.3, flap: 0.8 },
+    mobile: { x: -2.6, y: 0.1, size: 0.5 },
+  },
 ]
 
 /** The three value panels: white, dark, red. */
@@ -168,7 +181,7 @@ function Symbol({ title, lead }: { title: string; lead: string }) {
       className={cn("relative overflow-hidden", HERO.className)}
     >
       <Blueprint x={-330} y={0} />
-      <div className="m-wrap relative grid items-center gap-10 py-20 lg:min-h-screen lg:grid-cols-2 lg:py-28">
+      <div className="m-wrap relative grid items-center gap-10 pb-48 pt-20 lg:min-h-screen lg:grid-cols-2 lg:py-28">
         <svg
           viewBox={`${BIRD_BOX.x - 6} ${BIRD_BOX.y - 6} ${BIRD_BOX.w + 12} ${BIRD_BOX.h + 12}`}
           aria-hidden="true"
