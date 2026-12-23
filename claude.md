@@ -188,7 +188,7 @@ npm run build
 Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative, Technology & Growth Agency". Organization schema (chỉ dữ liệu verified). sitemap/robots có `dynamic="force-static"`. 1 H1/trang.
 
 ## Hạ tầng
-- **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên ngày 23/12/2026 (tải zip qua dash).
+- **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên ngày 23/12/2026 (tải zip qua dash). .vn: commit `cb97458`, bản triển khai `e349da98` (bản liền trước để quay về: `21a99853`). Bản này được build ở thư mục riêng, nên `out-vn/` và `out-zip/vietsolve-vn.zip` trên máy **cũ hơn web thật**: luôn build lại trước khi đăng.
 - 🟢 **vietsolve.vn và vietsolve.com đều LIVE từ 22/12/2026**, cả `@` và `www`, HTTPS tự động.
 - **Tên miền:** đăng ký tại **iNET** (22/12/2026 → 22/12/2027), nameserver `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`, zone Cloudflare gói Free. Đổi nameserver ở iNET cần chủ tài khoản tự xác thực lại.
 - Máy nào còn thấy trang "Thiết kế bởi OneSite.vn" là do mạng đó còn nhớ nameserver cũ (tối đa 12 giờ với .vn, 2 ngày với .com tính từ 22/12/2026). Kiểm tra thật: `nslookup vietsolve.vn 1.1.1.1`.
