@@ -41,13 +41,6 @@ const labels: { id: string; anchor: AnchorName; left: string; top: string }[] = 
   { id: "media-creative", anchor: "tail", left: "49%", top: "74%" },
 ]
 
-/** A delivered project that used this service, by the project's own capability field. */
-const capabilityOf: Record<string, string> = {
-  "branding-strategy": "brand-growth",
-  "marketing-growth": "brand-growth",
-  "website-digital": "digital-products",
-}
-
 export default function ServicesPage() {
   const c = useCopy()
   const w = useWords().services
@@ -244,7 +237,7 @@ function Chapter({ s, hold }: { s: Service; hold: (e: HTMLElement | null) => voi
   const c = useCopy()
   const w = useWords().services
   const d = w.details[s.id]
-  const done = projects.find((p) => p.capability === capabilityOf[s.id])
+  const done = projects.filter((p) => p.services.includes(s.id))
   return (
     <article
       id={s.id}
@@ -273,15 +266,18 @@ function Chapter({ s, hold }: { s: Service; hold: (e: HTMLElement | null) => voi
         <ArrowButton href={`/contact?service=${s.id}`} look="red">
           {w.talk}
         </ArrowButton>
-        {done && (
-          <p className="text-base text-[var(--graphite)]">
-            {w.related}:{" "}
-            <Link
-              href={`/case-studies#${done.slug}`}
-              className="inline-flex min-h-[44px] items-center font-semibold text-[var(--ink)] underline decoration-[var(--red)] decoration-2 underline-offset-[6px]"
-            >
-              {done.name}
-            </Link>
+        {done.length > 0 && (
+          <p className="flex flex-wrap items-center gap-x-4 text-base text-[var(--graphite)]">
+            {w.related}:
+            {done.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/case-studies#${p.slug}`}
+                className="inline-flex min-h-[44px] items-center font-semibold text-[var(--ink)] underline decoration-[var(--red)] decoration-2 underline-offset-[6px]"
+              >
+                {p.name}
+              </Link>
+            ))}
           </p>
         )}
       </div>

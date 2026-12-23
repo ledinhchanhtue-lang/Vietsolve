@@ -5,12 +5,12 @@ import { useLanguage, type Language } from "@/lib/i18n"
 
 /** Words and pictures of the two homepages, in both languages. Real content only. */
 const photo: Record<string, { src: string; at?: string }> = {
-  "branding-strategy": { src: "/images/work/mjade.webp", at: "53% 50%" },
+  "branding-strategy": { src: "/images/work/brand-guide.webp" },
   "marketing-growth": { src: "/images/company/prod-product-bag.webp" },
   "media-creative": { src: "/images/company/bts-studio.webp", at: "50% 40%" },
-  "website-digital": { src: "/images/work/nam-hai.webp" },
+  "website-digital": { src: "/images/work/websites.webp" },
   "ai-automation": { src: "/images/company/prod-office-live.webp" },
-  "data-seo-analytics": { src: "/images/company/cap-data.webp", at: "40% 30%" },
+  "data-seo-analytics": { src: "/images/company/team-office.webp", at: "50% 70%" },
 }
 
 const servicesIn = (lang: Language) =>
