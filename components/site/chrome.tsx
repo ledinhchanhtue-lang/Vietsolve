@@ -140,7 +140,7 @@ export function SiteHeader({ overlay = false, inner = false }: { overlay?: boole
               "hidden items-center lg:flex",
               // .com: a solid white pill, so a wing can pass behind it.
               overlay && SITE === "com" && "rounded-full bg-white px-2 text-[#15161a]",
-              SITE === "vn" && "gap-2 border-b border-current",
+              SITE === "vn" && "gap-2",
             )}
           >
             {pages.map((p) => (
@@ -148,18 +148,23 @@ export function SiteHeader({ overlay = false, inner = false }: { overlay?: boole
                 key={p.href}
                 href={p.href}
                 aria-current={p.here ? "page" : undefined}
-                className="group relative flex min-h-[44px] items-center px-4 text-[15px] font-medium"
+                className={cn(
+                  "group relative flex min-h-[44px] items-center px-4 text-[15px]",
+                  // .vn: bare words, no lines. The current page is the bold one.
+                  SITE === "vn" && "transition-opacity duration-300 hover:opacity-70",
+                  SITE === "vn" && p.here ? "font-bold" : "font-medium",
+                )}
               >
                 {p.label}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute inset-x-4 h-0.5 origin-left transition-transform duration-300",
-                    SITE === "vn" ? "-bottom-px" : "bottom-1.5",
-                    SITE === "vn" && !light ? "bg-white" : "bg-[var(--red)]",
-                    p.here ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
-                  )}
-                />
+                {SITE === "com" && (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-x-4 bottom-1.5 h-0.5 origin-left bg-[var(--red)] transition-transform duration-300",
+                      p.here ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                    )}
+                  />
+                )}
               </Link>
             ))}
           </nav>

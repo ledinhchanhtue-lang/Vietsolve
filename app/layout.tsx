@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     template: "%s | VietSolve",
   },
   description:
-    "VietSolve kết hợp branding, marketing, media, website, AI và automation để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
+    "VietSolve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
   applicationName: siteConfig.name,
   ...share(
     "/",
     "VietSolve — Agency Sáng tạo & Công nghệ",
-    "Branding, marketing, media, website, AI và automation cho doanh nghiệp Việt.",
+    "Branding, marketing, media, website và AI Agent cho doanh nghiệp Việt.",
   ),
   robots: {
     index: true,

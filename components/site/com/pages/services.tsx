@@ -36,7 +36,7 @@ const labels: { id: string; anchor: AnchorName; left: string; top: string }[] = 
   { id: "marketing-growth", anchor: "wing", left: "43%", top: "17%" },
   { id: "data-seo-analytics", anchor: "wrist", left: "66%", top: "13%" },
   { id: "branding-strategy", anchor: "eye", left: "83%", top: "24%" },
-  { id: "ai-automation", anchor: "core", left: "82%", top: "62%" },
+  { id: "ai-agents", anchor: "core", left: "82%", top: "62%" },
   { id: "website-digital", anchor: "chest", left: "70%", top: "80%" },
   { id: "media-creative", anchor: "tail", left: "49%", top: "74%" },
 ]

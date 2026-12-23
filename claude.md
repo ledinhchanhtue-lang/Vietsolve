@@ -2,8 +2,9 @@
 
 ## Định vị
 **VietSolve — Agency Sáng tạo & Công nghệ.** Không phải công ty AI thuần túy.
-Kết hợp: Branding · Strategy · Marketing · Growth · Media · Creative · Website · Digital Products · AI · Automation.
-AI/Automation là năng lực nổi bật mới, **không lấn át** Branding/Marketing/Media.
+Kết hợp: Branding · Strategy · Marketing · Growth · Media · Creative · Website · Digital Products · AI Agent.
+AI Agent là năng lực nổi bật mới, **không lấn át** Branding/Marketing/Media.
+⚠️ **Không nhắc "Automation" hay "tự động hóa" ở bất kỳ đâu trên web** (chủ website, 23/12/2026): chỉ nói AI Agent. Kiểm tra: `grep -rniE "automat|tự động" out-vn/*.html out-com/*.html`.
 
 ## Repository
 - **Fork đang push:** https://github.com/ledinhchanhtue-lang/Vietsolve — branch `local-update`
@@ -125,7 +126,7 @@ Có `NEXT_PUBLIC_CONTACT_ENDPOINT` thì POST; không có thì mở ứng dụng 
 Chủ website yêu cầu gom CTA về 1 chỗ. CTA đóng trang nằm ở đầu `SiteFooter`, hiện trên mọi trang trong. Hai trang chủ có cảnh liên hệ riêng với chim nên truyền `cta={false}`. **Đừng thêm lại** section CTA riêng ở bất kỳ trang nào. Hero của từng trang vẫn được giữ CTA riêng.
 
 ## 6 nhóm dịch vụ (`lib/content/services.ts`)
-Branding & Strategy · Marketing & Growth · Media & Creative · Website & Digital Products · AI Agents & Automation · Data, SEO & Analytics.
+Branding & Strategy · Marketing & Growth · Media & Creative · Website & Digital Products · AI Agent (`ai-agents`, id cũ `ai-automation` vẫn nhận ở `/contact?service=`) · Data, SEO & Analytics.
 Homepage: tên + 1 câu + 3 highlight + link. `/services`: danh sách đầy đủ + anchor `#id`.
 
 ## ⚠️ Language switcher VI/EN
@@ -157,7 +158,7 @@ Logo ngang: chữ V = chim Lạc đầu búa vuông, chữ O = mặt trống sao
 - Chim 3D là hình riêng của trang web, không phải logo. Logo cũ (hai dòng VIET / SOLVE): commit `2dd0b97`.
 
 ## ⚠️ Thanh menu — `SiteHeader` trong `components/site/chrome.tsx`
-Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. **Đúng như mẫu chủ website đã chốt (23/12/2026):** logo trần, không ô trắng phía sau; .vn menu chữ trần với một gạch mảnh bên dưới, .com menu nằm trong viên trắng. Menu luôn ở **giữa trang** (lưới 1fr auto 1fr). Ở .vn có dải cùng màu nền, mờ dần ở mép dưới, để chữ lớn và chim trượt xuống dưới thanh menu thay vì đè lên chữ. **Đừng thêm lại ô trắng cho logo hay menu .vn.** Trang trong dùng `<SiteHeader overlay inner />`: như trang chủ, .com thêm dải nền mờ khi đã cuộn. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
+Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. **Đúng như mẫu chủ website đã chốt (23/12/2026):** logo trần, không ô trắng phía sau; .vn menu chữ trần, **không có đường gạch nào bên dưới** (chủ website bỏ 23/12/2026), trang đang xem thì chữ đậm; .com menu nằm trong viên trắng. Menu luôn ở **giữa trang** (lưới 1fr auto 1fr). Ở .vn có dải cùng màu nền, mờ dần ở mép dưới, để chữ lớn và chim trượt xuống dưới thanh menu thay vì đè lên chữ. **Đừng thêm lại ô trắng cho logo hay menu .vn.** Trang trong dùng `<SiteHeader overlay inner />`: như trang chủ, .com thêm dải nền mờ khi đã cuộn. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
 
 ## ⚠️ Mobile: đừng animate `x` trên element full-width
 `initial={{ x: 20 }}` của framer-motion đẩy document rộng thêm 20px trước khi `whileInView` chạy → cả trang kéo ngang được ở 375px. Dùng `y` thay cho `x`. `globals.css` có `overflow-x: clip` làm lưới an toàn.

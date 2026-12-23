@@ -9,7 +9,7 @@ const photo: Record<string, { src: string; at?: string }> = {
   "marketing-growth": { src: "/images/company/prod-product-bag.webp" },
   "media-creative": { src: "/images/company/bts-studio.webp", at: "50% 40%" },
   "website-digital": { src: "/images/work/websites.webp" },
-  "ai-automation": { src: "/images/company/prod-office-live.webp" },
+  "ai-agents": { src: "/images/company/prod-office-live.webp" },
   "data-seo-analytics": { src: "/images/company/team-office.webp", at: "50% 70%" },
 }
 
@@ -36,7 +36,7 @@ export const partners = [
 const words = {
   vi: {
     intro:
-      "VietSolve kết hợp branding, marketing, media, website, AI và automation để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
+      "VietSolve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
     skip: "Bỏ qua",
     toMain: "Chuyển tới nội dung chính",
     home: "VietSolve, về trang chủ",
@@ -56,7 +56,7 @@ const words = {
         "marketing-growth": "Cánh: tạo lực nâng",
         "media-creative": "Đuôi: giữ dáng bay",
         "website-digital": "Thân: khung chịu lực",
-        "ai-automation": "Lõi: nguồn năng lượng",
+        "ai-agents": "Lõi: nguồn năng lượng",
         "data-seo-analytics": "Khớp cánh: tinh chỉnh từng nhịp",
       } as Record<string, string>,
       process: ["Từ bài toán", "đến kết quả"],
@@ -73,7 +73,7 @@ const words = {
   },
   en: {
     intro:
-      "VietSolve combines branding, marketing, media, websites, AI and automation to help Vietnamese businesses build a stronger brand and operate more effectively.",
+      "VietSolve combines branding, marketing, media, websites and AI agents to help Vietnamese businesses build a stronger brand and operate more effectively.",
     skip: "Skip",
     toMain: "Skip to main content",
     home: "VietSolve, home page",
@@ -93,7 +93,7 @@ const words = {
         "marketing-growth": "Wings: create the lift",
         "media-creative": "Tail: keeps the flight steady",
         "website-digital": "Body: carries the load",
-        "ai-automation": "Core: the power source",
+        "ai-agents": "Core: the power source",
         "data-seo-analytics": "Wing joint: tunes every beat",
       } as Record<string, string>,
       process: ["From the problem", "to the result"],

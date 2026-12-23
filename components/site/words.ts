@@ -58,14 +58,11 @@ const vi = {
           "Số liệu vận hành trên một màn hình.",
         ],
       },
-      "ai-automation": {
-        when: "Đội ngũ đang mất nhiều giờ mỗi ngày cho việc lặp lại.",
+      "ai-agents": {
+        when: "Đội ngũ đang mất nhiều giờ mỗi ngày để trả lời những câu hỏi giống nhau.",
         items: [
           "Trả lời, tư vấn và phân loại khách hàng mới.",
           "Giải đáp câu hỏi thường gặp, chuyển cho người thật khi cần.",
-          "Tự cập nhật khách hàng, nhắc việc và theo dõi cơ hội.",
-          "Đơn hàng tự đi qua từng bước xử lý.",
-          "Báo cáo tự tổng hợp và gửi đúng giờ.",
         ],
       },
       "data-seo-analytics": {
@@ -74,7 +71,7 @@ const vi = {
           "Cấu trúc, nội dung và kỹ thuật để khách tìm thấy trên Google.",
           "Nội dung rõ ràng để các công cụ AI dễ trích dẫn.",
           "Đo hành vi và nguồn khách một cách tin cậy.",
-          "Chỉ số quan trọng, cập nhật tự động.",
+          "Chỉ số quan trọng, luôn mới nhất.",
           "Thử nghiệm và cải thiện tỷ lệ chuyển đổi.",
         ],
       },
@@ -84,7 +81,7 @@ const vi = {
       { name: "Tăng trưởng bán hàng", result: "Hành trình khách hàng, nội dung, kênh bán và đo lường nối thành một hệ thống." },
       { name: "Xây website", result: "Kiến trúc trải nghiệm, giao diện, phát triển và đo lường trong một nền tảng." },
       { name: "Sản xuất chiến dịch", result: "Từ ý tưởng, sản xuất đến phân phối nội dung." },
-      { name: "Tự động hóa quy trình", result: "AI xử lý, CRM đồng bộ, con người kiểm soát." },
+      { name: "Triển khai AI Agent", result: "AI Agent tiếp khách, trả lời và tư vấn. Con người kiểm soát." },
     ],
   },
   about: {
@@ -96,7 +93,7 @@ const vi = {
     values: [
       { name: "Trí tuệ", line: "Bắt đầu từ bài toán kinh doanh. Dữ liệu và tư duy chiến lược giúp xác định đúng việc cần làm." },
       { name: "Sáng tạo", line: "Biến chiến lược thành thương hiệu, nội dung và trải nghiệm được thiết kế kỹ." },
-      { name: "Đổi mới", line: "Nhân hiệu quả lên bằng website, dữ liệu, AI và automation." },
+      { name: "Đổi mới", line: "Nhân hiệu quả lên bằng website, dữ liệu và AI Agent." },
     ],
     birdTitle: "Chim Lạc",
     birdLead:
@@ -109,7 +106,7 @@ const vi = {
       { name: "Trưởng dự án", line: "Giữ brief, phạm vi, tiến độ và chất lượng của toàn dự án." },
       { name: "Chiến lược", line: "Định vị, insight khách hàng và hướng triển khai." },
       { name: "Sáng tạo", line: "Concept, nhận diện, nội dung và thiết kế." },
-      { name: "Công nghệ", line: "Website, AI agent, automation và tích hợp dữ liệu." },
+      { name: "Công nghệ", line: "Website, AI Agent và tích hợp dữ liệu." },
       { name: "Chuyên gia", line: "Tham gia theo từng loại dự án, đúng lúc cần." },
     ],
   },
@@ -199,14 +196,11 @@ const en: typeof vi = {
           "Operating figures on a single screen.",
         ],
       },
-      "ai-automation": {
-        when: "Your team loses hours every day to repetitive work.",
+      "ai-agents": {
+        when: "Your team loses hours every day answering the same questions.",
         items: [
           "Answers, advises and sorts new customers.",
           "Handles common questions and hands over to a person when needed.",
-          "Updates customer records, sends reminders and tracks deals.",
-          "Orders move through each step on their own.",
-          "Reports compiled and sent on time.",
         ],
       },
       "data-seo-analytics": {
@@ -215,7 +209,7 @@ const en: typeof vi = {
           "Structure, content and technology that get you found on Google.",
           "Clear content that AI tools can easily quote.",
           "Reliable tracking of behaviour and traffic sources.",
-          "Key figures, updated automatically.",
+          "Key figures, always up to date.",
           "Testing and improving the conversion rate.",
         ],
       },
@@ -225,7 +219,7 @@ const en: typeof vi = {
       { name: "Grow sales", result: "Customer journey, content, sales channels and measurement in one system." },
       { name: "Build a website", result: "Experience, interface, development and measurement on one platform." },
       { name: "Produce a campaign", result: "From idea and production to distribution." },
-      { name: "Automate a process", result: "AI does the work, the CRM stays in sync, people stay in control." },
+      { name: "Deploy an AI agent", result: "The agent welcomes, answers and advises customers. People stay in control." },
     ],
   },
   about: {
@@ -237,7 +231,7 @@ const en: typeof vi = {
     values: [
       { name: "Intelligence", line: "We start from the business problem. Data and strategic thinking point to the right work." },
       { name: "Creativity", line: "Strategy becomes a brand, content and experiences designed with care." },
-      { name: "Innovation", line: "Websites, data, AI and automation multiply the effect." },
+      { name: "Innovation", line: "Websites, data and AI agents multiply the effect." },
     ],
     birdTitle: "The Lạc bird",
     birdLead:
@@ -249,7 +243,7 @@ const en: typeof vi = {
       { name: "Project lead", line: "Owns the brief, scope, schedule and quality of the whole project." },
       { name: "Strategy", line: "Positioning, customer insight and direction." },
       { name: "Creative", line: "Concept, identity, content and design." },
-      { name: "Technology", line: "Websites, AI agents, automation and data integration." },
+      { name: "Technology", line: "Websites, AI agents and data integration." },
       { name: "Specialists", line: "Join by type of project, exactly when needed." },
     ],
   },
@@ -297,10 +291,10 @@ const en: typeof vi = {
 /** Which service groups join for each entry of `problems`, and where its button leads. */
 export const problemParts: { groups: string[]; service: string }[] = [
   { groups: ["branding-strategy", "marketing-growth", "media-creative", "website-digital"], service: "branding-strategy" },
-  { groups: ["marketing-growth", "media-creative", "website-digital", "ai-automation", "data-seo-analytics"], service: "marketing-growth" },
+  { groups: ["marketing-growth", "media-creative", "website-digital", "ai-agents", "data-seo-analytics"], service: "marketing-growth" },
   { groups: ["branding-strategy", "website-digital", "data-seo-analytics"], service: "website-digital" },
   { groups: ["branding-strategy", "marketing-growth", "media-creative"], service: "media-creative" },
-  { groups: ["website-digital", "ai-automation", "data-seo-analytics"], service: "ai-automation" },
+  { groups: ["website-digital", "ai-agents", "data-seo-analytics"], service: "ai-agents" },
 ]
 
 /** A client's own domain is worth showing; a deep or temporary link is not (undefined). */

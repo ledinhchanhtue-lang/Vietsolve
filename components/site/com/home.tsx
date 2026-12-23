@@ -70,7 +70,7 @@ const stations: Station[] = [
     mobile: { x: 0, y: 0.45, size: 0.6 },
   },
   {
-    id: "ai-automation",
+    id: "ai-agents",
     anchor: "core",
     shot: { x: -0.04, y: -0.12, size: 1.42, rx: 0.12, ry: 1.05, flap: 0.6, explode: 0.9, power: 1.5 },
     mobile: { x: 0, y: 0.3, size: 0.58 },

@@ -91,32 +91,20 @@ export const serviceGroups: ServiceGroup[] = [
     },
   },
   {
-    id: "ai-automation",
+    id: "ai-agents",
     icon: "Workflow",
-    name: { vi: "AI Agents & Automation", en: "AI Agents & Automation" },
+    name: { vi: "AI Agent", en: "AI Agents" },
     tagline: {
-      vi: "AI Agent và automation xử lý khách hàng, dữ liệu và tác vụ lặp lại.",
-      en: "AI agents and automation for customers, data and repetitive work.",
+      vi: "AI Agent tư vấn, chăm sóc khách hàng và trả lời câu hỏi lặp lại.",
+      en: "AI agents that advise customers, support them and answer repeat questions.",
     },
     highlights: {
-      vi: ["AI Sales Agent", "CRM automation", "Reporting automation"],
-      en: ["AI Sales Agent", "CRM automation", "Reporting automation"],
+      vi: ["AI Sales Agent", "Customer Service Agent"],
+      en: ["AI Sales Agent", "Customer Service Agent"],
     },
     services: {
-      vi: [
-        "AI Sales Agent",
-        "Customer Service Agent",
-        "CRM automation",
-        "Order workflow",
-        "Reporting automation",
-      ],
-      en: [
-        "AI Sales Agent",
-        "Customer Service Agent",
-        "CRM automation",
-        "Order workflow",
-        "Reporting automation",
-      ],
+      vi: ["AI Sales Agent", "Customer Service Agent"],
+      en: ["AI Sales Agent", "Customer Service Agent"],
     },
   },
   {
