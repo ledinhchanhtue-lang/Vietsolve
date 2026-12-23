@@ -34,7 +34,7 @@ Token wrangler trên máy này đã hết hạn (12/2026). Cách khác: nén **n
 
 - `NEXT_PUBLIC_SITE=com|vn` chọn bản build (`lib/site-variant.ts`, mặc định `vn`). `siteConfig.url`, sitemap, canonical tự đổi theo. Email vẫn là `contact@vietsolve.vn`.
 - File khác nhau giữa hai web nằm ở `components/site/com/` và `components/site/vn/`, import bằng `@site/…` (`paths` trong `tsconfig.json` = vn, `tsconfig.com.json` = com; `next.config.mjs` chọn file theo `NEXT_PUBLIC_SITE`. **Đừng** thay bằng alias webpack: `paths` thắng alias, bản .com sẽ ra trang chủ .vn).
-- Dùng chung: `components/site/chrome.tsx` (menu, menu điện thoại, chân trang), `copy.ts` (câu chữ VI/EN của trang chủ), `fx.tsx` (effect), `logo.tsx`, `bird/`, `pages/` (các trang trong).
+- Dùng chung: `components/site/chrome.tsx` (menu, menu điện thoại, chân trang), `copy.ts` (câu chữ VI/EN của trang chủ), `words.ts` (câu chữ trang trong), `brief.tsx` (biểu mẫu liên hệ), `legal.tsx` (nội dung pháp lý), `clip.tsx` (clip dự án), `fx.tsx` (effect), `logo.tsx`, `bird/`.
 - **Màu:** đỏ `#db0004`, trắng, charcoal `#15161a`. `red-600` của Tailwind đã được đổi thành đúng đỏ này.
 - Tham khảo mgagency.vn **chỉ về effect**, không lấy nội dung, không lấy font Inter Tight.
 - Bản dark cũ ở branch `backup/dark-ai-redesign`. Trang chủ trước đó (trống đồng SVG): commit `4ca0487`.
@@ -65,42 +65,49 @@ lib/
   i18n.tsx           # VI/EN (translations.vi / .en, as const)
   content/
     services.ts      # ⭐ 6 nhóm dịch vụ (homepage + /services dùng chung)
-    projects.ts      # 4 dự án thật, kèm ảnh chụp website
+    projects.ts      # 5 dự án thật, kèm ảnh và clip chụp từ sản phẩm
     insights.ts      # rỗng (Blog empty state)
 components/
-  site/              # ⭐ toàn bộ giao diện: com/, vn/ (trang chủ), pages/ (trang trong), bird/, chrome, fx
+  site/              # ⭐ toàn bộ giao diện: com/ và vn/ (mỗi bên: home, skin, shell, pages/), bird/, chrome, fx
   ui/                # shadcn, hiện chưa trang nào dùng
 ```
 
-## ⭐ Trang trong — `components/site/pages/` (làm lại 23/12/2026)
-Chủ website yêu cầu trang trong phải chuyên nghiệp như trang chủ. Hai web dùng chung nội dung, khác hình thức: .com xưởng trắng bo góc, .vn áp phích đỏ vuông góc, chữ Big Shoulders rất lớn.
+## ⭐ Trang trong: MỖI WEB MỘT PHONG CÁCH RIÊNG (chủ website, 23/12/2026)
+Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **nội dung và dữ liệu**, còn bố cục, hiệu ứng viết riêng. **Đừng gộp lại, đừng dùng một component trang cho cả hai.**
 
-| File | Trang |
-|---|---|
-| `kit.tsx` | `Page` (khung menu + chân trang), `PageBird`, `Title` (H1), `Follow`, `Photo`, `Blueprint`, `HERO`, `com` |
-| `words.ts` | **Toàn bộ câu chữ VI/EN** của trang trong. Thêm chữ thì thêm cả hai thứ tiếng |
-| `about.tsx` | Mở đầu → ảnh đội ngũ mở rộng → câu tuyên ngôn → 3 giá trị → Chim Lạc (nét vẽ chạy theo cuộn, **chỉ viền, không tô**) → ảnh hậu trường → 5 vai trò |
-| `services.tsx` | Chim tháo rời, mỗi bộ phận nối dây tới 1 trong 6 dịch vụ → 6 dịch vụ (ảnh ghim, chữ chạy) → chọn bài toán → quy trình 3 bước |
-| `work.tsx` | Case Study: xem mục dưới |
-| `contact.tsx` | **Chim ráp lại theo brief**: 4 phần điền xong thì chim nguyên vẹn. Giữ toàn bộ kiểm tra dữ liệu |
-| `legal.tsx` `simple.tsx` | Bảo mật, điều khoản (bản tiếng Việt là bản chính) · Blog, 404 |
+| | .com: `components/site/com/pages/` | .vn: `components/site/vn/pages/` |
+|---|---|---|
+| Khung | `kit.tsx`: xưởng trắng, bo góc, bản vẽ kỹ thuật, Archivo | `../poster.tsx`: nền đỏ, chữ cỡ bức tường, vuông góc |
+| Mở đầu | Tiêu đề trái, chim bên phải | `Poster`: một dòng **sau** chim, hai chữ lớn **trước** chim, thân chim lọt khe giữa. Như trang chủ |
+| Dịch vụ | Chim tháo rời, dây nối tới 6 dịch vụ | 6 tấm xếp chồng (`Sheet`), 5 bài toán là 5 hàng chữ lớn bấm mở |
+| Giới thiệu | Ảnh mở rộng, nét vẽ Chim Lạc | 3 tấm giá trị, cảnh "CHIM LẠC", dải ảnh trôi ngang theo cuộn |
+| Dự án | Cửa sổ trình duyệt bo góc | Mỗi khách một tấm, tên rộng bằng màn hình, khung viền vuông |
+| Liên hệ | Chim ráp lại theo brief | Tấm trắng trượt lên, số 1 2 3 cỡ lớn, email rộng bằng màn hình |
 
-- Cỡ chữ dùng class `s-h1 s-h2 s-h3 s-word s-pick` trong `site.css`, đã chỉnh dòng cho dấu tiếng Việt chồng và chữ có đuôi. Đừng tự đặt `leading-none`.
+- **Chuyển trang ở .vn = cánh cửa logo** (`vn/shell.tsx`): bấm link → hai cánh trắng khép, logo tự vẽ, mở ra trang mới, chim ráp lại. Đổi trang chỉ khi logo vẽ xong (`v-ink`), cửa chờ chim sẵn sàng (`[data-bird-wait]`), tối đa 6 giây. Nút lùi của trình duyệt và chế độ giảm chuyển động thì không có cửa. Màn vẽ logo đầy đủ ở trang chủ .vn chạy **mỗi lần mở** (.com một lần mỗi lượt ghé).
+- Chữ cỡ tường của .vn ở `vn/wall.ts`. Dòng `top` cần rộng từ 4,5em (đầu chim che khoảng 1,2em ở giữa) và vẫn hiểu được khi mất chữ giữa. `em()` là bề rộng **đo thật**: thêm chữ mới thì đo rồi thêm vào bảng.
+- `Sheet` ghim khi đọc tới dòng cuối, nên tấm cao hơn màn hình vẫn đọc hết được, kể cả trên điện thoại.
+- `words.ts`: thêm chữ thì thêm cả VI và EN. Tiêu đề trong đó là của .com.
+- .com: cỡ chữ dùng class `s-h1 s-h2 s-h3 s-word s-pick` trong `site.css`. Đừng tự đặt `leading-none`.
 - Link sâu: `/services#<group.id>`, `/case-studies#<slug>`, `/contact?service=<group.id>` (nhận cả 6 id thật và tên cũ trong `alias`).
 - Các component cũ (about-page, solutions-page, contact-page, ui-kit/, tech/…) đã gỡ. Lấy lại: commit `ff78516`. **Đừng đưa lại** thẻ xám nhạt, lưới nền, chữ mono, "Interface demo".
 
 ## ⭐ Dự án khách hàng = CHO XEM THỨ MÌNH LÀM (chủ website, 23/12/2026)
-**Không dùng banner, ảnh chiến dịch, ảnh người mẫu của khách.** Chỉ dùng ảnh chụp website mình đã xây, từng chức năng, hoặc trang quy chuẩn nhận diện mình làm. Dữ liệu: `lib/content/projects.ts`.
+**Không dùng banner, ảnh chiến dịch, ảnh người mẫu của khách.** Chỉ dùng ảnh và clip quay từ website, phần mềm, video, bộ nhận diện mình làm. Dữ liệu: `lib/content/projects.ts`.
 
-| Dự án | Nguồn để chụp lại (chỉ đọc, đừng sửa dự án của khách) |
-|---|---|
-| MJade | `D:\Công việc\MJade`, `next start -p 3010` trên bản build có sẵn |
-| Nam Hải | `D:\Công việc\AIECOS\Nam Hai 3\namhai-website`, máy chủ tĩnh có hỗ trợ Range (video) |
-| Chan Roast | `D:\Công việc\Nhà hàng`, `node tools/dev-server.js 5173 --stub` (đừng chụp trên web thật: `/qr1` có ghi nhận lượt quét) |
-| 2Phong | `D:\Công việc\2Phong\Quy-chuan-nhan-dien-2Phong.pdf` |
+| Dự án | Cho xem | Nguồn để chụp lại (chỉ đọc, đừng sửa dự án của khách) |
+|---|---|---|
+| Nam Hải | **Website 3D**: clip ghế xoay, phim nhà máy theo cuộn | Ghế 3D: `D:\Công việc\AIECOS\Nam Hai 2`, `next start -p 3011` (chờ hết % tải rồi mới quay). Phim: `…\Nam Hai 3\namhai-website`, máy chủ tĩnh có hỗ trợ Range |
+| Chan Roast | Mạng xã hội, video marketing, website, menu QR, phần mềm quản lý | `D:\Công việc\Nhà hàng`, `node tools/dev-server.js 5173 --stub` (đừng chụp trên web thật: `/qr1` có ghi nhận lượt quét). Phần mềm: app.chanroast.com/quan-tri |
+| MJade | Website | `D:\Công việc\MJade`, `next start -p 3010` trên bản build có sẵn |
+| 2Phong | Website, quy chuẩn nhận diện | https://2phong-web-ban-3.vercel.app/gioi-thieu.html (chủ website chỉ định) |
+| Vokaya | Website | `D:\Công việc\Vokaya\vokaya-website`, `next start -p 3012` |
 
-- Mỗi web: `page.webp` (ảnh dài, rộng 1280), `phone.webp` (560), `1–3.webp` (mỗi ảnh một chức năng, 1000). Đổi ảnh dài thì sửa `w`, `h` trong `projects.ts`.
-- Không chụp trang quản trị, dữ liệu khách hàng, số liệu nội bộ. `url` chỉ điền khi người ngoài mở được (hiện chỉ chanroast.vn).
+- Mỗi web: `page.webp` (ảnh dài, rộng 1280), `phone.webp` (560), `1–6.webp` (mỗi ảnh một chức năng, 1000 × 625). Đổi ảnh dài thì sửa `w`, `h` trong `projects.ts`.
+- Clip `.mp4` không tiếng, lặp liền mạch, có ảnh tĩnh `.webp` cùng tên. Cả bản build phải dưới 10 MB khi nén (giới hạn tải lên).
+- **Phần mềm quản lý Chan Roast:** chỉ hai màn hình không có số liệu (sơ đồ bàn 3D, soạn menu). Không bao giờ đăng doanh thu, đơn hàng, nhân viên, khách đặt bàn. Không đặt link tới trang quản trị vì đó là trang đăng nhập.
+- Quy tắc của quán: không hình nào có đầu gà, đầu vịt.
+- `url` chỉ điền khi người ngoài mở được. mjade.com.vn và vokaya.vn đang bị Vercel chặn bằng trang đăng nhập (23/12/2026).
 - Ảnh ghép cho trang Dịch vụ: `work/websites.webp` (Website), `work/brand-guide.webp` (Branding).
 
 ## Gửi biểu mẫu liên hệ
@@ -127,6 +134,7 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 - Đừng dùng `box-shadow` mờ cho tấm lớn (tấm dịch vụ .vn): đo được 80–100 ms đứng hình khi cuộn. Dùng dải gradient.
 - Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng.
 - Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/chim` ở dev, chạy `bakeStudio("red")` trong console, lưu PNG thành WebP **lossless**.
+- Trước khi hiện, chim được vẽ thử hai lần ở cỡ siêu nhỏ (rời và gộp) để card đồ họa nạp sẵn. Bỏ bước này là khựng 150–180 ms đúng lúc chim ráp xong. `onReady` chỉ báo khi 8 khung hình liên tiếp đều.
 - Đừng bật lại `checkShaderErrors`: nó bắt trình duyệt biên dịch shader tuần tự (đo được 4,4 giây đứng hình).
 - Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
 - Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
@@ -169,7 +177,7 @@ npm run build
 Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative, Technology & Growth Agency". Organization schema (chỉ dữ liệu verified). sitemap/robots có `dynamic="force-static"`. 1 H1/trang.
 
 ## Hạ tầng
-- **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Cả hai đã lên bản mới ngày 22/12/2026.
+- **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên ngày 23/12/2026 (tải zip qua dash).
 - 🟢 **vietsolve.vn và vietsolve.com đều LIVE từ 22/12/2026**, cả `@` và `www`, HTTPS tự động.
 - **Tên miền:** đăng ký tại **iNET** (22/12/2026 → 22/12/2027), nameserver `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`, zone Cloudflare gói Free. Đổi nameserver ở iNET cần chủ tài khoản tự xác thực lại.
 - Máy nào còn thấy trang "Thiết kế bởi OneSite.vn" là do mạng đó còn nhớ nameserver cũ (tối đa 12 giờ với .vn, 2 ngày với .com tính từ 22/12/2026). Kiểm tra thật: `nslookup vietsolve.vn 1.1.1.1`.
@@ -197,7 +205,7 @@ Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative
 ## 🔧 NỢ KỸ THUẬT — việc còn lại
 1. **`next.config.mjs` vẫn bật `ignoreBuildErrors: true` + `ignoreDuringBuilds: true`.** Chính nó đã che 2 lỗi type thật (`variant="slim"` ở hero, union type i18n). Giờ tsc đã sạch → **nên tắt** để build tự bắt lỗi. Chờ chủ website quyết vì đổi hành vi build.
 2. **Form vẫn fallback mailto** tới khi có endpoint.
-3. **Hai website dùng chung nội dung trang trong** (About, Services, Case Study, Contact). Google có thể coi là trùng lặp và chỉ xếp hạng một bên.
+3. **Hai website vẫn dùng chung phần lớn câu chữ** ở trang trong (bố cục đã khác). Google có thể coi là trùng lặp và chỉ xếp hạng một bên.
 
 ---
 
@@ -208,7 +216,7 @@ Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative
 | Hotline thật | `site-config.ts` → `contact.phone` | Chưa hiện |
 | ~~Địa chỉ thật~~ | `site-config.ts` → `contact.address` | ✅ 655 Đường Điện Biên Phủ, P. Thạnh Mỹ Tây, TP.HCM (theo giấy ĐKDN 21/12/2026). Hiện ở footer, trang Liên hệ, schema.org |
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
-| Ảnh dự án | `/public/images/work/` | ✅ Ảnh chụp website MJade, Nam Hải, Chan Roast và quy chuẩn 2Phong |
+| Ảnh dự án | `/public/images/work/` | ✅ Ảnh và clip của 5 dự án: Nam Hải, Chan Roast, MJade, 2Phong, Vokaya |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |
 | Bài viết thật | `insights.ts` | Blog ẩn khỏi nav + noindex |
 | Team thật | — | Chưa tạo (không dùng người giả) |

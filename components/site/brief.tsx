@@ -93,7 +93,10 @@ export function useBrief() {
 
   // The form is replaced by a message: take keyboard and screen reader there.
   useEffect(() => {
-    if (over) done.current?.focus()
+    if (!over) return
+    // The page is much shorter now: bring the message clear of the menu bar.
+    done.current?.focus({ preventScroll: true })
+    done.current?.scrollIntoView({ block: "start" })
   }, [over])
 
   const set = (key: keyof typeof EMPTY, value: string | boolean) => {
@@ -225,7 +228,7 @@ export function BriefForm({
 }) {
   const { t, w, form, set, errors, status, setStatus, done, over, submit, field, select, types, budgets, times, email } = brief
   return over ? (
-        <div ref={done} tabIndex={-1} role="status" className="outline-none lg:min-h-[50vh]">
+        <div ref={done} tabIndex={-1} role="status" className="scroll-mt-28 outline-none lg:min-h-[50vh]">
           <h2 className="site-display s-word">{status === "sent" ? t.successTitle : w.draftTitle}</h2>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-[var(--graphite)]">
             {status === "sent" ? (
