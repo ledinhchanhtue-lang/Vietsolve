@@ -56,7 +56,7 @@ export default function ServicesPage() {
       <Problems />
 
       <section data-tone="dark" className="relative z-20 bg-[var(--ink)] pt-20 text-white lg:pt-28">
-        <Wall lines={c.vn.process} accent={false} className="v-edge pb-12 lg:pb-16" />
+        <Wall lines={t.steps} accent={false} className="v-edge pb-12 lg:pb-16" />
         {/* The last row runs straight into the red footer: no line, no empty band. */}
         <ol>
           {c.steps.map((x, i) => (

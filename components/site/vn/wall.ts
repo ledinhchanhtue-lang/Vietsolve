@@ -18,6 +18,7 @@ const wall = {
       say: "CHỌN ĐÚNG PHẦN ĐANG CẦN, HOẶC GHÉP NHIỀU PHẦN THÀNH MỘT DỰ ÁN.",
       pick: ["Bài toán của bạn", "là gì?"],
       joins: "Phần vào cuộc",
+      steps: ["Từ bài toán", "đến kết quả"],
     },
     about: {
       h1: "Trí Việt giải bài toán Việt",
@@ -52,6 +53,7 @@ const wall = {
       say: "PICK THE PART YOU NEED, OR COMBINE SEVERAL INTO ONE PROJECT.",
       pick: ["What is", "your problem?"],
       joins: "Who joins in",
+      steps: ["From the problem", "to the result"],
     },
     about: {
       h1: "Local minds for Vietnamese problems",
