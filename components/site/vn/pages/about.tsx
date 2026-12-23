@@ -101,14 +101,14 @@ export default function AboutPage() {
       <Film title={t.film} />
 
       {/* ── Who is on a project ── */}
-      <section data-tone="light" className="relative z-20 bg-white pb-24 pt-10 text-[var(--ink)] lg:pb-36">
+      <section data-tone="light" className="relative z-20 bg-white pt-10 text-[var(--ink)]">
         <div className="v-edge mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[8fr_4fr] lg:items-end lg:gap-10">
           <Wall lines={t.roles} />
           <Rise>
             <p className="max-w-md text-lg leading-relaxed text-[var(--graphite)] lg:pb-4">{w.rolesLead}</p>
           </Rise>
         </div>
-        <ul className="border-b-2 border-[var(--ink)]">
+        <ul>
           {w.roles.map((r, i) => (
             <SlideRow key={r.name} flip={i % 2 === 1} name={r.name}>
               {r.line}

@@ -55,9 +55,10 @@ export default function ServicesPage() {
 
       <Problems />
 
-      <section data-tone="dark" className="relative z-20 bg-[var(--ink)] py-20 text-white lg:py-28">
-        <h2 className="sr-only">{c.process}</h2>
-        <ol className="border-b-2 border-white">
+      <section data-tone="dark" className="relative z-20 bg-[var(--ink)] pt-20 text-white lg:pt-28">
+        <Wall lines={c.vn.process} accent={false} className="v-edge pb-12 lg:pb-16" />
+        {/* The last row runs straight into the red footer: no line, no empty band. */}
+        <ol>
           {c.steps.map((x, i) => (
             <SlideRow
               key={x.name}

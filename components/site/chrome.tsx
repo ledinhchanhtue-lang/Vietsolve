@@ -338,7 +338,17 @@ function LanguageSwitch({ className }: { className?: string }) {
  * Closing strip of every page. The invitation to get in touch is made once, here;
  * the homepages have their own contact scene, so they pass cta={false}.
  */
-export function SiteFooter({ cta = true, tone = PAGE_TONE }: { cta?: boolean; tone?: Tone }) {
+export function SiteFooter({
+  cta = true,
+  tone = PAGE_TONE,
+  wide = false,
+}: {
+  cta?: boolean
+  tone?: Tone
+  /** Lines up with pages that run to the edge of the screen (.vn) instead of the text column. */
+  wide?: boolean
+}) {
+  const box = wide ? "v-edge" : "m-wrap"
   const c = useCopy()
   const pages = usePages()
   const email = readVerified(siteConfig.contact.email)
@@ -353,8 +363,9 @@ export function SiteFooter({ cta = true, tone = PAGE_TONE }: { cta?: boolean; to
   return (
     <footer data-tone={tone} className="relative z-20 overflow-hidden" style={PAINT[tone]}>
       {cta && (
-        <div className="border-t border-current/15">
-          <div className="m-wrap grid gap-8 pb-4 pt-20 lg:grid-cols-[8fr_4fr] lg:items-end lg:pt-28">
+        // On white the footer needs a hairline to start from. A coloured one starts by itself.
+        <div className={tone === "light" ? "border-t border-black/15" : undefined}>
+          <div className={`${box} grid gap-8 pb-4 pt-20 lg:grid-cols-[8fr_4fr] lg:items-end lg:pt-28`}>
             <h2 className="site-display max-w-[14ch] text-[clamp(2.7rem,7.4vw,7rem)] leading-[1.08]">
               {SITE === "vn" ? c.vn.contact : c.com.contact}
             </h2>
@@ -367,7 +378,7 @@ export function SiteFooter({ cta = true, tone = PAGE_TONE }: { cta?: boolean; to
           </div>
         </div>
       )}
-      <div className="m-wrap grid gap-12 pb-10 pt-20 md:grid-cols-2 lg:grid-cols-[6fr_3fr_3fr] lg:items-end lg:pt-28">
+      <div className={`${box} grid gap-12 pb-10 pt-20 md:grid-cols-2 lg:grid-cols-[6fr_3fr_3fr] lg:items-end lg:pt-28`}>
         {/* The wrapper is what gets observed: a fully clipped element never counts as in view. */}
         <motion.div
           className="max-w-[620px] md:col-span-2 lg:col-span-1"
@@ -411,7 +422,7 @@ export function SiteFooter({ cta = true, tone = PAGE_TONE }: { cta?: boolean; to
           ))}
         </ul>
       </div>
-      <p className="m-wrap pb-8 text-sm opacity-80">
+      <p className={`${box} pb-8 text-sm opacity-80`}>
         © {new Date().getFullYear()} VietSolve. {c.t.footer.copyright}
       </p>
     </footer>

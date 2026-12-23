@@ -56,7 +56,7 @@ export function Page({ children, cta = true }: { children: ReactNode; cta?: bool
     <div className="m-root">
       <SiteHeader overlay inner />
       <main id="main">{children}</main>
-      <SiteFooter cta={cta} />
+      <SiteFooter cta={cta} wide />
     </div>
   )
 }
