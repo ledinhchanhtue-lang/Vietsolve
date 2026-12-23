@@ -183,7 +183,7 @@ function Symbol({ title, lead }: { title: string; lead: string }) {
       <Blueprint x={-330} y={0} />
       <div className="m-wrap relative grid items-center gap-10 pb-48 pt-20 lg:min-h-screen lg:grid-cols-2 lg:py-28">
         <svg
-          viewBox={`${BIRD_BOX.x - 6} ${BIRD_BOX.y - 6} ${BIRD_BOX.w + 12} ${BIRD_BOX.h + 12}`}
+          viewBox={`${BIRD_BOX.x - 3} ${BIRD_BOX.y - 3} ${BIRD_BOX.w + 6} ${BIRD_BOX.h + 6}`}
           aria-hidden="true"
           fill="none"
           className="mx-auto w-[min(86%,520px)] lg:mx-0"
@@ -191,7 +191,7 @@ function Symbol({ title, lead }: { title: string; lead: string }) {
           <motion.path
             d={LOGO_BIRD_PATH}
             stroke={com ? "#db0004" : "#fff"}
-            strokeWidth={2.4}
+            strokeWidth={1.4}
             strokeLinejoin="round"
             style={{ pathLength: calm ? 1 : scrollYProgress }}
           />

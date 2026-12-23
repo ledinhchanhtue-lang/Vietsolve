@@ -131,7 +131,13 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 - Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
 - Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
 - Không đặt `clip-path` che 100% lên chính phần tử có `whileInView`: nó không bao giờ được tính là đã vào màn hình.
-- **Logo đúng màu:** chim + VIET đỏ, SOLVE đen, 3 khe trắng trên đuôi. Dùng `components/site/logo.tsx`; đừng vẽ thẳng `LOGO_TEXT_PATH` một màu (bản trace xếp nhầm 3 khe đuôi vào lớp chữ).
+
+## ⭐ Logo (chủ website chốt 23/12/2026)
+Logo ngang: chữ V = chim Lạc đầu búa vuông, chữ O = mặt trống sao 9 cánh, E trong VIET là E thường, E cuối ba vạch. Chim + mặt trống đỏ `#db0004`, chữ `#15161a`; trên nền đỏ hoặc tối thì **toàn bộ trắng** (`mono`).
+- **Bộ file gốc và sách hướng dẫn:** `D:\Công việc\Viet Solve\VietSolve-Brandkit\` (ngoài repo). Đổi logo thì lấy từ đó, đừng sửa path bằng tay.
+- Trên web luôn dùng `<Logo />` trong `components/site/logo.tsx` (path ở `lib/lac-path.ts`). Rộng tối thiểu 120px; nhỏ hơn thì dùng riêng con chim.
+- Ở thanh menu logo được nâng lên vài px: mỏ chim nhô cao hơn chữ, nên phải căn theo hàng chữ chứ không theo khung.
+- Chim 3D là hình riêng của trang web, không phải logo. Logo cũ (hai dòng VIET / SOLVE): commit `2dd0b97`.
 
 ## ⚠️ Thanh menu — `SiteHeader` trong `components/site/chrome.tsx`
 Trang chủ dùng `<SiteHeader overlay />`: đổi màu theo `data-tone` của section bên dưới. **Đúng như mẫu chủ website đã chốt (23/12/2026):** logo trần, không ô trắng phía sau; .vn menu chữ trần với một gạch mảnh bên dưới, .com menu nằm trong viên trắng. Menu luôn ở **giữa trang** (lưới 1fr auto 1fr). Ở .vn có dải cùng màu nền, mờ dần ở mép dưới, để chữ lớn và chim trượt xuống dưới thanh menu thay vì đè lên chữ. **Đừng thêm lại ô trắng cho logo hay menu .vn.** Trang trong dùng `<SiteHeader overlay inner />`: như trang chủ, .com thêm dải nền mờ khi đã cuộn. Ẩn khi cuộn xuống (>400px), hiện khi cuộn lên hoặc khi focus bằng bàn phím. Menu đầy đủ từ `lg`, dưới đó là menu toàn màn hình (Esc để đóng, giữ focus bên trong).
@@ -155,8 +161,9 @@ npm run build
 
 ## Asset
 - Video nền hero cũ (`public/videos/hero-bg.mp4`, drone footage thật, ~9.6MB) đã gỡ 22/12/2026. Lấy lại: `git checkout cc3788c -- public/videos`.
-- `app/icon.png` + `app/apple-icon.png` — chim Lạc đỏ cắt từ logo chính thức (file convention của Next, **đừng** thêm block `icons` vào `layout.tsx`).
-- `public/og.png` — og:image + twitter:image.
+- `app/icon.png` + `app/apple-icon.png` — chim Lạc trắng trên nền đỏ, `icon.png` là bản rút gọn hai lông cánh để rõ ở 16px (file convention của Next, **đừng** thêm block `icons` vào `layout.tsx`).
+- `public/og.png` — og:image + twitter:image, dùng chung cho hai web nên không ghi tên miền.
+- `public/images/logo-vietsolve-official.png` — logo trên nền trắng vuông, cho schema.org (Google).
 
 ## SEO
 Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative, Technology & Growth Agency". Organization schema (chỉ dữ liệu verified). sitemap/robots có `dynamic="force-static"`. 1 H1/trang.

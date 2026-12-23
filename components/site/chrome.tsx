@@ -129,9 +129,10 @@ export function SiteHeader({ overlay = false, inner = false }: { overlay?: boole
           />
         )}
         {/* Equal side columns keep the menu in the middle of the page, in line with the bird. */}
-        <div className="m-wrap flex h-[76px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" aria-label={c.home} className="flex min-h-[44px] items-center justify-self-start">
-            <Logo id="logo-top" mono={!light} className="h-11" />
+        <div className="m-wrap flex h-[76px] items-center justify-between gap-2 sm:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" aria-label={c.home} className="flex min-h-[44px] min-w-0 items-center justify-self-start">
+            {/* The beak rises above the letters: lifted so the letters sit level with the menu. */}
+            <Logo mono={!light} className="h-5 max-w-full -translate-y-[3px] sm:h-7 sm:-translate-y-[5px]" />
           </Link>
           <nav
             aria-label={c.pages}
@@ -162,7 +163,7 @@ export function SiteHeader({ overlay = false, inner = false }: { overlay?: boole
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2 lg:gap-4 lg:justify-self-end">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:gap-4 lg:justify-self-end">
             <LanguageSwitch className="hidden lg:flex" />
             <ArrowButton href="/contact" look={light ? "red" : "white"} small>
               {c.cta.primary}
@@ -173,7 +174,7 @@ export function SiteHeader({ overlay = false, inner = false }: { overlay?: boole
               aria-label={c.openMenu}
               aria-expanded={open}
               onClick={() => setOpen(true)}
-              className="grid h-11 w-11 place-items-center lg:hidden"
+              className="-mr-2.5 grid h-11 w-11 place-items-center lg:hidden"
             >
               <span aria-hidden="true" className="grid gap-[7px]">
                 <span className="block h-0.5 w-6 bg-current" />
@@ -251,7 +252,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
     >
       <div className="m-wrap flex h-[76px] shrink-0 items-center justify-between">
-        <Logo id="logo-menu" mono={PAGE_TONE !== "light"} className="h-11" />
+        <Logo mono={PAGE_TONE !== "light"} className="h-7 -translate-y-[5px]" />
         <button
           type="button"
           aria-label={c.closeMenu}
@@ -378,7 +379,7 @@ export function SiteFooter({ cta = true, tone = PAGE_TONE }: { cta?: boolean; to
             variants={{ off: { clipPath: "inset(0 100% 0 0)" }, on: { clipPath: "inset(0 0% 0 0)" } }}
             transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
           >
-            <Logo id="logo-foot" mono={tone !== "light"} className="w-full" />
+            <Logo mono={tone !== "light"} className="w-full" />
           </motion.div>
         </motion.div>
         <address className="space-y-2 text-base not-italic leading-relaxed">

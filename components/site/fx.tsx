@@ -5,9 +5,9 @@ import { motion, useScroll, useSpring, useTransform, type MotionValue } from "fr
 import Lenis from "lenis"
 import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { LOGO_VIEWBOX } from "@/lib/lac-path"
+import { LOGO_TEXT_PATH, LOGO_VIEWBOX } from "@/lib/lac-path"
 import { partners, useCopy } from "./copy"
-import { BIRD_FULL, WORDMARK, WordmarkFill } from "./logo"
+import { LOGO_INK, LOGO_MARK, LOGO_RED } from "./logo"
 
 const OUT = [0.2, 0.8, 0.2, 1] as const
 
@@ -100,29 +100,27 @@ export function Preloader({
         <svg
           key={brief ? "brief" : "full"}
           viewBox={LOGO_VIEWBOX}
-          className="w-[min(62vw,340px)]"
+          className="w-[min(76vw,480px)] overflow-visible"
           role="img"
           aria-label="VietSolve"
         >
-          <defs>
-            <WordmarkFill id="logo-load" />
-          </defs>
           <motion.path
-            d={BIRD_FULL}
+            d={LOGO_MARK}
             fillRule="evenodd"
-            stroke="#db0004"
-            strokeWidth={3}
+            stroke={LOGO_RED}
+            strokeWidth={2}
             initial={brief ? false : { pathLength: 0, fill: "rgba(219,0,4,0)" }}
-            animate={{ pathLength: 1, fill: "rgba(219,0,4,1)" }}
+            animate={{ pathLength: 1, fill: "rgba(219,0,4,1)", strokeOpacity: 0 }}
             transition={{
               pathLength: { duration: 1.15, ease: "easeInOut" },
               fill: { delay: 1.05, duration: 0.3 },
+              // The outline would thicken the fine cuts of the wing and the star.
+              strokeOpacity: { delay: 1.2, duration: 0.3 },
             }}
           />
           <motion.path
-            d={WORDMARK}
-            fill="url(#logo-load)"
-            fillRule="evenodd"
+            d={LOGO_TEXT_PATH}
+            fill={LOGO_INK}
             initial={brief ? false : { clipPath: "inset(0 100% 0 0)" }}
             animate={{ clipPath: "inset(0 0% 0 0)" }}
             transition={{ delay: 1.05, duration: 0.6, ease: OUT }}
@@ -192,7 +190,8 @@ export function ArrowButton({
     >
       <Link
         href={href}
-        className="m-btn"
+        // small: phones drop the arrow, so the full logo fits beside it in the bar.
+        className={small ? "m-btn max-sm:!pr-[18px]" : "m-btn"}
         data-look={look}
         style={small ? { minHeight: 46, fontSize: "0.9rem", paddingLeft: 18, gap: 10 } : undefined}
       >
@@ -200,7 +199,7 @@ export function ArrowButton({
           <span>{children}</span>
           <span aria-hidden="true">{children}</span>
         </span>
-        <span className="m-btn-dot" style={small ? { width: 34, height: 34 } : undefined} aria-hidden="true">
+        <span className={small ? "m-btn-dot max-sm:!hidden" : "m-btn-dot"} style={small ? { width: 34, height: 34 } : undefined} aria-hidden="true">
           <ArrowUpRight size={small ? 16 : 20} />
           <ArrowUpRight size={small ? 16 : 20} />
         </span>

@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
   /* Favicon dùng file convention của Next: app/icon.png + app/apple-icon.png
-     (chim Lạc đỏ cắt từ logo chính thức). Bộ icon "V2" của template v0 đã xóa. */
+     (chim Lạc trắng trên nền đỏ, lấy từ VietSolve-Brandkit/03-Favicon). Bộ icon "V2" của template v0 đã xóa. */
 }
 
 /** Organization schema — only verified facts. */

@@ -373,7 +373,7 @@ export default function BirdStage({
       {failed && (
         <svg
           viewBox={`${BIRD_BOX.x} ${BIRD_BOX.y} ${BIRD_BOX.w} ${BIRD_BOX.h}`}
-          className="absolute right-[8%] top-1/4 h-1/2"
+          className="absolute right-[8%] top-1/3 w-[min(70vw,520px)]"
         >
           <path d={LOGO_BIRD_PATH} fill="#db0004" fillRule="evenodd" />
         </svg>
