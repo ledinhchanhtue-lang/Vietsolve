@@ -155,6 +155,7 @@ Logo ngang: chữ V = chim Lạc đầu búa vuông, chữ O = mặt trống sao
 - **Bộ file gốc và sách hướng dẫn:** `D:\Công việc\Viet Solve\VietSolve-Brandkit\` (ngoài repo). Đổi logo thì lấy từ đó, đừng sửa path bằng tay.
 - Trên web luôn dùng `<Logo />` trong `components/site/logo.tsx` (path ở `lib/lac-path.ts`). Rộng tối thiểu 120px; nhỏ hơn thì dùng riêng con chim.
 - Ở thanh menu logo được nâng lên vài px: mỏ chim nhô cao hơn chữ, nên phải căn theo hàng chữ chứ không theo khung.
+- **Logo cuối trang** (`ClosingLogo` trong `chrome.tsx`) lướt ra từ trái sang phải, 1,3 giây. Bản .vn (chủ website yêu cầu 23/12/2026): đợi logo lên hẳn mới chạy và chạy lại mỗi lần cuộn xuống cuối trang; chỉ thu về khi đã khuất màn hình. Bản .com chạy một lần, từ lúc logo ló 30%. Logo nằm cách đáy trang khoảng 90px, nên `margin` dưới phải nhỏ hơn số đó, không thì logo không bao giờ hiện.
 - Chim 3D là hình riêng của trang web, không phải logo. Logo cũ (hai dòng VIET / SOLVE): commit `2dd0b97`.
 
 ## ⚠️ Thanh menu — `SiteHeader` trong `components/site/chrome.tsx`

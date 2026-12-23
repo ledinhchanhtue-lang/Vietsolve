@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion, useInView } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { hasInsights } from "@/lib/content/insights"
 import { useLanguage } from "@/lib/i18n"
@@ -340,6 +340,38 @@ function LanguageSwitch({ className }: { className?: string }) {
 }
 
 /**
+ * The logo at the end of the page runs out from left to right. On .vn it waits until it has fully
+ * risen, so the reader sees all of it, and it runs again on every return to the end of the page.
+ */
+function ClosingLogo({ mono }: { mono: boolean }) {
+  // The wrapper is what gets observed: a fully clipped element never counts as in view.
+  const host = useRef<HTMLDivElement>(null)
+  // The logo rests about 90px above the end of the page: the margin has to stay below that.
+  const risen = useInView(
+    host,
+    SITE === "vn" ? { amount: 0.9, margin: "0px 0px -64px 0px" } : { amount: 0.3, once: true },
+  )
+  const near = useInView(host)
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    if (risen) setOn(true)
+    // Rewound only out of sight.
+    else if (!near) setOn(false)
+  }, [risen, near])
+  return (
+    <div ref={host} className="max-w-[620px] md:col-span-2 lg:col-span-1">
+      <motion.div
+        initial={{ clipPath: "inset(0 100% 0 0)" }}
+        animate={{ clipPath: on ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
+        transition={on ? { duration: 1.3, ease: [0.76, 0, 0.24, 1] } : { duration: 0 }}
+      >
+        <Logo mono={mono} className="w-full" />
+      </motion.div>
+    </div>
+  )
+}
+
+/**
  * Closing strip of every page. The invitation to get in touch is made once, here;
  * the homepages have their own contact scene, so they pass cta={false}.
  */
@@ -384,20 +416,7 @@ export function SiteFooter({
         </div>
       )}
       <div className={`${box} grid gap-12 pb-10 pt-20 md:grid-cols-2 lg:grid-cols-[6fr_3fr_3fr] lg:items-end lg:pt-28`}>
-        {/* The wrapper is what gets observed: a fully clipped element never counts as in view. */}
-        <motion.div
-          className="max-w-[620px] md:col-span-2 lg:col-span-1"
-          initial="off"
-          whileInView="on"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.div
-            variants={{ off: { clipPath: "inset(0 100% 0 0)" }, on: { clipPath: "inset(0 0% 0 0)" } }}
-            transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <Logo mono={tone !== "light"} className="w-full" />
-          </motion.div>
-        </motion.div>
+        <ClosingLogo mono={tone !== "light"} />
         <address className="space-y-2 text-base not-italic leading-relaxed">
           {address && (
             <p>
