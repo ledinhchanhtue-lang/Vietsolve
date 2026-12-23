@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { SiteFooter, SiteHeader } from "@/components/site/chrome"
-import SolutionsPage from "@/components/solutions-page"
+import ServicesPage from "@/components/site/pages/services"
 
 export const metadata: Metadata = {
   title: "Dịch vụ Branding, Marketing, Website, AI & Automation",
@@ -10,11 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function Services() {
-  return (
-    <div className="page min-h-screen bg-white">
-      <SiteHeader />
-      <SolutionsPage />
-      <SiteFooter />
-    </div>
-  )
+  return <ServicesPage />
 }

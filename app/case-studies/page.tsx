@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { SiteFooter, SiteHeader } from "@/components/site/chrome"
-import CaseStudiesPage from "@/components/case-studies-page"
+import WorkPage from "@/components/site/pages/work"
 
 export const metadata: Metadata = {
   title: "Dự án Branding, Marketing, Website & AI",
@@ -10,11 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function CaseStudies() {
-  return (
-    <div className="page min-h-screen bg-white">
-      <SiteHeader />
-      <CaseStudiesPage />
-      <SiteFooter />
-    </div>
-  )
+  return <WorkPage />
 }

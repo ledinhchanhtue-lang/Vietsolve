@@ -1,5 +1,4 @@
-import { SiteFooter, SiteHeader } from "@/components/site/chrome"
-import LegalPage from "@/components/legal-page"
+import LegalPage from "@/components/site/pages/legal"
 
 export const metadata = {
   title: "Điều khoản sử dụng",
@@ -9,11 +8,5 @@ export const metadata = {
 }
 
 export default function Terms() {
-  return (
-    <div className="page min-h-screen bg-white">
-      <SiteHeader />
-      <LegalPage kind="terms" />
-      <SiteFooter />
-    </div>
-  )
+  return <LegalPage kind="terms" />
 }

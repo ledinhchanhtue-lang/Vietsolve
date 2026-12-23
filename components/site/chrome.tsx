@@ -63,6 +63,19 @@ function useTone(overlay: boolean) {
   return tone
 }
 
+/** True once the page has moved: from then on text runs under the bar. */
+function usePast(on: boolean) {
+  const [past, setPast] = useState(false)
+  useEffect(() => {
+    if (!on) return
+    const read = () => setPast(scrollY > 40)
+    read()
+    addEventListener("scroll", read, { passive: true })
+    return () => removeEventListener("scroll", read)
+  }, [on])
+  return past
+}
+
 /** Steps aside while reading down, returns on the first scroll up. */
 function useTucked() {
   const [tucked, setTucked] = useState(false)
@@ -79,7 +92,8 @@ function useTucked() {
   return tucked
 }
 
-export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+/** `inner` = a page with long text: the strip behind the bar also shows on .com, as soon as the page moves. */
+export function SiteHeader({ overlay = false, inner = false }: { overlay?: boolean; inner?: boolean }) {
   const c = useCopy()
   const pages = usePages()
   const tone = useTone(overlay)
@@ -87,6 +101,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false)
   const opener = useRef<HTMLButtonElement>(null)
   const light = tone === "light"
+  const past = usePast(inner && SITE === "com")
 
   return (
     <>
@@ -106,11 +121,11 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       >
         {/* .vn: the page's own colour, solid behind the text and gone by the bottom edge, so
             the headline and the bird slide under the bar instead of running through it. */}
-        {overlay && SITE === "vn" && (
+        {overlay && (SITE === "vn" || past) && (
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 transition-colors duration-500 [mask-image:linear-gradient(#000_80%,transparent)] motion-reduce:transition-none"
-            style={{ background: PAINT[tone].background }}
+            style={{ background: SITE === "com" && light ? "var(--paper)" : PAINT[tone].background }}
           />
         )}
         {/* Equal side columns keep the menu in the middle of the page, in line with the bird. */}

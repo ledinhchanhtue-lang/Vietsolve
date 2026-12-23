@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { SiteFooter, SiteHeader } from "@/components/site/chrome"
-import AboutPage from "@/components/about-page"
+import AboutPage from "@/components/site/pages/about"
 
 export const metadata: Metadata = {
   title: { absolute: "Về VietSolve — Agency Sáng tạo & Công nghệ" },
@@ -10,11 +9,5 @@ export const metadata: Metadata = {
 }
 
 export default function About() {
-  return (
-    <div className="page min-h-screen bg-white">
-      <SiteHeader />
-      <AboutPage />
-      <SiteFooter />
-    </div>
-  )
+  return <AboutPage />
 }

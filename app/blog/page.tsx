@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { SiteFooter, SiteHeader } from "@/components/site/chrome"
-import BlogPage from "@/components/blog-page"
+import { BlogPage } from "@/components/site/pages/simple"
 import { hasInsights } from "@/lib/content/insights"
 
 /**
@@ -17,11 +16,5 @@ export const metadata: Metadata = {
 }
 
 export default function Blog() {
-  return (
-    <div className="page min-h-screen bg-white">
-      <SiteHeader />
-      <BlogPage />
-      <SiteFooter />
-    </div>
-  )
+  return <BlogPage />
 }

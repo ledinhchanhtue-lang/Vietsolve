@@ -1,5 +1,4 @@
-import { SiteFooter, SiteHeader } from "@/components/site/chrome"
-import LegalPage from "@/components/legal-page"
+import LegalPage from "@/components/site/pages/legal"
 
 export const metadata = {
   title: "Chính sách bảo mật",
@@ -9,11 +8,5 @@ export const metadata = {
 }
 
 export default function Privacy() {
-  return (
-    <div className="page min-h-screen bg-white">
-      <SiteHeader />
-      <LegalPage kind="privacy" />
-      <SiteFooter />
-    </div>
-  )
+  return <LegalPage kind="privacy" />
 }
