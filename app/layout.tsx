@@ -1,5 +1,6 @@
 import "./globals.css"
 import "@/components/site/site.css"
+import Shell from "@site/shell"
 import { fonts } from "@site/skin"
 import type React from "react"
 import type { Metadata } from "next"
@@ -92,7 +93,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <LanguageProvider>
-          {children}
+          <Shell>{children}</Shell>
         </LanguageProvider>
       </body>
     </html>

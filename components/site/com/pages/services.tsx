@@ -5,12 +5,12 @@ import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { projects } from "@/lib/content/projects"
 import { cn } from "@/lib/utils"
-import type { AnchorName } from "../bird/build"
-import type { Cue, StageFrame } from "../bird/stage"
-import { useCopy, type Service } from "../copy"
-import { ArrowButton, DrawLine, Rise, SlideLines } from "../fx"
-import { Blueprint, Follow, HERO, Page, PageBird, Photo, Title, com, still } from "./kit"
-import { problemParts, useWords } from "./words"
+import type { AnchorName } from "../../bird/build"
+import type { Cue, StageFrame } from "../../bird/stage"
+import { useCopy, type Service } from "../../copy"
+import { ArrowButton, DrawLine, Rise, SlideLines } from "../../fx"
+import { Blueprint, Follow, HERO, Page, PageBird, Photo, Title, still } from "./kit"
+import { problemParts, useWords } from "../../words"
 
 /* The opening is a parts diagram: the bird hangs in the air taken apart, every assembly is
    labelled with the service it stands for, and the label leads there. It closes up and leaves
@@ -19,7 +19,7 @@ const cues: Cue[] = [
   {
     el: "#top",
     at: 0,
-    shot: { ...still, x: com ? 0.34 : 0.42, y: 0.04, size: com ? 1.06 : 0.94, rx: 0.16, ry: 0.92, rz: 0.12, flap: 0.5, explode: 0.62, beat: 0.35 },
+    shot: { ...still, x: 0.34, y: 0.04, size: 1.06, rx: 0.16, ry: 0.92, rz: 0.12, flap: 0.5, explode: 0.62, beat: 0.35 },
     mobile: { x: 0.05, y: 0.42, size: 0.46 },
   },
   {
@@ -38,7 +38,7 @@ const labels: { id: string; anchor: AnchorName; left: string; top: string }[] = 
   { id: "branding-strategy", anchor: "eye", left: "83%", top: "24%" },
   { id: "ai-automation", anchor: "core", left: "82%", top: "62%" },
   { id: "website-digital", anchor: "chest", left: "70%", top: "80%" },
-  { id: "media-creative", anchor: "tail", left: com ? "49%" : "52%", top: "74%" },
+  { id: "media-creative", anchor: "tail", left: "49%", top: "74%" },
 ]
 
 export default function ServicesPage() {
@@ -81,13 +81,13 @@ export default function ServicesPage() {
         <div className="m-wrap relative z-20 flex min-h-[600px] flex-col justify-end pb-14 pt-[46vh] lg:h-full lg:pb-14 lg:pt-24">
           <Title lines={w.title} className="whitespace-nowrap" />
           <Follow className="mt-7 max-w-[30rem]">
-            <p className={cn("text-lg leading-relaxed", com && "text-[var(--graphite)]")}>{w.lead}</p>
+            <p className="text-lg leading-relaxed text-[var(--graphite)]">{w.lead}</p>
           </Follow>
         </div>
         <nav aria-label={w.parts} data-here={here} className="s-map hidden lg:block">
           <svg aria-hidden="true" className="s-wires pointer-events-none absolute inset-0 z-20 h-full w-full" fill="none">
             {labels.map((l) => (
-              <g key={l.id} stroke={com ? "#db0004" : "#fff"}>
+              <g key={l.id} stroke="#db0004">
                 <path
                   ref={(e) => {
                     lines.current[l.id] = e
@@ -99,7 +99,7 @@ export default function ServicesPage() {
                     dots.current[l.id] = e
                   }}
                   r={4}
-                  fill={com ? "#db0004" : "#fff"}
+                  fill="#db0004"
                 />
               </g>
             ))}
@@ -113,7 +113,7 @@ export default function ServicesPage() {
               href={`#${l.id}`}
               className={cn(
                 "s-tag absolute z-20 flex min-h-[44px] items-center whitespace-nowrap bg-white px-4 text-[15px] font-semibold text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white",
-                com && "rounded-full",
+                "rounded-full",
               )}
               style={{ left: l.left, top: l.top, transitionDelay: here ? `${1.5 + i * 0.09}s` : undefined }}
             >
@@ -129,7 +129,7 @@ export default function ServicesPage() {
       {/* ── Process ── */}
       <section
         data-tone="dark"
-        className={cn("relative z-20 bg-[var(--ink)] py-24 text-white lg:py-36", com && "-mb-9 rounded-[36px]")}
+        className="relative z-20 bg-[var(--ink)] py-24 text-white lg:py-36 -mb-9 rounded-[36px]"
       >
         <div className="m-wrap">
           <SlideLines className="site-display s-h2" lines={c.com.process} />
@@ -149,7 +149,7 @@ export default function ServicesPage() {
           </ol>
         </div>
       </section>
-      {com && <div className="h-9 bg-white" data-tone="light" />}
+      <div className="h-9 bg-white" data-tone="light" />
     </Page>
   )
 }
@@ -184,7 +184,7 @@ function Catalogue() {
   return (
     <section
       data-tone="light"
-      className={cn("relative z-20 bg-white text-[var(--ink)]", com && "rounded-t-[36px]")}
+      className="relative z-20 bg-white text-[var(--ink)] rounded-t-[36px]"
     >
       <h2 className="sr-only">{c.servicesTitle}</h2>
       <div className="m-wrap grid gap-x-16 py-16 lg:grid-cols-[5fr_6fr] lg:py-0 xl:gap-x-24">
@@ -245,8 +245,8 @@ function Chapter({ s, hold }: { s: Service; hold: (e: HTMLElement | null) => voi
       className="flex scroll-mt-0 flex-col justify-center border-b border-black/10 py-14 last:border-0 lg:min-h-screen lg:py-24"
     >
       <Photo src={s.photo.src} alt="" at={s.photo.at} className="mb-8 aspect-[4/3] lg:hidden" />
-      {com && <p className="text-base font-semibold text-[var(--red)]">{c.com.parts[s.id]}</p>}
-      <h3 className={cn("site-display s-h2", com && "mt-2")}>{s.name}</h3>
+      <p className="text-base font-semibold text-[var(--red)]">{c.com.parts[s.id]}</p>
+      <h3 className="site-display s-h2 mt-2">{s.name}</h3>
       <p className="mt-5 max-w-[34rem] text-xl leading-relaxed">{s.line}</p>
       <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-[var(--graphite)]">
         <strong className="font-semibold text-[var(--ink)]">{w.when}:</strong> {d.when}
@@ -334,7 +334,7 @@ function Mix() {
                       aria-hidden="true"
                       className={cn(
                         "h-3 w-3 shrink-0 transition-all duration-500",
-                        com && "rounded-full",
+                        "rounded-full",
                         on ? "scale-100 bg-[var(--red)]" : "scale-50 bg-black/20",
                       )}
                     />

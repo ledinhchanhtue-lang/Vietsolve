@@ -3,19 +3,15 @@
 import dynamic from "next/dynamic"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
-import { SITE } from "@/lib/site-variant"
 import { cn } from "@/lib/utils"
-import type { Cue, Shot, StageFrame } from "../bird/stage"
-import { SiteFooter, SiteHeader } from "../chrome"
-import { useCalm, useSmoothScroll } from "../fx"
+import type { Cue, Shot, StageFrame } from "../../bird/stage"
+import { SiteFooter, SiteHeader } from "../../chrome"
+import { useCalm, useSmoothScroll } from "../../fx"
 
-const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
+const BirdStage = dynamic(() => import("../../bird/stage"), { ssr: false })
 
-export const com = SITE === "com"
-/** Colour of the opening of every inner page: white workshop (.com) or red poster (.vn). */
-export const HERO = com
-  ? { tone: "light", className: "text-[var(--ink)]" }
-  : { tone: "red", className: "bg-[var(--red)] text-white" }
+/** Colour of the opening of every inner page: the white workshop. */
+export const HERO = { tone: "light", className: "text-[var(--ink)]" }
 
 /** Frame of every inner page: menu, content, closing strip. */
 export function Page({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
@@ -61,8 +57,8 @@ export function PageBird({
   if (!go) return null
   return (
     <BirdStage
-      tone={com ? "light" : "red"}
-      livery={com ? "brand" : "lac"}
+      tone="light"
+      livery="brand"
       cues={cues}
       onFrame={onFrame}
       onReady={onReady}
@@ -78,7 +74,7 @@ export function Title({ lines, className }: { lines: string[]; className?: strin
       {lines.map((l, i) => (
         <span key={l} className="s-line">
           <span
-            className={cn("s-rise", com && i === 0 && "text-[var(--red)]")}
+            className={cn("s-rise", i === 0 && "text-[var(--red)]")}
             style={{ "--i": i } as CSSProperties}
           >
             {l}{" "}
@@ -136,7 +132,7 @@ export function Photo({
         className="s-r relative h-full overflow-hidden bg-black/5"
         variants={{
           off: { clipPath: "inset(14% 9% 14% 9% round 24px)" },
-          on: { clipPath: `inset(0% 0% 0% 0% round ${com ? 24 : 0}px)` },
+          on: { clipPath: `inset(0% 0% 0% 0% round 24px)` },
         }}
         transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
       >

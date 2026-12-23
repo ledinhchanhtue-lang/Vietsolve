@@ -7,10 +7,12 @@
  *     go into `metrics`, WITH its source.
  *  3. Pictures show OUR work, never the client's own banners or campaign photos (owner, 23/12/2026):
  *     screens of the website we built and its functions, or pages of the design system we made.
- *     Never show admin screens, customer data or internal figures.
+ *     Never show customer data, revenue or other internal figures. The Chan Roast portal is shown at the
+ *     owner's request (23/12/2026), with two screens that hold none of that.
  *
  *  Pictures live in /public/images/work/<folder>/: page.webp (long capture of the website, 1280 wide),
- *  phone.webp (390 × 844 at 560 wide), 1…3.webp (one function each, 1440 × 900 at 1000 wide).
+ *  phone.webp (390 × 844 at 560 wide), 1…6.webp (one function each, 1000 × 625).
+ *  Clips are short silent loops (.mp4) with a still picture of the same name (.webp).
  */
 
 /** Bilingual string pair. */
@@ -30,6 +32,8 @@ export type Screen = {
   line: Bilingual
   /** A phone screen instead of a desktop one. */
   phone?: boolean
+  /** Silent loop shown in place of `src`, which stays as its still picture. */
+  clip?: string
 }
 
 export type Project = {
@@ -46,8 +50,8 @@ export type Project = {
   deliverables: Bilingual<string[]>
   /** Tall picture for the opening of the Case Study page. */
   cover: string
-  /** The website we built. `url` only when the public can open it. */
-  site?: { page: string; w: number; h: number; phone: string; url?: string }
+  /** The website we built. `url` only when the public can open it. `clip` plays in place of `page`. */
+  site: { page: string; w: number; h: number; phone: string; url?: string; clip?: string }
   screens: Screen[]
   /** Verified outcomes only. Empty is the correct default. */
   metrics: VerifiedMetric[]
@@ -56,6 +60,134 @@ export type Project = {
 const dir = "/images/work"
 
 export const projects: Project[] = [
+  {
+    slug: "nam-hai-furniture",
+    name: "Nam Hải Furniture",
+    industry: { vi: "Sản xuất & Nội thất", en: "Manufacturing & Furniture" },
+    services: ["website-digital"],
+    year: "2025",
+    summary: {
+      vi: "Website 3D cho xưởng nội thất gỗ xuất khẩu: khách xoay mẫu ghế ngay trên màn hình, đi qua nhà máy bằng tay cuộn rồi gửi yêu cầu báo giá.",
+      en: "A 3D website for a solid-wood furniture exporter: buyers turn a chair on screen, scroll through the factory and send a quotation request.",
+    },
+    deliverables: {
+      vi: ["Website 3D", "Mẫu ghế xoay 360 độ", "Phim nhà máy theo thao tác cuộn", "Biểu mẫu báo giá"],
+      en: ["3D website", "Chair that turns 360 degrees", "Scroll-driven factory film", "Quotation form"],
+    },
+    cover: `${dir}/nam-hai/phone.webp`,
+    site: {
+      page: `${dir}/nam-hai/chair.webp`,
+      w: 1200,
+      h: 648,
+      phone: `${dir}/nam-hai/phone.webp`,
+      clip: `${dir}/nam-hai/chair.mp4`,
+    },
+    screens: [
+      {
+        src: `${dir}/nam-hai/film.webp`,
+        clip: `${dir}/nam-hai/film.mp4`,
+        name: { vi: "Phim chạy theo tay cuộn", en: "Film that follows the scroll" },
+        line: {
+          vi: "Tám cảnh dẫn khách đi qua nhà máy, từ cổng vào đến khâu xuất hàng.",
+          en: "Eight scenes walk the buyer through the factory, from the gate to export.",
+        },
+      },
+      {
+        src: `${dir}/nam-hai/2.webp`,
+        name: { vi: "Danh mục sản phẩm", en: "Product catalogue" },
+        line: {
+          vi: "Bốn nhóm bàn, ghế, tủ, giường. Bấm vào từng món để xem chất liệu và thời gian giao.",
+          en: "Tables, chairs, cabinets and beds. Open any piece for material and lead time.",
+        },
+      },
+      {
+        src: `${dir}/nam-hai/3.webp`,
+        name: { vi: "Yêu cầu báo giá", en: "Quotation request" },
+        line: {
+          vi: "Khách gửi loại hàng, số lượng và thời gian cần trong một biểu mẫu.",
+          en: "Buyers send category, volume and timeline in one form.",
+        },
+      },
+    ],
+    metrics: [],
+  },
+  {
+    slug: "chan-roast",
+    name: "Chan Roast",
+    industry: { vi: "Nhà hàng", en: "Restaurant" },
+    services: ["marketing-growth", "media-creative", "website-digital"],
+    year: "2026",
+    summary: {
+      vi: "Trọn gói cho một nhà hàng: vận hành mạng xã hội, sản xuất video marketing, website, menu QR và phần mềm quản lý quán.",
+      en: "Everything for one restaurant: social media, marketing videos, website, QR menu and the software that runs the floor.",
+    },
+    deliverables: {
+      vi: ["Vận hành mạng xã hội", "Video marketing", "Website và menu QR ba thứ tiếng", "Phần mềm quản lý nhà hàng"],
+      en: ["Social media management", "Marketing videos", "Website and QR menu in three languages", "Restaurant management software"],
+    },
+    cover: `${dir}/chan-roast/phone.webp`,
+    site: {
+      page: `${dir}/chan-roast/page.webp`,
+      w: 1280,
+      h: 4122,
+      phone: `${dir}/chan-roast/phone.webp`,
+      url: "https://chanroast.vn",
+    },
+    screens: [
+      {
+        src: `${dir}/chan-roast/video.webp`,
+        clip: `${dir}/chan-roast/video.mp4`,
+        phone: true,
+        name: { vi: "Video marketing", en: "Marketing videos" },
+        line: {
+          vi: "Quay tại bếp và trong quán, dựng khổ dọc cho mạng xã hội và quảng cáo.",
+          en: "Filmed in the kitchen and the dining room, cut vertically for social media and ads.",
+        },
+      },
+      {
+        src: `${dir}/chan-roast/6.webp`,
+        name: { vi: "Hình ảnh mạng xã hội", en: "Social media visuals" },
+        line: {
+          vi: "Ảnh bìa Facebook vẽ mặt cắt quán theo đúng mặt bằng thật.",
+          en: "Facebook cover: a cutaway drawing that follows the real floor plan.",
+        },
+      },
+      {
+        src: `${dir}/chan-roast/4.webp`,
+        name: { vi: "Phần mềm quản lý: sơ đồ bàn 3D", en: "Management software: 3D floor plan" },
+        line: {
+          vi: "Nhận đặt bàn trên sơ đồ quán. Kéo để xoay, bấm vào bàn để xem lịch của bàn đó.",
+          en: "Take bookings on a model of the restaurant. Drag to turn it, click a table to see its schedule.",
+        },
+      },
+      {
+        src: `${dir}/chan-roast/5.webp`,
+        name: { vi: "Phần mềm quản lý: soạn menu", en: "Management software: menu editor" },
+        line: {
+          vi: "Sửa món và giá một lần, xuất ảnh 4K cho TV và bản in A3.",
+          en: "Edit dishes and prices once, export a 4K picture for the TV and an A3 print.",
+        },
+      },
+      {
+        src: `${dir}/chan-roast/1.webp`,
+        name: { vi: "Thực đơn ba thứ tiếng", en: "Menu in three languages" },
+        line: {
+          vi: "Khách đổi giữa tiếng Việt, Anh và Trung ngay trên thanh menu.",
+          en: "Guests switch between Vietnamese, English and Chinese in the menu bar.",
+        },
+      },
+      {
+        src: `${dir}/chan-roast/3.webp`,
+        phone: true,
+        name: { vi: "Menu mở bằng mã QR", en: "Menu from a QR code" },
+        line: {
+          vi: "Khách quét mã tại bàn để xem món và khuyến mãi, không cần cài ứng dụng.",
+          en: "Guests scan the code at the table to see dishes and offers. No app needed.",
+        },
+      },
+    ],
+    metrics: [],
+  },
   {
     slug: "jade",
     name: "MJade",
@@ -101,145 +233,96 @@ export const projects: Project[] = [
     metrics: [],
   },
   {
-    slug: "nam-hai-furniture",
-    name: "Nam Hải Furniture",
-    industry: { vi: "Sản xuất & Nội thất", en: "Manufacturing & Furniture" },
-    services: ["website-digital"],
-    year: "2025",
-    summary: {
-      vi: "Website tiếng Anh giới thiệu năng lực sản xuất nội thất gỗ và nhận yêu cầu báo giá từ khách quốc tế.",
-      en: "An English website that presents solid-wood manufacturing capability and takes quotation requests from buyers abroad.",
-    },
-    deliverables: {
-      vi: ["Website doanh nghiệp", "Phim nhà máy theo thao tác cuộn", "Danh mục sản phẩm", "Biểu mẫu báo giá"],
-      en: ["Corporate website", "Scroll-driven factory film", "Product catalogue", "Quotation form"],
-    },
-    cover: `${dir}/nam-hai/phone.webp`,
-    site: { page: `${dir}/nam-hai/page.webp`, w: 1280, h: 3760, phone: `${dir}/nam-hai/phone.webp` },
-    screens: [
-      {
-        src: `${dir}/nam-hai/1.webp`,
-        name: { vi: "Phim chạy theo tay cuộn", en: "Film that follows the scroll" },
-        line: {
-          vi: "Tám cảnh dẫn khách đi qua nhà máy, từ cổng vào đến khâu xuất hàng.",
-          en: "Eight scenes walk the buyer through the factory, from the gate to export.",
-        },
-      },
-      {
-        src: `${dir}/nam-hai/2.webp`,
-        name: { vi: "Danh mục sản phẩm", en: "Product catalogue" },
-        line: {
-          vi: "Bốn nhóm bàn, ghế, tủ, giường. Bấm vào từng món để xem chất liệu và thời gian giao.",
-          en: "Tables, chairs, cabinets and beds. Open any piece for material and lead time.",
-        },
-      },
-      {
-        src: `${dir}/nam-hai/3.webp`,
-        name: { vi: "Yêu cầu báo giá", en: "Quotation request" },
-        line: {
-          vi: "Khách gửi loại hàng, số lượng và thời gian cần trong một biểu mẫu.",
-          en: "Buyers send category, volume and timeline in one form.",
-        },
-      },
-    ],
-    metrics: [],
-  },
-  {
-    slug: "chan-roast",
-    name: "Chan Roast",
-    industry: { vi: "Nhà hàng", en: "Restaurant" },
-    services: ["website-digital"],
-    year: "2026",
-    summary: {
-      vi: "Website giới thiệu nhà hàng và menu mở bằng mã QR tại bàn, bằng ba thứ tiếng.",
-      en: "A restaurant website and a menu that opens from a QR code at the table, in three languages.",
-    },
-    deliverables: {
-      vi: ["Website nhà hàng", "Menu QR tại bàn", "Ba ngôn ngữ Việt, Anh, Trung", "Đặt bàn và chỉ đường"],
-      en: ["Restaurant website", "QR menu at the table", "Vietnamese, English, Chinese", "Booking and directions"],
-    },
-    cover: `${dir}/chan-roast/phone.webp`,
-    site: {
-      page: `${dir}/chan-roast/page.webp`,
-      w: 1280,
-      h: 4122,
-      phone: `${dir}/chan-roast/phone.webp`,
-      url: "https://chanroast.vn",
-    },
-    screens: [
-      {
-        src: `${dir}/chan-roast/1.webp`,
-        name: { vi: "Thực đơn ba thứ tiếng", en: "Menu in three languages" },
-        line: {
-          vi: "Khách đổi giữa tiếng Việt, Anh và Trung ngay trên thanh menu.",
-          en: "Guests switch between Vietnamese, English and Chinese in the menu bar.",
-        },
-      },
-      {
-        src: `${dir}/chan-roast/2.webp`,
-        name: { vi: "Đặt bàn và chỉ đường", en: "Booking and directions" },
-        line: {
-          vi: "Địa chỉ, giờ mở cửa, hotline và bản đồ nằm cùng một chỗ.",
-          en: "Address, opening hours, hotline and map in one place.",
-        },
-      },
-      {
-        src: `${dir}/chan-roast/3.webp`,
-        phone: true,
-        name: { vi: "Menu mở bằng mã QR", en: "Menu from a QR code" },
-        line: {
-          vi: "Khách quét mã tại bàn để xem món và khuyến mãi, không cần cài ứng dụng.",
-          en: "Guests scan the code at the table to see dishes and offers. No app needed.",
-        },
-      },
-    ],
-    metrics: [],
-  },
-  {
     slug: "2phong",
     name: "2Phong",
     industry: { vi: "Nông nghiệp & Bán lẻ", en: "Agriculture & Retail" },
-    services: ["branding-strategy", "marketing-growth", "media-creative"],
+    services: ["website-digital", "branding-strategy", "marketing-growth", "media-creative"],
     year: "2026",
     summary: {
-      vi: "Bộ quy chuẩn nhận diện và hệ thống kênh bán lẻ cho thương hiệu phân bón 2Phong.",
-      en: "Brand guidelines and a retail channel system for the 2Phong fertiliser brand.",
+      vi: "Website giới thiệu phân bón theo từng loại cây trồng, cùng bộ quy chuẩn nhận diện và hệ thống kênh bán lẻ.",
+      en: "A website that presents fertilisers by crop, together with brand guidelines and a retail channel system.",
     },
     deliverables: {
-      vi: [
-        "Bộ quy chuẩn nhận diện",
-        "Chuẩn hóa Fanpage, TikTok, Shopee",
-        "Sản xuất nội dung và lịch đăng",
-        "Quảng cáo và chân dung khách hàng",
-      ],
-      en: [
-        "Brand guidelines",
-        "Facebook, TikTok and Shopee set-up",
-        "Content production and calendar",
-        "Advertising and customer persona",
-      ],
+      vi: ["Website thương hiệu", "Bộ quy chuẩn nhận diện", "Chuẩn hóa Fanpage, TikTok, Shopee", "Sản xuất nội dung và quảng cáo"],
+      en: ["Brand website", "Brand guidelines", "Facebook, TikTok and Shopee set-up", "Content production and advertising"],
     },
-    cover: `${dir}/2phong/page-1.webp`,
+    cover: `${dir}/2phong/phone.webp`,
+    site: {
+      page: `${dir}/2phong/page.webp`,
+      w: 1280,
+      h: 4371,
+      phone: `${dir}/2phong/phone.webp`,
+      url: "https://2phong-web-ban-3.vercel.app/gioi-thieu.html",
+    },
     screens: [
       {
-        src: `${dir}/2phong/page-3.webp`,
-        name: { vi: "Logo", en: "Logo" },
-        line: { vi: "Ba phiên bản theo kích thước và vùng an toàn.", en: "Three versions by size, and the clear space." },
+        src: `${dir}/2phong/1.webp`,
+        name: { vi: "Sản phẩm theo cây trồng", en: "Products by crop" },
+        line: {
+          vi: "Kéo ngang để xoay kệ, lọc theo lúa, cây ăn trái, cà phê và tiêu.",
+          en: "Drag to turn the shelf, filter by rice, fruit trees, coffee and pepper.",
+        },
       },
       {
-        src: `${dir}/2phong/page-4.webp`,
-        name: { vi: "Bảng màu", en: "Colour palette" },
-        line: { vi: "Sáu màu, mã màu và tỷ lệ sử dụng.", en: "Six colours, their codes and proportions." },
+        src: `${dir}/2phong/2.webp`,
+        name: { vi: "Bản tin hoạt động", en: "News from the field" },
+        line: {
+          vi: "Hội thảo, mô hình và tập huấn cùng nông dân, trình bày như một tờ báo.",
+          en: "Workshops, trial fields and training with farmers, laid out like a newspaper.",
+        },
       },
       {
-        src: `${dir}/2phong/page-5.webp`,
-        name: { vi: "Phông chữ", en: "Typeface" },
-        line: { vi: "Cấp bậc chữ và quy định về dấu tiếng Việt.", en: "Type levels and rules for Vietnamese accents." },
+        src: `${dir}/brand-guide.webp`,
+        name: { vi: "Bộ quy chuẩn nhận diện", en: "Brand guidelines" },
+        line: {
+          vi: "Logo, bảng màu, phông chữ và lưới ảnh bìa cho từng kênh.",
+          en: "Logo, colours, typeface and cover grids for each channel.",
+        },
+      },
+    ],
+    metrics: [],
+  },
+  {
+    // vokaya.vn still asks visitors to sign in (23/12/2026), so there is no `url` yet.
+    slug: "vokaya",
+    name: "Vokaya",
+    industry: { vi: "Livestream & Creator", en: "Livestream & Creators" },
+    services: ["website-digital"],
+    year: "2026",
+    summary: {
+      vi: "Website song ngữ cho mạng lưới livestream Vokaya: tuyển creator và nhận yêu cầu hợp tác từ thương hiệu.",
+      en: "A bilingual website for the Vokaya livestream network: recruits creators and takes partnership requests from brands.",
+    },
+    deliverables: {
+      vi: ["Website song ngữ Việt, Anh", "Trang riêng cho creator", "Trang riêng cho thương hiệu", "Biểu mẫu ứng tuyển và hợp tác"],
+      en: ["Website in Vietnamese and English", "Pages for creators", "Pages for brands", "Application and partnership forms"],
+    },
+    cover: `${dir}/vokaya/phone.webp`,
+    site: { page: `${dir}/vokaya/page.webp`, w: 1280, h: 2158, phone: `${dir}/vokaya/phone.webp` },
+    screens: [
+      {
+        src: `${dir}/vokaya/1.webp`,
+        name: { vi: "Mô hình vận hành", en: "Operating model" },
+        line: {
+          vi: "Ba mảng kinh doanh đặt cạnh nhau, đọc một lần là hiểu.",
+          en: "Three business lines side by side, clear at a glance.",
+        },
       },
       {
-        src: `${dir}/2phong/page-6.webp`,
-        name: { vi: "Ảnh bìa TikTok", en: "TikTok covers" },
-        line: { vi: "Lưới bố cục và vùng không được đặt chữ.", en: "Layout grid and the areas to keep free of text." },
+        src: `${dir}/vokaya/2.webp`,
+        name: { vi: "Chương trình creator", en: "Creator programmes" },
+        line: {
+          vi: "Sáu lộ trình kèm kỹ năng cần có và cách tạo thu nhập.",
+          en: "Six paths with the skills each one needs and how it earns.",
+        },
+      },
+      {
+        src: `${dir}/vokaya/3.webp`,
+        name: { vi: "Biểu mẫu hai chiều", en: "Two-way form" },
+        line: {
+          vi: "Một chỗ cho creator ứng tuyển và thương hiệu gửi yêu cầu hợp tác.",
+          en: "One place for creators to apply and for brands to ask for a partnership.",
+        },
       },
     ],
     metrics: [],

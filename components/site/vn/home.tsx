@@ -4,29 +4,17 @@ import dynamic from "next/dynamic"
 import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState, type CSSProperties, type ReactNode } from "react"
-import type { Cue, Shot } from "../bird/stage"
+import type { Cue } from "../bird/stage"
 import { SiteFooter, SiteHeader } from "../chrome"
 import { useCopy, type Service } from "../copy"
 import { ArrowButton, PartnerMarquee, Preloader, Rise, WordReveal, useCalm, useSmoothScroll } from "../fx"
+import { base, looks, poster } from "./poster"
 
 const BirdStage = dynamic(() => import("../bird/stage"), { ssr: false })
 
 /* vietsolve.vn — "Áp phích đỏ". One poster in the brand red, the engraved Lạc bird in
    flight, type as large as the wall. The services stack up like sheets. */
 
-const base: Shot = {
-  x: 0,
-  y: 0,
-  size: 1,
-  rx: 0,
-  ry: 0,
-  rz: 0,
-  flap: 0.3,
-  explode: 0,
-  spread: 1,
-  power: 1,
-  beat: 1,
-}
 /* The bird always flies in three-quarter view, beak to the right. Cues run in scroll order:
    a cue that lands before the one above it makes the bird turn back.
    `gap` is where the big word opens up for the body; it differs per language. */
@@ -76,14 +64,6 @@ const plan = (gap: number): Cue[] => [
   },
 ]
 const plans = { vi: plan(-0.08), en: plan(0.2) }
-
-const poster = {
-  fontFamily: "var(--display)",
-  fontWeight: 800,
-  lineHeight: 1.02,
-  letterSpacing: "-0.015em",
-  textTransform: "uppercase",
-} as const
 
 export default function Home() {
   const c = useCopy()
@@ -230,12 +210,6 @@ export default function Home() {
     </div>
   )
 }
-
-const looks = [
-  { background: "#ffffff", color: "#15161a", tone: "light" },
-  { background: "#15161a", color: "#ffffff", tone: "dark" },
-  { background: "#db0004", color: "#ffffff", tone: "red" },
-] as const
 
 /** A full-height sheet. It shrinks back as the next one slides over it. */
 function Sheet({ s, i }: { s: Service; i: number }) {

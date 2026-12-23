@@ -1,17 +1,17 @@
 "use client"
 
 import { useLanguage } from "@/lib/i18n"
-import { SITE } from "@/lib/site-variant"
 
-/** Words of the inner pages, in both languages. Describes the work, never a result claim. */
-const com = SITE === "com"
-
+/**
+ * Words of the inner pages, in both languages. Describes the work, never a result claim.
+ * Page titles here belong to .com; the wall-size words of .vn are in vn/wall.ts.
+ */
 /** Per service: when a business needs it, and one line for each item of its list. */
 type Detail = { when: string; items: string[] }
 
 const vi = {
   services: {
-    title: com ? ["Sáu bộ phận.", "Ráp theo", "bài toán của bạn."] : ["Sáu năng lực", "Một đội ngũ"],
+    title: ["Sáu bộ phận.", "Ráp theo", "bài toán của bạn."],
     lead: "Chọn đúng phần doanh nghiệp đang cần, hoặc ghép nhiều phần thành một dự án. Cùng một đội ngũ làm từ đầu đến cuối.",
     parts: "Sơ đồ sáu nhóm dịch vụ",
     when: "Phù hợp khi",
@@ -88,12 +88,10 @@ const vi = {
     ],
   },
   about: {
-    title: com ? ["Đội ngũ đứng sau", "cỗ máy."] : ["Người Việt", "giải bài toán Việt"],
+    title: ["Đội ngũ đứng sau", "cỗ máy."],
     lead: "VietSolve là agency sáng tạo, công nghệ và truyền thông, đồng hành cùng doanh nghiệp Việt Nam trong hành trình xây dựng thương hiệu và tăng trưởng bền vững.",
     team: "Đội ngũ VietSolve tại văn phòng",
-    statement: com
-      ? "Chiến lược, sáng tạo và công nghệ ngồi chung một bàn, | cùng giải một bài toán."
-      : "CHIẾN LƯỢC, SÁNG TẠO VÀ CÔNG NGHỆ NGỒI CHUNG MỘT BÀN, CÙNG GIẢI MỘT BÀI TOÁN.",
+    statement: "Chiến lược, sáng tạo và công nghệ ngồi chung một bàn, | cùng giải một bài toán.",
     valuesTitle: ["Ba giá trị", "trong mọi dự án."],
     values: [
       { name: "Trí tuệ", line: "Bắt đầu từ bài toán kinh doanh. Dữ liệu và tư duy chiến lược giúp xác định đúng việc cần làm." },
@@ -116,17 +114,20 @@ const vi = {
     ],
   },
   work: {
-    title: com ? ["Dự án", "VietSolve", "đã làm."] : ["Dự án", "đã làm"],
-    lead: "Website, chức năng và bộ nhận diện chúng tôi đã xây cho khách hàng. Hình trong trang là giao diện thật.",
+    title: ["Dự án", "VietSolve", "đã làm."],
+    lead: "Website, phần mềm, video và bộ nhận diện chúng tôi đã làm cho khách hàng. Hình và clip trong trang quay từ sản phẩm thật.",
     scope: "Phạm vi thực hiện",
     website: "Website",
     onPhone: "bản điện thoại",
     newTab: "mở trong thẻ mới",
+    open: "Mở website",
+    pause: "Dừng hình động",
+    play: "Chạy hình động",
     similar: "Trao đổi dự án tương tự",
-    partners: com ? ["Những đối tác", "đang đồng hành."] : ["Đối tác", "đồng hành"],
+    partners: ["Những đối tác", "đang đồng hành."],
   },
   contact: {
-    title: com ? ["Kể bài toán.", "Chúng tôi ráp", "lời giải."] : ["Kể chúng tôi", "bài toán", "của bạn"],
+    title: ["Kể bài toán.", "Chúng tôi ráp", "lời giải."],
     built: "phần brief đã ráp",
     parts: ["Thông tin liên hệ", "Loại dự án", "Nội dung cần tư vấn", "Đồng ý để liên hệ"],
     next: "Điều gì xảy ra tiếp theo?",
@@ -151,7 +152,7 @@ const vi = {
 
 const en: typeof vi = {
   services: {
-    title: com ? ["Six parts.", "Assembled", "around your problem."] : ["Six skills", "One team"],
+    title: ["Six parts.", "Assembled", "around your problem."],
     lead: "Pick the part your business needs, or combine several into one project. The same team carries it from start to finish.",
     parts: "Diagram of the six service groups",
     when: "A good fit when",
@@ -228,12 +229,10 @@ const en: typeof vi = {
     ],
   },
   about: {
-    title: com ? ["The team behind", "the machine."] : ["Vietnamese minds", "Vietnamese problems"],
+    title: ["The team behind", "the machine."],
     lead: "VietSolve is a creative, technology and media agency that helps Vietnamese businesses build their brands and grow sustainably.",
     team: "The VietSolve team at the office",
-    statement: com
-      ? "Strategy, creativity and technology sit at one table, | solving one problem together."
-      : "STRATEGY, CREATIVITY AND TECHNOLOGY AT ONE TABLE, SOLVING ONE PROBLEM TOGETHER.",
+    statement: "Strategy, creativity and technology sit at one table, | solving one problem together.",
     valuesTitle: ["Three values", "in every project."],
     values: [
       { name: "Intelligence", line: "We start from the business problem. Data and strategic thinking point to the right work." },
@@ -255,17 +254,20 @@ const en: typeof vi = {
     ],
   },
   work: {
-    title: com ? ["Work", "VietSolve", "has delivered."] : ["Work", "delivered"],
-    lead: "Websites, functions and brand systems we have built for clients. Every picture shows the real interface.",
+    title: ["Work", "VietSolve", "has delivered."],
+    lead: "Websites, software, videos and brand systems we have made for clients. Every picture and clip comes from the real product.",
     scope: "Scope of work",
     website: "Website of",
     onPhone: "on a phone",
     newTab: "opens in a new tab",
+    open: "Open the website",
+    pause: "Pause the animation",
+    play: "Play the animation",
     similar: "Discuss a similar project",
-    partners: com ? ["The partners", "we work with."] : ["Our", "partners"],
+    partners: ["The partners", "we work with."],
   },
   contact: {
-    title: com ? ["Tell us the problem.", "We assemble", "the answer."] : ["Tell us", "your", "problem"],
+    title: ["Tell us the problem.", "We assemble", "the answer."],
     built: "parts of the brief in place",
     parts: ["Contact details", "Project type", "What you need", "Consent to contact"],
     next: "What happens next?",
@@ -300,6 +302,12 @@ export const problemParts: { groups: string[]; service: string }[] = [
   { groups: ["branding-strategy", "marketing-growth", "media-creative"], service: "media-creative" },
   { groups: ["website-digital", "ai-automation", "data-seo-analytics"], service: "ai-automation" },
 ]
+
+/** A client's own domain is worth showing; a deep or temporary link is not (undefined). */
+export const siteLabel = (url: string) => {
+  const u = new URL(url)
+  return u.pathname === "/" ? u.hostname : undefined
+}
 
 export function useWords() {
   const { lang } = useLanguage()

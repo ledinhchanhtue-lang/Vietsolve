@@ -55,10 +55,11 @@ export function Preloader({
 
   useEffect(() => {
     const quick = matchMedia("(prefers-reduced-motion: reduce)").matches
-    // The full drawing plays once per visit; coming back to the homepage is quick.
+    // .vn plays the full drawing every time: it is part of its poster. On .com it plays once per
+    // visit, and coming back to the homepage is quick.
     let seen = false
     try {
-      seen = !!sessionStorage.getItem("vs-intro")
+      seen = exit === "lift" && !!sessionStorage.getItem("vs-intro")
       sessionStorage.setItem("vs-intro", "1")
     } catch {
       // Storage can be blocked; the intro then simply plays again.
@@ -71,7 +72,7 @@ export function Preloader({
       clearTimeout(a)
       clearTimeout(b)
     }
-  }, [])
+  }, [exit])
   useEffect(() => {
     if (drawn && ready) setStage((s) => (s === "draw" ? "leaving" : s))
   }, [drawn, ready])

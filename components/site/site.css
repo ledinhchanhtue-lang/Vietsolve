@@ -397,3 +397,149 @@ html.lenis body {
 .s-input[aria-invalid="true"] {
   border-color: var(--red);
 }
+
+/* ── vietsolve.vn: poster pages ────────────────────────────────────── */
+.site-vn {
+  --edge: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .site-vn {
+    --edge: 2.5rem;
+  }
+}
+/* Sheets run to the edge of the screen, not to the text column of .m-wrap. */
+.v-edge {
+  padding-inline: var(--edge);
+}
+/* Doors between pages. Everything that moves while the next page is being built is a transform
+   or an opacity, so it keeps moving even when the script is busy. */
+.v-doors {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+}
+.v-doors > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 50.2%;
+  background: #fff;
+  animation: v-shut-l 0.6s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.v-doors > span + span {
+  inset: 0 0 0 auto;
+  animation-name: v-shut-r;
+}
+.v-doors[data-open="true"] {
+  pointer-events: none;
+}
+.v-doors[data-open="true"] > span {
+  animation: v-part-l 1s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.v-doors[data-open="true"] > span + span {
+  animation-name: v-part-r;
+}
+.v-doors > div {
+  position: relative;
+  width: min(66vw, 400px);
+  transition: opacity 0.3s, transform 0.35s;
+}
+.v-doors[data-open="true"] > div {
+  opacity: 0;
+  transform: scale(1.06);
+}
+.v-doors svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.v-doors i {
+  display: block;
+  width: 7rem;
+  height: 2px;
+  margin: 2.2rem auto 0;
+  background: var(--red);
+  transform-origin: 0 50%;
+  animation: v-bar 1.2s 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.v-mark {
+  stroke-dasharray: 1;
+  animation: v-draw 0.62s 0.12s ease-in-out both, v-ink 0.25s 0.62s both;
+}
+.v-text {
+  animation: v-wipe 0.45s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes v-shut-l {
+  from {
+    transform: translateX(-101%);
+  }
+}
+@keyframes v-shut-r {
+  from {
+    transform: translateX(101%);
+  }
+}
+@keyframes v-part-l {
+  to {
+    transform: translateX(-101%);
+  }
+}
+@keyframes v-part-r {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes v-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes v-ink {
+  from {
+    fill-opacity: 0;
+  }
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+@keyframes v-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes v-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+html[data-doors="closed"] :is(.s-rise, .s-follow) {
+  animation-play-state: paused;
+}
+/* A row that opens under the pointer or the keyboard. */
+.v-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.5s;
+}
+.v-fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.v-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v-fold {
+    transition: none;
+  }
+}

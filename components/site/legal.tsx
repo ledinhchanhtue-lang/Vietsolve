@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import { siteConfig, readVerified } from "@/lib/site-config"
 import { useLanguage } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import { Follow, HERO, Page, Title, com } from "./kit"
 import { useWords } from "./words"
 
 /* Section heading → stable anchor id */
@@ -22,7 +21,7 @@ const slug = (h: string) =>
  * localStorage, no tracking cookies). To the owner: have it reviewed by legal counsel, and update it
  * whenever analytics, a CRM or any third-party script is added. The binding text is Vietnamese only.
  */
-export default function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
+export function useLegal(kind: "privacy" | "terms") {
   const { lang } = useLanguage()
   const w = useWords().legal
   const email = readVerified(siteConfig.contact.email)
@@ -103,6 +102,12 @@ export default function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
     },
   }[kind]
 
+  return { ...content, title: content.title[lang], w }
+}
+
+/** The sections, with an index that follows the reader. */
+export function LegalBody({ blocks }: { blocks: ReturnType<typeof useLegal>["blocks"] }) {
+  const w = useWords().legal
   /* The section being read is the last heading above the 35% line of the screen. */
   const [now, setNow] = useState("")
   useEffect(() => {
@@ -115,11 +120,11 @@ export default function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
     read()
     addEventListener("scroll", read, { passive: true })
     return () => removeEventListener("scroll", read)
-  }, [kind])
+  }, [blocks.length])
 
   const list = (
     <ul>
-      {content.blocks.map((b) => {
+      {blocks.map((b) => {
         const id = slug(b.heading)
         return (
           <li key={id}>
@@ -139,53 +144,32 @@ export default function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
     </ul>
   )
 
-  return (
-    <Page cta={false}>
-      <section id="top" data-tone={HERO.tone} className={HERO.className}>
-        <div className="m-wrap flex min-h-[62vh] flex-col justify-end pb-14 pt-36">
-          <Title lines={content.title[lang]} />
-          <Follow className="mt-7 max-w-[42rem]">
-            {w.note && <p className="mb-3 text-lg font-semibold">{w.note}</p>}
-            <p lang="vi" className={cn("text-lg leading-relaxed", com && "text-[var(--graphite)]")}>
-              {content.intro}
-            </p>
-            <p className="mt-4 text-base">{w.updated}</p>
-          </Follow>
-        </div>
-      </section>
 
-      <section
-        id="legal-body"
-        lang="vi"
-        data-tone="light"
-        className={cn("relative z-20 bg-white py-16 text-[var(--ink)] lg:py-28", com && "rounded-t-[36px]")}
-      >
-        <div className="m-wrap grid gap-12 lg:grid-cols-[4fr_7fr] lg:gap-20">
-          <nav aria-label={w.contents} className="hidden lg:block">
-            <div className="sticky top-28">{list}</div>
-          </nav>
-          <div className="max-w-[46rem]">
-            <details className="mb-12 border-y border-black/15 py-2 lg:hidden">
-              <summary className="flex min-h-[44px] cursor-pointer items-center text-lg font-semibold">{w.contents}</summary>
-              {list}
-            </details>
-            <div className="grid gap-14">
-              {content.blocks.map((b) => (
-                <div key={b.heading}>
-                  <h2 id={slug(b.heading)} className="site-display s-h3 scroll-mt-28">
-                    {b.heading}
-                  </h2>
-                  {b.body.map((p) => (
-                    <p key={p} className="mt-4 text-lg leading-relaxed text-[var(--graphite)]">
-                      {p}
-                    </p>
-                  ))}
-                </div>
+  return (
+    <div className="m-wrap grid gap-12 lg:grid-cols-[4fr_7fr] lg:gap-20">
+      <nav aria-label={w.contents} className="hidden lg:block">
+        <div className="sticky top-28">{list}</div>
+      </nav>
+      <div className="max-w-[46rem]">
+        <details className="mb-12 border-y border-black/15 py-2 lg:hidden">
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-lg font-semibold">{w.contents}</summary>
+          {list}
+        </details>
+        <div className="grid gap-14">
+          {blocks.map((b) => (
+            <div key={b.heading}>
+              <h2 id={slug(b.heading)} className="site-display s-h3 scroll-mt-28">
+                {b.heading}
+              </h2>
+              {b.body.map((p) => (
+                <p key={p} className="mt-4 text-lg leading-relaxed text-[var(--graphite)]">
+                  {p}
+                </p>
               ))}
             </div>
-          </div>
+          ))}
         </div>
-      </section>
-    </Page>
+      </div>
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import ServicesPage from "@/components/site/pages/services"
+import ServicesPage from "@site/pages/services"
 
 export const metadata: Metadata = {
   title: "Dịch vụ Branding, Marketing, Website, AI & Automation",

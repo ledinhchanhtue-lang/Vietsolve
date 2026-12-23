@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { BlogPage } from "@/components/site/pages/simple"
+import { BlogPage } from "@site/pages/simple"
 import { hasInsights } from "@/lib/content/insights"
 
 /**

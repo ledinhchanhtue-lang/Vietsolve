@@ -6,9 +6,10 @@ import { useRef } from "react"
 import { projects, type Project, type Screen } from "@/lib/content/projects"
 import { useLanguage } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import { ArrowButton, DrawLine, PartnerMarquee, Rise, SlideLines, useCalm } from "../fx"
-import { Follow, HERO, Page, Title, com } from "./kit"
-import { useWords } from "./words"
+import { Clip } from "../../clip"
+import { ArrowButton, DrawLine, PartnerMarquee, Rise, SlideLines, useCalm } from "../../fx"
+import { Follow, HERO, Page, Title } from "./kit"
+import { siteLabel, useWords } from "../../words"
 
 /** Pictures here are always our own work: the website we built, its functions, our guidelines. */
 export default function WorkPage() {
@@ -21,7 +22,7 @@ export default function WorkPage() {
           <div className="relative z-10 lg:pb-2">
             <Title lines={w.title} />
             <Follow className="mt-7 max-w-[30rem]">
-              <p className={cn("text-lg leading-relaxed", com && "text-[var(--graphite)]")}>{w.lead}</p>
+              <p className="text-lg leading-relaxed text-[var(--graphite)]">{w.lead}</p>
             </Follow>
           </div>
           <Stack />
@@ -29,7 +30,7 @@ export default function WorkPage() {
       </section>
 
       {/* ── Projects ── */}
-      <section data-tone="light" className={cn("relative z-20 bg-white text-[var(--ink)]", com && "rounded-t-[36px]")}>
+      <section data-tone="light" className="relative z-20 bg-white text-[var(--ink)] rounded-t-[36px]">
         <div className="m-wrap">
           {projects.map((p) => (
             <Entry key={p.slug} p={p} />
@@ -40,7 +41,7 @@ export default function WorkPage() {
       {/* ── Partners ── */}
       <section data-tone="light" className="relative z-20 bg-[#f4f5f6] py-24 text-[var(--ink)] lg:py-36">
         <SlideLines className="site-display s-h2 m-wrap mb-12 lg:mb-16" lines={w.partners} />
-        <PartnerMarquee plate={com ? "bg-white" : "border-2 border-[#15161a] bg-white !rounded-none"} />
+        <PartnerMarquee plate={"bg-white"} />
       </section>
     </Page>
   )
@@ -57,11 +58,16 @@ function Stack() {
     useTransform(scrollY, [0, 900], [0, -140]),
   ]
   return (
-    <ul className="grid grid-cols-2 items-end gap-x-3 gap-y-6 sm:grid-cols-4 lg:gap-5">
+    <ul className="grid grid-cols-6 items-end gap-x-3 gap-y-6 sm:grid-cols-5 lg:gap-5">
       {projects.map((p, i) => (
         <motion.li
           key={p.slug}
-          className={["sm:mb-16 lg:mb-28", "sm:mb-4 lg:mb-6", "sm:mb-24 lg:mb-44", "sm:mb-10 lg:mb-20"][i % 4]}
+          className={cn(
+            // Phones: two, then three. Wider: one row at different heights.
+            i < 2 ? "col-span-3" : "col-span-2",
+            "sm:col-span-1",
+            ["sm:mb-16 lg:mb-28", "sm:mb-4 lg:mb-6", "sm:mb-24 lg:mb-44", "sm:mb-10 lg:mb-20"][i % 4],
+          )}
           style={calm ? undefined : { y: drift[i % 4] }}
         >
           <motion.a
@@ -71,7 +77,7 @@ function Stack() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.25 + i * 0.1, ease: [0.2, 0.8, 0.2, 1] }}
           >
-            <span className={cn("block aspect-[1/2] w-full overflow-hidden bg-black/10", com && "rounded-[18px]")}>
+            <span className="block aspect-[1/2] w-full overflow-hidden bg-black/10 rounded-[18px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={p.cover}
@@ -104,14 +110,14 @@ function Entry({ p }: { p: Project }) {
         </div>
         <div className="lg:pb-2">
           <p className="max-w-[34rem] text-xl leading-relaxed">{p.summary[lang]}</p>
-          {p.site?.url && (
+          {p.site.url && (
             <a
               href={p.site.url}
               target="_blank"
               rel="noopener"
               className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold underline decoration-[var(--red)] decoration-2 underline-offset-[6px]"
             >
-              {p.site.url.replace("https://", "")}
+              {siteLabel(p.site.url) ?? w.open}
               <ArrowUpRight aria-hidden="true" size={20} />
               <span className="sr-only">({w.newTab})</span>
             </a>
@@ -119,19 +125,17 @@ function Entry({ p }: { p: Project }) {
         </div>
       </div>
 
-      {p.site ? <Site p={p} site={p.site} /> : <Guide p={p} />}
+      <Site p={p} />
 
-      {p.site && (
-        <ul className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3 lg:mt-16 lg:gap-x-8">
-          {p.screens.map((s, i) => (
-            <li key={s.src}>
-              <Rise delay={i * 0.1}>
-                <Feature s={s} />
-              </Rise>
-            </li>
-          ))}
-        </ul>
-      )}
+      <ul className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3 lg:mt-16 lg:gap-x-8">
+        {p.screens.map((s, i) => (
+          <li key={s.src}>
+            <Rise delay={i * 0.1}>
+              <Feature s={s} />
+            </Rise>
+          </li>
+        ))}
+      </ul>
 
       <div className="mt-14 lg:mt-20">
         <h3 className="text-base text-[var(--graphite)]">{w.scope}</h3>
@@ -154,7 +158,7 @@ function Entry({ p }: { p: Project }) {
           </dl>
         )}
         <div className="mt-8">
-          <ArrowButton href={`/contact?service=${p.site ? "website-digital" : p.services[0]}`} look="red">
+          <ArrowButton href={`/contact?service=${p.services[0]}`} look="red">
             {w.similar}
           </ArrowButton>
         </div>
@@ -164,41 +168,46 @@ function Entry({ p }: { p: Project }) {
 }
 
 /** The website in a window. Its page scrolls by itself while the reader scrolls past. */
-function Site({ p, site }: { p: Project; site: NonNullable<Project["site"]> }) {
+function Site({ p }: { p: Project }) {
+  const { site } = p
   const w = useWords().work
   const ref = useRef<HTMLDivElement>(null)
   const calm = useCalm()
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] })
   const frame = 0.54 // height of the window, in widths
-  const y = useTransform(scrollYProgress, [0.26, 0.8], ["0%", `${-(1 - (frame * site.w) / site.h) * 100}%`])
+  const y = useTransform(scrollYProgress, [0.26, 0.8], ["0%", `${-Math.max(0, 1 - (frame * site.w) / site.h) * 100}%`])
   const lift = useTransform(scrollYProgress, [0, 1], [70, -70])
   return (
     <div ref={ref} className="relative mt-10 lg:mt-14">
       <Rise>
-        <div className={cn("overflow-hidden border border-black/10 bg-[#e9ebee]", com && "rounded-[18px]")}>
+        <div className="overflow-hidden border border-black/10 bg-[#e9ebee] rounded-[18px]">
           <div aria-hidden="true" className="flex h-9 items-center gap-2 px-4 lg:h-11">
             {[0, 1, 2].map((i) => (
-              <span key={i} className={cn("h-2.5 w-2.5 bg-black/20", com && "rounded-full")} />
+              <span key={i} className="h-2.5 w-2.5 bg-black/20 rounded-full" />
             ))}
           </div>
           <div className="overflow-hidden" style={{ aspectRatio: `1 / ${frame}` }}>
-            <motion.img
-              src={site.page}
-              alt={`${w.website} ${p.name}`}
-              width={site.w}
-              height={site.h}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full"
-              style={{ y: calm ? 0 : y }}
-            />
+            {site.clip ? (
+              <Clip src={site.clip} still={site.page} label={`${w.website} ${p.name}`} />
+            ) : (
+              <motion.img
+                src={site.page}
+                alt={`${w.website} ${p.name}`}
+                width={site.w}
+                height={site.h}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full"
+                style={{ y: calm ? 0 : y }}
+              />
+            )}
           </div>
         </div>
       </Rise>
       <motion.div
         className={cn(
           "absolute -bottom-6 right-4 w-[21%] max-w-[230px] overflow-hidden border-[3px] border-[#15161a] bg-[#15161a] sm:right-8 lg:-bottom-10 lg:right-12 lg:border-[6px]",
-          com && "rounded-[14px] lg:rounded-[30px]",
+          "rounded-[14px] lg:rounded-[30px]",
         )}
         style={{ y: calm ? 0 : lift }}
       >
@@ -210,7 +219,7 @@ function Site({ p, site }: { p: Project; site: NonNullable<Project["site"]> }) {
           height={1212}
           loading="lazy"
           decoding="async"
-          className={cn("block h-auto w-full", com && "rounded-[10px] lg:rounded-[24px]")}
+          className="block h-auto w-full rounded-[10px] lg:rounded-[24px]"
         />
       </motion.div>
     </div>
@@ -223,23 +232,17 @@ function Feature({ s }: { s: Screen }) {
     <figure>
       <div
         className={cn(
-          "aspect-[8/5] overflow-hidden border border-black/10",
-          com && "rounded-[14px]",
+          "aspect-[8/5] overflow-hidden rounded-[14px] border border-black/10",
           s.phone && "flex justify-center bg-[#e9ebee] pt-6",
         )}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={s.src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className={
-            s.phone
-              ? cn("h-auto w-[46%] self-start border-[4px] border-b-0 border-[#15161a]", com && "rounded-t-[18px]")
-              : "h-full w-full object-cover object-top"
-          }
-        />
+        {s.phone ? (
+          <div className="aspect-[9/16] w-[46%] shrink-0 self-start overflow-hidden rounded-t-[18px] border-[4px] border-b-0 border-[#15161a]">
+            <Shown s={s} />
+          </div>
+        ) : (
+          <Shown s={s} />
+        )}
       </div>
       <figcaption>
         <h3 className="mt-5 text-xl font-semibold">{s.name[lang]}</h3>
@@ -249,35 +252,10 @@ function Feature({ s }: { s: Screen }) {
   )
 }
 
-/** Pages of a guideline, laid out side by side like proofs on a table. */
-function Guide({ p }: { p: Project }) {
-  const { lang } = useLanguage()
+function Shown({ s }: { s: Screen }) {
+  if (s.clip) return <Clip src={s.clip} still={s.src} />
   return (
-    <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:mt-14 lg:grid-cols-4 lg:gap-x-6">
-      {p.screens.map((s, i) => (
-        <li key={s.src} className={cn(i % 2 === 1 && "lg:translate-y-10")}>
-          <Rise delay={i * 0.1}>
-            <figure>
-              <div className={cn("overflow-hidden border border-black/10", com && "rounded-[14px]")}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={s.src}
-                  alt=""
-                  width={900}
-                  height={1273}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption>
-                <h3 className="mt-5 text-xl font-semibold">{s.name[lang]}</h3>
-                <p className="mt-1.5 text-base leading-relaxed text-[var(--graphite)]">{s.line[lang]}</p>
-              </figcaption>
-            </figure>
-          </Rise>
-        </li>
-      ))}
-    </ul>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={s.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
   )
 }

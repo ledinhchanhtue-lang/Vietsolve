@@ -30,6 +30,7 @@ export const partners = [
   { name: "2Phong", logo: "/images/partners/2phong.webp" },
   { name: "MJade", logo: "/images/partners/mjade.webp" },
   { name: "Chan Roast", logo: "/images/partners/chan-roast.webp" },
+  { name: "Vokaya", logo: "/images/partners/vokaya.webp" },
 ]
 
 const words = {

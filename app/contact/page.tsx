@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import ContactPage from "@/components/site/pages/contact"
+import ContactPage from "@site/pages/contact"
 
 export const metadata: Metadata = {
   title: { absolute: "Liên hệ VietSolve — Trao đổi dự án" },

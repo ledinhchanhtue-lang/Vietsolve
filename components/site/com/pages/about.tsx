@@ -6,10 +6,10 @@ import { productionPhotos } from "@/lib/content/company-media"
 import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
 import { useLanguage } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import type { Cue } from "../bird/stage"
-import { DrawLine, Rise, SlideLines, WordReveal, useCalm } from "../fx"
-import { Blueprint, Follow, HERO, Page, PageBird, Photo, Title, com, still } from "./kit"
-import { useWords } from "./words"
+import type { Cue } from "../../bird/stage"
+import { DrawLine, Rise, SlideLines, WordReveal, useCalm } from "../../fx"
+import { Blueprint, Follow, HERO, Page, PageBird, Photo, Title, still } from "./kit"
+import { useWords } from "../../words"
 
 /* The bird crosses the opening, slips behind the team photo, and comes back once:
    next to its own drawing in the logo. */
@@ -40,7 +40,7 @@ const cues: Cue[] = [
     at: 1,
     view: 1,
     shot: { ...still, x: 0.52, y: -0.06, size: 1.02, rx: 0.05, ry: -0.9, rz: -0.12, flap: 0.6 },
-    mobile: com ? { x: 0.05, y: -0.52, size: 0.46 } : { x: 0.02, y: -0.6, size: 0.42 },
+    mobile: { x: 0.05, y: -0.52, size: 0.46 },
   },
   {
     el: "#chim-lac",
@@ -74,7 +74,7 @@ export default function AboutPage() {
         <div className="m-wrap relative z-20 flex min-h-[86vh] flex-col justify-end pb-16 pt-[44vh] lg:pb-14 lg:pt-32">
           <Title lines={w.title} />
           <Follow className="mt-7 max-w-[36rem]">
-            <p className={cn("text-lg leading-relaxed", com && "text-[var(--graphite)]")}>{w.lead}</p>
+            <p className="text-lg leading-relaxed text-[var(--graphite)]">{w.lead}</p>
           </Follow>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function AboutPage() {
       <section data-tone="light" className="relative z-20 bg-white pb-24 text-[var(--ink)] lg:pb-36">
         <div className="m-wrap">
           <SlideLines className="site-display s-h2" lines={w.valuesTitle} />
-          <ul className={cn("mt-12 grid md:grid-cols-3 lg:mt-16", com && "gap-4 lg:gap-5")}>
+          <ul className="mt-12 grid md:grid-cols-3 lg:mt-16 gap-4 lg:gap-5">
             {w.values.map((v, i) => (
               <motion.li
                 key={v.name}
@@ -146,14 +146,14 @@ function TeamPhoto({ alt }: { alt: string }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 15%"] })
   const clipPath = useTransform(scrollYProgress, (v) => {
     const k = 1 - v
-    return `inset(${k * 6}% ${k * 16}% 0% ${k * 16}% round ${com ? 36 : 0}px ${com ? 36 : 0}px 0px 0px)`
+    return `inset(${k * 6}% ${k * 16}% 0% ${k * 16}% round 36px 36px 0px 0px)`
   })
   const scale = useTransform(scrollYProgress, [0, 1], [1.14, 1])
   return (
     <div
       ref={ref}
       data-tone="light"
-      className={cn("relative z-20", com ? "" : "bg-[linear-gradient(#db0004_50%,#fff_50%)]")}
+      className={cn("relative z-20", "")}
     >
       <motion.div className="h-[62vw] max-h-[92vh] overflow-hidden" style={{ clipPath: calm ? undefined : clipPath }}>
         <motion.img
@@ -190,7 +190,7 @@ function Symbol({ title, lead }: { title: string; lead: string }) {
         >
           <motion.path
             d={LOGO_BIRD_PATH}
-            stroke={com ? "#db0004" : "#fff"}
+            stroke="#db0004"
             strokeWidth={1.4}
             strokeLinejoin="round"
             style={{ pathLength: calm ? 1 : scrollYProgress }}
@@ -198,7 +198,7 @@ function Symbol({ title, lead }: { title: string; lead: string }) {
         </svg>
         <div className="relative z-20 max-lg:pb-[44vh] lg:self-end">
           <h2 className="site-display s-h2">{title}</h2>
-          <p className={cn("mt-6 max-w-[32rem] text-lg leading-relaxed", com && "text-[var(--graphite)]")}>{lead}</p>
+          <p className="mt-6 max-w-[32rem] text-lg leading-relaxed text-[var(--graphite)]">{lead}</p>
         </div>
       </div>
     </section>
@@ -220,14 +220,14 @@ function Film({ lines }: { lines: string[] }) {
     <section
       ref={ref}
       data-tone="light"
-      className={cn("relative z-20 overflow-hidden bg-white py-24 text-[var(--ink)] lg:py-36", com && "rounded-t-[36px]")}
+      className="relative z-20 overflow-hidden bg-white py-24 text-[var(--ink)] lg:py-36 rounded-t-[36px]"
     >
       <div className="m-wrap">
         <SlideLines className="site-display s-h2" lines={lines} />
       </div>
-      <div className={cn("mt-12 grid lg:mt-16", com ? "gap-4 lg:gap-5" : "gap-0")}>
+      <div className={cn("mt-12 grid lg:mt-16", "gap-4 lg:gap-5")}>
         {rows.map(([photos, x], i) => (
-          <motion.ul key={i} className={cn("flex w-max", com && "gap-4 lg:gap-5")} style={{ x }}>
+          <motion.ul key={i} className="flex w-max gap-4 lg:gap-5" style={{ x }}>
             {photos.map((p) => (
               <li key={p.src} className="s-r h-[46vw] max-h-[420px] overflow-hidden bg-black/5" style={{ aspectRatio: p.w / p.h < 0.8 ? "4 / 5" : p.w / p.h > 1.2 ? "3 / 2" : "1" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

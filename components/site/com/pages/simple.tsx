@@ -4,10 +4,10 @@ import Link from "next/link"
 import { publishedInsights } from "@/lib/content/insights"
 import { useLanguage } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import type { Cue } from "../bird/stage"
-import { ArrowButton } from "../fx"
-import { Blueprint, Follow, HERO, Page, PageBird, Title, com, still } from "./kit"
-import { useWords } from "./words"
+import type { Cue } from "../../bird/stage"
+import { ArrowButton } from "../../fx"
+import { Blueprint, Follow, HERO, Page, PageBird, Title, still } from "./kit"
+import { useWords } from "../../words"
 
 /** 404: the bird is already on its way out of the picture. */
 const away: Cue[] = [
@@ -27,9 +27,9 @@ function Opening({ lines, lead, href, action }: { lines: string[]; lead: string;
       <div className="m-wrap relative z-20 flex min-h-screen flex-col justify-end pb-20 pt-[46vh] lg:pt-28">
         <Title lines={lines} />
         <Follow className="mt-7 max-w-[33rem]">
-          <p className={cn("text-lg leading-relaxed", com && "text-[var(--graphite)]")}>{lead}</p>
+          <p className="text-lg leading-relaxed text-[var(--graphite)]">{lead}</p>
           <div className="mt-9">
-            <ArrowButton href={href} look={com ? "red" : "white"}>
+            <ArrowButton href={href} look={"red"}>
               {action}
             </ArrowButton>
           </div>

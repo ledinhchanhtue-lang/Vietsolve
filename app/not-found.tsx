@@ -1,4 +1,4 @@
-import { MissingPage } from "@/components/site/pages/simple"
+import { MissingPage } from "@site/pages/simple"
 
 export default function NotFound() {
   return <MissingPage />

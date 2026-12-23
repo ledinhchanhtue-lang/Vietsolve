@@ -1,4 +1,4 @@
-import LegalPage from "@/components/site/pages/legal"
+import LegalPage from "@site/pages/legal"
 
 export const metadata = {
   title: "Chính sách bảo mật",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import WorkPage from "@/components/site/pages/work"
+import WorkPage from "@site/pages/work"
 
 export const metadata: Metadata = {
   title: "Dự án Branding, Marketing, Website & AI",
