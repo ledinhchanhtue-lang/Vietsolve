@@ -56,14 +56,22 @@ export async function drawn(host: Element) {
   )
 }
 
-/** Runs the red line to its end. Resolves when it is there: that is the moment to open. */
-export async function complete(host: Element) {
+/**
+ * Runs the red line to its end. Resolves when it is there: that is the moment to open.
+ *
+ * `prepare` runs once the line is on its way. Starting the page behind the cover (large type, the
+ * bird coming together) takes the computer a moment; here nobody sees it, and the opening itself
+ * has nothing left to wait for.
+ */
+export async function complete(host: Element, prepare: () => void) {
   const bar = host.querySelector(".l-bar > i")
-  if (!bar?.animate) return
+  if (!bar?.animate) return prepare()
   const run = bar.animate([{ transform: getComputedStyle(bar).transform }, { transform: "none" }], {
-    duration: 260,
+    duration: 340,
     easing: "cubic-bezier(0.3, 0, 0.3, 1)",
     fill: "forwards",
   })
+  await run.ready.catch(() => {})
+  prepare()
   await run.finished.catch(() => {})
 }

@@ -211,9 +211,10 @@ export default function Home() {
                   <span key={l} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                     <motion.span
                       className={`block ${i ? "" : "text-[var(--red)]"}`}
+                      style={{ willChange: "transform" }}
                       initial={{ y: "115%" }}
                       animate={open ? { y: "0%" } : {}}
-                      transition={{ duration: 1, delay: 0.3 + i * 0.1, ease: [0.2, 0.8, 0.2, 1] }}
+                      transition={{ duration: 1, delay: 0.55 + i * 0.1, ease: [0.2, 0.8, 0.2, 1] }}
                     >
                       {l}
                     </motion.span>

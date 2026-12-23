@@ -52,8 +52,12 @@ export function Preloader({
   const host = useRef<HTMLDivElement>(null)
   const [complete, setComplete] = useState(false)
   const [stage, setStage] = useState<"draw" | "leaving" | "gone">("draw")
-  const open = useRef(onOpen)
-  open.current = onOpen
+  const opened = useRef(false)
+  const open = useRef(() => {})
+  open.current = () => {
+    if (!opened.current) onOpen()
+    opened.current = true
+  }
   const { skip } = useCopy()
   const leave = () => setStage((s) => (s === "draw" ? "leaving" : s))
 
@@ -64,7 +68,7 @@ export function Preloader({
     return () => clearTimeout(id)
   }, [])
   useEffect(() => {
-    if (complete && ready && host.current) finishLine(host.current).then(leave)
+    if (complete && ready && host.current) finishLine(host.current, () => open.current()).then(leave)
   }, [complete, ready])
   useEffect(() => {
     if (stage !== "leaving") return

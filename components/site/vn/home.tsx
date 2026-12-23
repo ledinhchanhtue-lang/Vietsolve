@@ -90,6 +90,8 @@ export default function Home() {
     initial: { y: "110%" },
     animate: open ? { y: "0%" } : {},
     transition: { duration: 1.1, delay: d, ease: [0.2, 0.8, 0.2, 1] as const },
+    // Drawn ahead of time, so it only has to slide when the page opens.
+    style: { willChange: "transform" },
   })
 
   return (
@@ -131,7 +133,7 @@ export default function Home() {
           >
             {c.vn.top.map((l, i) => (
               <span key={l} className="block overflow-hidden lg:inline-block lg:align-top">
-                <motion.span className="block" {...line(0.3 + i * 0.07)}>
+                <motion.span className="block" {...line(0.55 + i * 0.07)}>
                   {l}
                   {i === 0 && <span className="hidden lg:inline">&nbsp;</span>}
                 </motion.span>
@@ -150,7 +152,7 @@ export default function Home() {
               paddingTop: "0.14em",
             }}
           >
-            <motion.span className="block" {...line(0.42)}>
+            <motion.span className="block" {...line(0.66)}>
               {c.vn.big[0]}
               <span className="inline-block w-[0.34em]" />
               {c.vn.big[1]}

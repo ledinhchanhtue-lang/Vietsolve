@@ -49,14 +49,18 @@ export default function Shell({ children }: { children: ReactNode }) {
     t.sent = true
     router.push(t.href)
   }
-  const open = useRef(() => {})
-  open.current = () => {
+  const open = useRef(async () => {})
+  open.current = async () => {
     if (!trip.current) return
     trip.current = null
     timers.current.forEach(clearTimeout)
     timers.current = []
-    delete document.documentElement.dataset.doors
-    dispatchEvent(new Event(DOORS_OPEN))
+    const start = () => {
+      delete document.documentElement.dataset.doors
+      dispatchEvent(new Event(DOORS_OPEN))
+    }
+    if (doors.current) await complete(doors.current, start)
+    else start()
     setStage("open")
     later(() => setStage("off"), 1100)
   }
@@ -104,8 +108,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       const waiting = document.querySelector("[data-bird-wait]") && now - shown < 2600
       if (now - t.at < 1000 || waiting) return
       clearInterval(id)
-      if (doors.current) complete(doors.current).then(() => open.current())
-      else open.current()
+      open.current()
     }, 60)
     return () => clearInterval(id)
   }, [path])

@@ -9,10 +9,10 @@ export default function config(phase) {
     output: "export",
     // Builds land in out-vn/ and out-com/. Dev keeps its own folder, so a build
     // never breaks a running dev server.
-    distDir: dev ? `.next-${site}` : `out-${site}`,
+    distDir: "out-bench-new",
     env: { NEXT_PUBLIC_SITE: site },
     // page.dev.tsx = a page that exists only while developing (the bird bench).
-    pageExtensions: dev ? ["dev.tsx", "tsx", "ts"] : ["tsx", "ts"],
+    pageExtensions: true ? ["dev.tsx", "tsx", "ts"] : ["tsx", "ts"],
     eslint: { ignoreDuringBuilds: true },
     // "@site/…" comes from the paths in this file. A webpack alias would lose to it.
     typescript: {
