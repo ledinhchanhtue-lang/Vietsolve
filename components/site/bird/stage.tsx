@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
-import { buildBird, type AnchorName, type BirdPose, type SteelBird } from "./build"
-import { createMaterials, type Livery, type StudioTone } from "./materials"
-import { loadStudio, pause } from "./studio"
+import type { AnchorName, BirdPose, SteelBird } from "./build"
+import type { Livery, StudioTone } from "./materials"
+import { VIEW, parkRig, takeRig, type Rig } from "./rig"
 
 /** Where the bird is and what it is doing at one point of the page. */
 export type Shot = BirdPose & {
@@ -130,60 +130,19 @@ export default function BirdStage({
   useEffect(() => {
     const el = host.current
     if (!el) return
-    let renderer: THREE.WebGLRenderer
+    let made: Rig
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: "high-performance",
-      })
+      made = takeRig(tone, livery)
     } catch {
       setFailed(true)
       ready.current?.()
       return
     }
+    const { renderer, scene, camera, key, body } = made
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
     const small = () => innerWidth < 768
-    let ratio = Math.min(devicePixelRatio, small() ? 1.5 : 1.75)
-
-    renderer.setPixelRatio(ratio)
-    renderer.setClearColor(0, 0)
-    renderer.toneMapping = THREE.NeutralToneMapping
-    renderer.toneMappingExposure = tone === "light" ? 1.02 : 1.1
-    // Reading the shader log forces the browser to finish each compile in turn.
-    renderer.debug.checkShaderErrors = false
-    renderer.shadowMap.enabled = true
-    renderer.shadowMap.type = THREE.PCFShadowMap
     el.appendChild(renderer.domElement)
-    renderer.domElement.style.cssText = "display:block;width:100%;height:100%"
-
-    const scene = new THREE.Scene()
-    scene.environmentIntensity = { light: 1.05, dark: 1.3, red: 1.25 }[tone]
-
-    const key = new THREE.DirectionalLight("#ffffff", tone === "light" ? 1.6 : 2)
-    key.position.set(3, 7, 6)
-    key.castShadow = true
-    key.shadow.mapSize.set(1024, 1024)
-    key.shadow.camera.left = key.shadow.camera.bottom = -4
-    key.shadow.camera.right = key.shadow.camera.top = 4
-    key.shadow.camera.far = 20
-    key.shadow.bias = -0.0008
-    key.shadow.normalBias = 0.02
-    scene.add(key, key.target)
-    if (tone === "dark") {
-      const rim = new THREE.DirectionalLight("#ff1512", 1.6)
-      rim.position.set(-5, -3, -5)
-      scene.add(rim)
-    }
-
-    const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 60)
-    const VIEW = 5.2 // world units that fit the screen height at z = 0
-    camera.position.z = VIEW / 2 / Math.tan(THREE.MathUtils.degToRad(13))
-
-    let bird: SteelBird // built in start(); nothing below uses it before `live`
-    const rig = new THREE.Group()
-    rig.rotation.order = "YXZ"
-    scene.add(rig)
+    let bird: SteelBird // nothing below uses it before `live`
 
     let w = 1
     let h = 1
@@ -260,9 +219,9 @@ export default function BirdStage({
       // Drop resolution once if this machine cannot keep up.
       if (now - last > 30 && now - last < 400) slow++
       else slow = Math.max(0, slow - 1)
-      if (slow > 40 && ratio > 1) {
-        ratio = 1
-        renderer.setPixelRatio(ratio)
+      if (slow > 40 && made.ratio > 1) {
+        made.ratio = 1
+        renderer.setPixelRatio(1)
         renderer.setSize(w, h, false)
         slow = 0
       }
@@ -304,13 +263,13 @@ export default function BirdStage({
 
       const arrive = 1 - Math.pow(1 - built, 3)
       const wave = Math.sin(t * 2.1)
-      rig.position.set(
+      body.position.set(
         cur.x * (VIEW / 2) * camera.aspect,
         cur.y * (VIEW / 2) + (wave * 0.045 + (1 - arrive) * -0.5) * cur.size,
         0,
       )
-      rig.scale.setScalar(cur.size)
-      rig.rotation.set(
+      body.scale.setScalar(cur.size)
+      body.rotation.set(
         cur.rx + pointer.sy * 0.1,
         cur.ry + pointer.sx * 0.22 + (1 - arrive) * -1.1,
         cur.rz + Math.sin(t * 0.7) * 0.02,
@@ -329,8 +288,8 @@ export default function BirdStage({
       bird.head.rotation.x = -0.12 - Math.min(0, cur.rx) * 0.55
       // Highlights travel over the steel instead of sitting still.
       scene.environmentRotation.y = t * 0.1 + pointer.sx * 0.35
-      key.target.position.copy(rig.position)
-      key.position.copy(rig.position).add(v.set(3, 7, 6))
+      key.target.position.copy(body.position)
+      key.position.copy(body.position).add(v.set(3, 7, 6))
       renderer.render(scene, camera)
       // The first pictures stall while the graphics card takes everything in. Whoever covers the
       // bird (preloader, doors) should wait for that too, within reason.
@@ -346,36 +305,21 @@ export default function BirdStage({
       }
     }
     document.addEventListener("visibilitychange", wake)
-    let env: THREE.Texture | null = null
-    // In steps with a breath in between, so the page keeps answering while the bird is made.
-    const start = async () => {
-      const room = loadStudio(tone).catch(() => null)
-      await pause()
-      if (gone) return
-      const mat = createMaterials(livery)
-      await pause()
-      if (gone) return
-      bird = buildBird(livery, tone === "light" ? 0.35 : 1, mat)
-      // Turn around the chest, not around the tail.
-      bird.root.position.set(0, 0.05, -0.05)
-      rig.add(bird.root)
-      scene.add(bird.skin)
-      scene.environment = env = await room
-      if (gone) return env?.dispose()
-      await renderer.compileAsync(scene, camera)
-      if (gone) return
-      // Hand everything to the graphics card now, too small to be seen.
-      rig.scale.setScalar(1e-4)
-      bird.setPose({ flap: 0, spread: 1, explode: 0, power: 1 }, 0)
-      renderer.render(scene, camera)
-      live = true
-      wake()
-    }
-    start().catch(() => {
-      if (gone) return
-      setFailed(true)
-      ready.current?.()
-    })
+    let broken = false
+    made.loaded.then(
+      (b) => {
+        if (gone) return
+        bird = b
+        live = true
+        wake()
+      },
+      () => {
+        broken = true
+        if (gone) return
+        setFailed(true)
+        ready.current?.()
+      },
+    )
 
     return () => {
       gone = true
@@ -383,10 +327,8 @@ export default function BirdStage({
       document.removeEventListener("visibilitychange", wake)
       removeEventListener("pointermove", onMove)
       ro.disconnect()
-      bird?.dispose()
-      env?.dispose()
-      renderer.dispose()
-      renderer.domElement.remove()
+      if (broken) made.dispose()
+      else parkRig(tone, livery, made)
     }
   }, [tone, livery, intro])
   // Another language, another flight plan.

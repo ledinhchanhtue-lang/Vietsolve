@@ -304,6 +304,14 @@ html.lenis body {
     visibility: hidden;
   }
 }
+.m-skip {
+  animation: m-skip 0.3s both;
+}
+@keyframes m-skip {
+  from {
+    opacity: 0;
+  }
+}
 /* Seen on this visit: the logo is there at once. */
 html[data-seen] .m-load .l-logo {
   --t: 0.01s;

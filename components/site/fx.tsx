@@ -51,6 +51,8 @@ export function Preloader({
 }) {
   const host = useRef<HTMLDivElement>(null)
   const [complete, setComplete] = useState(false)
+  // The cover is on screen before the page can answer a click. No button until it works.
+  const [live, setLive] = useState(false)
   const [stage, setStage] = useState<"draw" | "leaving" | "gone">("draw")
   const opened = useRef(false)
   const open = useRef(() => {})
@@ -62,6 +64,13 @@ export function Preloader({
   const leave = () => setStage((s) => (s === "draw" ? "leaving" : s))
 
   useEffect(() => {
+    setLive(true)
+    // Less motion: there is no cover (site.css), so there is nothing to wait for.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      open.current()
+      setStage("gone")
+      return
+    }
     if (host.current) drawn(host.current).then(() => setComplete(true))
     // Never hold the reader for longer than this.
     const id = setTimeout(leave, 8000)
@@ -93,11 +102,11 @@ export function Preloader({
       <span className="m-door" />
       {exit === "doors" && <span className="m-door" />}
       <DrawnLogo />
-      {!leaving && (
+      {live && !leaving && (
         <button
           type="button"
           onClick={leave}
-          className="absolute bottom-6 right-6 min-h-[44px] px-3 text-sm text-black/50 hover:text-black"
+          className="m-skip absolute bottom-6 right-6 min-h-[44px] px-3 text-sm text-black/60 hover:text-black"
         >
           {skip}
         </button>

@@ -84,7 +84,7 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 | Dự án | Cửa sổ trình duyệt bo góc | Mỗi khách một tấm, tên rộng bằng màn hình, khung viền vuông |
 | Liên hệ | Chim ráp lại theo brief | Tấm trắng trượt lên, số 1 2 3 cỡ lớn, email rộng bằng màn hình |
 
-- **Chuyển trang ở .vn = cánh cửa logo** (`vn/shell.tsx`): bấm link → hai cánh trắng khép, logo tự vẽ, mở ra trang mới, chim ráp lại. Đổi trang chỉ khi logo vẽ xong (`v-ink`), cửa chờ chim sẵn sàng (`[data-bird-wait]`), tối đa 6 giây. Nút lùi của trình duyệt và chế độ giảm chuyển động thì không có cửa. Màn vẽ logo đầy đủ ở trang chủ .vn chạy **mỗi lần mở** (.com một lần mỗi lượt ghé).
+- **Chuyển trang ở .vn = cánh cửa logo** (`vn/shell.tsx`): bấm link → hai cánh trắng khép, logo tự vẽ, mở ra trang mới, chim ráp lại. Đổi trang chỉ khi logo vẽ xong (`drawn()`), cửa chờ chim sẵn sàng (`[data-bird-wait]`), tối đa 6 giây. Nút lùi của trình duyệt và chế độ giảm chuyển động thì không có cửa. Màn vẽ logo đầy đủ ở trang chủ .vn chạy **mỗi lần mở trực tiếp**; đi từ trang khác về thì cửa thay cho màn này. .com vẽ một lần mỗi lượt ghé (`html[data-seen]`).
 - Chữ cỡ tường của .vn ở `vn/wall.ts`. Dòng `top` cần rộng từ 4,5em (đầu chim che khoảng 1,2em ở giữa) và vẫn hiểu được khi mất chữ giữa. `em()` là bề rộng **đo thật**: thêm chữ mới thì đo rồi thêm vào bảng.
 - `Sheet` ghim khi đọc tới dòng cuối, nên tấm cao hơn màn hình vẫn đọc hết được, kể cả trên điện thoại.
 - Tấm hoặc danh sách cuối trang .vn chạy thẳng vào chân trang đỏ, không viền, không dải trống. Đừng dùng `border-current/NN`: Tailwind 3 bỏ qua độ mờ, ra vạch trắng đặc. Kiểm tra cả ở 1900px, không chỉ 1366.
@@ -92,6 +92,13 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 - .com: cỡ chữ dùng class `s-h1 s-h2 s-h3 s-word s-pick` trong `site.css`. Đừng tự đặt `leading-none`.
 - Link sâu: `/services#<group.id>`, `/case-studies#<slug>`, `/contact?service=<group.id>` (nhận cả 6 id thật và tên cũ trong `alias`).
 - Các component cũ (about-page, solutions-page, contact-page, ui-kit/, tech/…) đã gỡ. Lấy lại: commit `ff78516`. **Đừng đưa lại** thẻ xám nhạt, lưới nền, chữ mono, "Interface demo".
+
+## ⭐ Màn vẽ logo — `components/site/drawn-logo.tsx` (chủ website chê giật, làm lại 23/12/2026)
+Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và cửa logo của .vn. Kiểu và nhịp: khối `.l-…` trong `site.css` (`--t` thời gian một lượt vẽ, `--go` chờ trước nét đầu, `--lag` màu theo sau nét).
+- **Chỉ dùng CSS, chỉ `transform` và `opacity`**, có sẵn trong HTML nên chạy ngay từ khung hình đầu. Trình duyệt chạy loại này ở luồng riêng, nên vẫn mượt lúc mã trang khởi động và chim đang dựng. **Đừng** quay lại framer-motion, `stroke-dashoffset` hay `clip-path` cho màn này: chúng đứng hình mỗi khi trang bận (đo được 4–15 khung/giây).
+- **Nhịp:** logo vẽ xong + chim sẵn sàng → vạch đỏ chạy tới đích (`complete()`, 340 ms) → mở đúng lúc vạch chạm đích. Trang phía sau bắt đầu chạy khi vạch đang đi, để lúc mở không còn việc nặng nào.
+- Nút "Bỏ qua" chỉ hiện khi trang đã nhận được cú bấm.
+- Đo độ mượt phải đo khung hình **ra tới màn hình** (trace, sự kiện `DrawFrame`), không đo bằng `requestAnimationFrame`. Mỗi lần một trình duyệt.
 
 ## ⭐ Dự án khách hàng = CHO XEM THỨ MÌNH LÀM (chủ website, 23/12/2026)
 **Không dùng banner, ảnh chiến dịch, ảnh người mẫu của khách.** Chỉ dùng ảnh và clip quay từ website, phần mềm, video, bộ nhận diện mình làm. Dữ liệu: `lib/content/projects.ts`.
@@ -131,11 +138,12 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 - **Màn mở đầu .vn (chủ website chốt 22/12/2026):** "DOANH NGHIỆP VIỆT" một dòng **ở giữa, nằm SAU chim**; "CẤT CÁNH" nằm TRƯỚC chim, có khe hở cho thân chim; mặt trống lọt đúng khe (`plan(gap)` riêng cho VI và EN). **Đừng đẩy chữ sang một bên để né chim.**
 - **Thứ tự cue = thứ tự cuộn.** Vị trí thật là `at × cao section − view × cao màn hình`. Từng đặt nhầm: chim bay ra ngoài, quay lại rồi bay ra lần nữa.
 - Chim không dừng ở mỗi cue: `chart()` + `between()` nội suy monotone cubic. Đừng quay lại ease từng đoạn.
-- Khi chim nguyên vẹn (`explode` 0), `fuse.ts` gộp mảnh theo khớp + vật liệu: 572 → 162 lượt vẽ. Chi tiết nào tự chuyển động thì cho vào `keep`.
+- `fuse.ts` gộp cả con chim thành **một lưới mỗi vật liệu**, mỗi mảnh là một "xương" riêng, nên rời hay nguyên đều chỉ 28–35 lượt vẽ (trước: 507–571). `add()` trong `build.ts` trả về một điểm giữ chỗ, muốn di chuyển mảnh thì di chuyển điểm đó. `bird.skin` phải được thêm vào scene riêng. Lưới gộp cần `boundingSphere` đặt sẵn, thiếu thì three.js báo lỗi và không vẽ gì.
+- `stage.tsx` dựng chim **từng bước, có nghỉ** (`pause()`), để trang không đứng hình. Gói chim và ảnh `studio/*.webp` được gọi sớm ngay ở đầu file `home.tsx`.
 - Đừng dùng `box-shadow` mờ cho tấm lớn (tấm dịch vụ .vn): đo được 80–100 ms đứng hình khi cuộn. Dùng dải gradient.
 - Thép đẹp hay không là do **phòng ánh sáng** `createStudio()`: mặt dưới cánh phản chiếu tấm đèn sàn, nên sàn phải trắng.
 - Ánh phản chiếu đã **nướng sẵn** thành `public/images/studio/{dark,light,red}.webp` (`bird/studio.ts`). Sửa `createStudio()` thì phải nướng lại: mở `/chim` ở dev, chạy `bakeStudio("red")` trong console, lưu PNG thành WebP **lossless**.
-- Trước khi hiện, chim được vẽ thử hai lần ở cỡ siêu nhỏ (rời và gộp) để card đồ họa nạp sẵn. Bỏ bước này là khựng 150–180 ms đúng lúc chim ráp xong. `onReady` chỉ báo khi 8 khung hình liên tiếp đều.
+- Trước khi hiện, chim được vẽ thử một lần ở cỡ siêu nhỏ để card đồ họa nạp sẵn. Đừng bỏ bước này. `onReady` chỉ báo khi 8 khung hình liên tiếp đều.
 - Đừng bật lại `checkShaderErrors`: nó bắt trình duyệt biên dịch shader tuần tự (đo được 4,4 giây đứng hình).
 - Chữ muốn nằm trên chim phải ở phần tử có `z-20`; khối `sticky` tự tạo stacking context nên `z-20` phải đặt trên chính khối sticky.
 - Dùng `useCalm()`, **không** dùng `useReducedMotion()` của framer (lệch HTML server/client → lỗi hydration).
