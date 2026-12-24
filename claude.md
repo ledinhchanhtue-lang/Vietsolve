@@ -152,7 +152,7 @@ three.js, hình khối và texture sinh bằng code (không có file model). `st
 
 ## ⭐ Logo (chủ website chốt 23/12/2026)
 Logo ngang: chữ V = chim Lạc đầu búa vuông, chữ O = mặt trống sao 9 cánh, E trong VIET là E thường, E cuối ba vạch. Chim + mặt trống đỏ `#db0004`, chữ `#15161a`; trên nền đỏ hoặc tối thì **toàn bộ trắng** (`mono`).
-- **Bộ file gốc và sách hướng dẫn:** `D:\Công việc\Viet Solve\VietSolve-Brandkit\` (ngoài repo). Đổi logo thì lấy từ đó, đừng sửa path bằng tay.
+- **Bộ file gốc và sách hướng dẫn:** `brandkit/` trong repo, bản làm việc ở `D:\Công việc\Viet Solve\VietSolve-Brandkit\`. Sửa một bên thì chép sang bên kia. Đổi logo thì lấy từ đó, đừng sửa path bằng tay. Repo đang công khai: không bỏ file có thông tin riêng vào `brandkit/`.
 - Trên web luôn dùng `<Logo />` trong `components/site/logo.tsx` (path ở `lib/lac-path.ts`). Rộng tối thiểu 120px; nhỏ hơn thì dùng riêng con chim.
 - Ở thanh menu logo được nâng lên vài px: mỏ chim nhô cao hơn chữ, nên phải căn theo hàng chữ chứ không theo khung.
 - **Logo cuối trang** (`ClosingLogo` trong `chrome.tsx`) lướt ra từ trái sang phải, 1,3 giây. Bản .vn (chủ website yêu cầu 23/12/2026): đợi logo lên hẳn mới chạy và chạy lại mỗi lần cuộn xuống cuối trang; chỉ thu về khi đã khuất màn hình. Bản .com chạy một lần, từ lúc logo ló 30%. Logo nằm cách đáy trang khoảng 90px, nên `margin` dưới phải nhỏ hơn số đó, không thì logo không bao giờ hiện.

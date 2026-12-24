@@ -1,0 +1,31 @@
+﻿BỘ NHẬN DIỆN VIETSOLVE, phiên bản 1.0, tháng 12/2026
+
+Xem VietSolve-Huong-dan-thuong-hieu.pdf trước khi dùng.
+
+CHỌN FILE
+In ấn, biển hiệu, decal, áo:   01-Logo, file PDF (CMYK) hoặc SVG
+Word, Canva, slide:            01-Logo, file PNG
+Website:                       01-Logo, file SVG
+Hóa đơn, chỗ gần vuông:        01-Logo, các file vietsolve-logo-2-dong
+Icon app, biểu tượng nhỏ:      02-Bieu-tuong
+Tab trình duyệt:               03-Favicon
+Nền trang trí, bao bì:         04-Hoa-tiet
+Ảnh minh hoạ:                  05-Mockup
+Ảnh đại diện, ảnh bìa mạng:    06-Social
+
+Bản "trang" có nền trong suốt, mở trên nền trắng sẽ không thấy gì.
+
+MÀU
+Đỏ VietSolve   HEX #DB0004   RGB 219 0 4     CMYK 0 100 100 5
+Đen than       HEX #15161A   RGB 21 22 26    CMYK 0 0 0 100
+Trắng          HEX #FFFFFF
+Xám nền        HEX #F4F5F6
+Xám kẻ         HEX #E9EBEE
+Xám chữ        HEX #6D727A
+
+FONT (miễn phí)
+Tiêu đề:   Archivo          https://fonts.google.com/specimen/Archivo
+Nội dung:  Be Vietnam Pro   https://fonts.google.com/specimen/Be+Vietnam+Pro
+
+BỀ RỘNG LOGO NHỎ NHẤT
+Màn hình 120px, in giấy 25mm, in lụa lên áo 40mm, thêu 100mm
