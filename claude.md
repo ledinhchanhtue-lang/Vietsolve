@@ -3,7 +3,7 @@
 ⚠️ **Tên viết rời: "Viet Solve"** (chủ website, 24/12/2026), ở mọi chỗ là chữ: web, bài viết, hồ sơ, bài đăng. Trong mã viết `Viet\u00a0Solve` cho chữ hiện trên trang để hai chữ không bị rớt dòng; tiêu đề và mô tả cho Google dùng dấu cách thường. Chỉ giữ liền trong logo, tên miền, email, tên thư mục và `alternateName`. Kiểm tra: `grep -rn "VietSolve" app components lib`.
 
 ## Định vị
-**VietSolve — Agency Truyền thông & Công nghệ** (chủ website chốt 24/12/2026; tiếng Anh: Media & Technology Agency). Không phải công ty AI thuần túy.
+**Viet Solve — Agency Truyền thông & Công nghệ** (chủ website chốt 24/12/2026; tiếng Anh: Media & Technology Agency). Không phải công ty AI thuần túy.
 **Giá trị cốt lõi: Sáng tạo · Đổi mới · Trí tuệ** (Creative · Innovative · Intelligent). Đây là giá trị, **không phải** câu định vị: đừng viết lại "Agency Sáng tạo & Công nghệ" hay "Agency Thương hiệu".
 Câu định vị chỉ khai một chỗ: `siteConfig.positioning` trong `lib/site-config.ts`, tiêu đề trang tự lấy từ đó. Đổi câu này thì phải vẽ lại chữ trong 10 ảnh `public/share/`.
 **Ba thế mạnh (chủ website, 24/12/2026):** chiến lược và sáng tạo · hệ thống phần mềm tối ưu cho doanh nghiệp · xây dựng quy trình làm việc. Trang Về chúng tôi viết theo ba ý này, **giọng vừa phải, không nổ**: nói việc mình làm, tránh "hành trình", "bền vững", "nhân hiệu quả".
@@ -49,7 +49,7 @@ Phiên wrangler hết hạn thì chạy `npx wrangler login`: trình duyệt m�
 ## ⚠️ Ảnh doanh nghiệp — `public/images/company/` (bộ mới 24/12/2026)
 Chủ website yêu cầu thay bộ ảnh cũ (áo in logo cũ) bằng hình tạo từ ChatGPT, áo in logo mới. `team-*` và `set-*` là **hình AI minh họa, người trong hình không có thật**. Metadata (alt VI/EN) ở `lib/content/company-media.ts`.
 - **Mỗi hình chỉ xuất hiện một chỗ trong một website** (chủ website, 24/12/2026). Trang chủ và trang Dịch vụ dùng hai bộ riêng: `pictures` trong `components/site/copy.ts` (`home`, `page`). Trang Về chúng tôi dùng `team-work` và `productionPhotos`. Thêm hình thì tìm tên file trong mã trước, trùng thì tạo hình khác.
-- Alt luôn mở đầu bằng "Hình minh họa" / "Illustration". **Không** ghi là đội ngũ VietSolve thật, không đặt tên người, không gọi là kết quả của khách hàng.
+- Alt luôn mở đầu bằng "Hình minh họa" / "Illustration". **Không** ghi là đội ngũ Viet Solve thật, không đặt tên người, không gọi là kết quả của khách hàng.
 - **Người xem phải thấy dòng "Hình minh họa tạo bằng AI"**: `AiNote` (`components/site/ai-note.tsx`) nằm ngay trên hình, dải hình ở trang Về chúng tôi có một dòng bên dưới. Lý do: Nghị định 142/2026/NĐ-CP, Điều 18 (nội dung AI công khai dễ gây nhầm là thật thì phải báo rõ). Đừng bỏ khi còn dùng hình AI.
 - Người mặc áo VietSolve luôn quay lưng hoặc nghiêng. Có ảnh chụp thật của đội ngũ thì thay vào, lúc đó mới bỏ chữ "Hình minh họa".
 - Ảnh gốc: `..\Hinh-moi-2026-12\`. Bộ cũ logo cũ: `..\Hinh-cu-logo-cu\`, đừng đưa lại lên web.
@@ -109,13 +109,14 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 ## ⭐ Trung tâm kiến thức — `/blog`, chỉ có ở .vn (dựng 24/12/2026)
 **Nội dung chính là công nghệ và AI mới trên thế giới, kèm cách ứng dụng cho doanh nghiệp** (chủ website, 24/12/2026). Mỗi bài: có gì mới → ứng dụng vào việc nào → chỗ cần người kiểm tra → bắt đầu từ đâu. **Bài về công cụ phải so sánh từ ba hãng trở lên**, không nghiêng về một hãng (chủ website, 24/12/2026). Phải đọc bài gốc của hãng, dẫn link, ghi ngày cập nhật, nói rõ Việt Nam dùng được chưa; chưa tự thử thì không viết là đã thử. Hình minh họa dựng bằng thiết kế (HTML chụp lại), chữ tiếng Việt tự dàn.
 Menu ghi "Kiến thức". Danh sách: `BlogPage` trong `vn/pages/simple.tsx`. Một bài: `vn/pages/article.tsx` (trang để đọc nên không có chim).
+- **AI Agent đọc tin mỗi ngày** (chủ website duyệt chạy thử 24/12/2026): tác vụ hẹn giờ `doc-tin-cong-nghe-viet-solve` trong ứng dụng Claude, 7:00 các ngày 25–27/12/2026, chỉ ghi vào `..\Tin-cong-nghe\` (quy tắc: `HUONG-DAN.md`, xem: `XEM-TIN.html`). Bài được chọn thì chép sang `..\Bai-viet\`, làm hình rồi mới tới bước duyệt đăng.
 - **Bài nháp nằm NGOÀI repo**, ở `..\Bai-viet\` (repo này công khai). `npm run build:nhap` mới đọc thư mục đó, trang ghi rõ "Bản nháp, chưa đăng" và noindex.
 - **Đăng một bài (chỉ khi chủ website duyệt bài đó):** chép file sang `content/blog/`, **bỏ hết** từ `# PHẦN DUYỆT` trở xuống, thêm `publishedAt: "YYYY-MM-DD"` là ngày đăng thật, rồi `npm run build:vn` và deploy. Menu, danh sách, sitemap, dữ liệu cho Google tự có. Sửa bài sau này thì thêm `updatedAt`.
 - **Link tới bài chưa đăng:** viết `<!-- khi <slug>: câu có [link](/blog/<slug>). -->`, câu tự hiện khi bài đó lên.
 - Hình ngang không phải 8 / 5 thì khai `ratio: "rộng / cao"` để không bị cắt. Hình màn hình điện thoại thì `phone: true`.
 - Trang bài là `app/blog/[slug]/page.article.tsx`: `next.config.mjs` chỉ nhận đuôi này khi có bài, vì xuất tĩnh không chấp nhận `[slug]` rỗng.
-- ⚠️ **Bài viết nói theo ngành hàng, không nêu tên khách** (chủ website, 24/12/2026): không để tên khách ở tiêu đề, mở đầu, thân bài, chú thích hay trong hình; chỉ viết "ví dụ, ở một dự án nhà hàng VietSolve từng làm". Cuối bài hiện ngành (`project.industry`), không hiện tên. Hình riêng cho bài, đã cắt bỏ logo khách: `public/images/blog/`. Cùng một dự án thì bài viết dùng cảnh khác hoặc góc khác trang Dự án, và xem hết cả clip để chắc không lộ tên khách (từng sót tên trên thân máy phay).
-- Tác giả luôn là "Đội ngũ VietSolve". Giọng văn, quy tắc và bản đồ link: mục 4 trong `..\SPEC-SEO-GEO-vietsolve-vn.md`.
+- ⚠️ **Bài viết nói theo ngành hàng, không nêu tên khách** (chủ website, 24/12/2026): không để tên khách ở tiêu đề, mở đầu, thân bài, chú thích hay trong hình; chỉ viết "ví dụ, ở một dự án nhà hàng Viet Solve từng làm". Cuối bài hiện ngành (`project.industry`), không hiện tên. Hình riêng cho bài, đã cắt bỏ logo khách: `public/images/blog/`. Cùng một dự án thì bài viết dùng cảnh khác hoặc góc khác trang Dự án, và xem hết cả clip để chắc không lộ tên khách (từng sót tên trên thân máy phay).
+- Tác giả luôn là "Đội ngũ Viet Solve". Giọng văn, quy tắc và bản đồ link: mục 4 trong `..\SPEC-SEO-GEO-vietsolve-vn.md`.
 - Mục lục sáng theo chỗ đang đọc: `useSection()` trong `legal.tsx`, dùng chung với trang pháp lý.
 
 ## ⭐ Màn vẽ logo — `components/site/drawn-logo.tsx` (chủ website chê giật, làm lại 23/12/2026)
@@ -143,7 +144,7 @@ Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và 
 - **Phần mềm quản lý Chan Roast:** chỉ hai màn hình không có số liệu (sơ đồ bàn 3D, soạn menu). Không bao giờ đăng doanh thu, đơn hàng, nhân viên, khách đặt bàn. Không đặt link tới trang quản trị vì đó là trang đăng nhập.
 - Quy tắc của quán: không hình nào có đầu gà, đầu vịt.
 - `url` chỉ điền khi người ngoài mở được. mjade.com.vn và vokaya.vn đang bị Vercel chặn bằng trang đăng nhập (23/12/2026).
-- Ảnh ghép từ sản phẩm thật: Website có `work/websites.webp` (trang chủ) và `work/web-phones.webp` (Dịch vụ); Branding có `work/identity-wall.webp` (trang chủ) và `work/identity-sheet.webp` (Dịch vụ), dựng từ bộ nhận diện VietSolve. `work/brand-guide.webp` chỉ dùng ở dự án 2Phong.
+- Ảnh ghép từ sản phẩm thật: Website có `work/websites.webp` (trang chủ) và `work/web-phones.webp` (Dịch vụ); Branding có `work/identity-wall.webp` (trang chủ) và `work/identity-sheet.webp` (Dịch vụ), dựng từ bộ nhận diện Viet Solve. `work/brand-guide.webp` chỉ dùng ở dự án 2Phong.
 
 ## Gửi biểu mẫu liên hệ
 Có `NEXT_PUBLIC_CONTACT_ENDPOINT` thì POST; không có thì mở ứng dụng email soạn sẵn, và trang nói rõ "email đã soạn sẵn, bấm Gửi", **không** nói "đã nhận được". Lỗi thì không mất chữ đã nhập. → **Nên làm:** tạo endpoint thật.
@@ -215,7 +216,7 @@ npm run build
 - **Canonical luôn trỏ về .vn ở cả hai web**: dùng `canonical("/đường-dẫn")` trong `lib/site-config.ts`, đừng viết tay. Hệ quả: .com gần như không tự lên Google. Khi .com có bản tiếng Anh riêng thì trỏ lại về chính nó. `og:url` vẫn theo từng web, để link chia sẻ hiện đúng ảnh bìa của web đó.
 - **sitemap:** .vn chỉ liệt kê trang cho Google lập chỉ mục, `/blog` tự thêm vào khi có bài. .com để trống và robots.txt của .com không nhắc tới sitemap.
 - **Cách viết liền "VietSolve":** khai ở `alternateName` trong Organization và WebSite (`app/layout.tsx`). Cả hai web cùng mô tả một công ty với web chính thức là .vn.
-- Tiêu đề trang chủ là tên + câu định vị: .vn "VietSolve — Agency Truyền thông & Công nghệ", .com "VietSolve — Media & Technology Agency".
+- Tiêu đề trang chủ là tên + câu định vị: .vn "Viet Solve — Agency Truyền thông & Công nghệ", .com "Viet Solve — Media & Technology Agency".
 
 - **Google Search Console:** tài sản miền `vietsolve.vn` đã xác minh, sitemap đã gửi, 5 trang chính đã yêu cầu lập chỉ mục (24/12/2026). **Đừng xoá bản ghi TXT `google-site-verification`** trên Cloudflare, xoá là mất quyền. Đăng bài mới thì vào đó yêu cầu lập chỉ mục cho bài.
 
