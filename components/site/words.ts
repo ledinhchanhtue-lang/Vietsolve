@@ -86,8 +86,8 @@ const vi = {
   },
   about: {
     title: ["Đội ngũ đứng sau", "cỗ máy."],
-    lead: "VietSolve là agency truyền thông và công nghệ. Chúng tôi làm chiến lược và sáng tạo cho thương hiệu, xây hệ thống phần mềm theo cách doanh nghiệp vận hành, và cùng bạn sắp xếp quy trình làm việc cho gọn, dễ theo.",
-    team: "Hình minh họa: ê-kíp làm việc quanh bàn dựng phim, áo in logo VietSolve",
+    lead: "Viet\u00a0Solve là agency truyền thông và công nghệ. Chúng tôi làm chiến lược và sáng tạo cho thương hiệu, xây hệ thống phần mềm theo cách doanh nghiệp vận hành, và cùng bạn sắp xếp quy trình làm việc cho gọn, dễ theo.",
+    team: "Hình minh họa: ê-kíp làm việc quanh bàn dựng phim, áo in logo Viet\u00a0Solve",
     statement: "Chiến lược, sáng tạo, phần mềm và quy trình, | do cùng một đội làm.",
     valuesTitle: ["Ba giá trị", "cốt lõi."],
     values: [
@@ -97,11 +97,11 @@ const vi = {
     ],
     birdTitle: "Chim Lạc",
     birdLead:
-      "Biểu tượng của VietSolve thể hiện tinh thần dân tộc và khát vọng bay cao vươn xa, nhưng vẫn giữ gìn bản sắc văn hóa Việt Nam. Đó cũng là tinh thần chúng tôi theo đuổi trong mọi dự án.",
+      "Biểu tượng của Viet\u00a0Solve thể hiện tinh thần dân tộc và khát vọng bay cao vươn xa, nhưng vẫn giữ gìn bản sắc văn hóa Việt Nam. Đó cũng là tinh thần chúng tôi theo đuổi trong mọi dự án.",
     filmTitle: ["Phía sau", "mỗi sản phẩm."],
     rolesTitle: ["Một dự án,", "ai tham gia?"],
     rolesLead:
-      "Đội ngũ nòng cốt của VietSolve dẫn dắt, chuyên gia phù hợp được ghép vào theo từng loại dự án.",
+      "Đội ngũ nòng cốt của Viet\u00a0Solve dẫn dắt, chuyên gia phù hợp được ghép vào theo từng loại dự án.",
     roles: [
       { name: "Trưởng dự án", line: "Giữ phạm vi, tiến độ, chất lượng và quy trình làm việc của toàn dự án." },
       { name: "Chiến lược", line: "Định vị, insight khách hàng và hướng triển khai." },
@@ -111,7 +111,7 @@ const vi = {
     ],
   },
   work: {
-    title: ["Dự án", "VietSolve", "đã làm."],
+    title: ["Dự án", "Viet\u00a0Solve", "đã làm."],
     lead: "Website, phần mềm, video và bộ nhận diện chúng tôi đã làm cho khách hàng. Hình và clip trong trang quay từ sản phẩm thật.",
     scope: "Phạm vi thực hiện",
     website: "Website",
@@ -130,7 +130,7 @@ const vi = {
     next: "Điều gì xảy ra tiếp theo?",
     draftTitle: "Email đã được soạn sẵn.",
     draftBody:
-      "Ứng dụng email của bạn vừa mở với toàn bộ nội dung. Bấm Gửi trong đó để VietSolve nhận được. Nếu không thấy ứng dụng nào mở ra, hãy gửi trực tiếp tới",
+      "Ứng dụng email của bạn vừa mở với toàn bộ nội dung. Bấm Gửi trong đó để Viet\u00a0Solve nhận được. Nếu không thấy ứng dụng nào mở ra, hãy gửi trực tiếp tới",
     draftBack: "Quay lại biểu mẫu",
     address: "Văn phòng",
   },
@@ -140,8 +140,8 @@ const vi = {
     home: "Về trang chủ",
   },
   blog: {
-    title: ["Góc nhìn", "VietSolve"],
-    lead: "Bài viết đầu tiên đang được biên tập. Trong lúc chờ, bạn có thể xem các dự án VietSolve đã thực hiện.",
+    title: ["Góc nhìn", "Viet\u00a0Solve"],
+    lead: "Bài viết đầu tiên đang được biên tập. Trong lúc chờ, bạn có thể xem các dự án Viet\u00a0Solve đã thực hiện.",
     work: "Xem dự án",
     name: "Trung tâm kiến thức",
     intro: "Những cập nhật mới về công nghệ và AI trên thế giới: có gì mới, doanh nghiệp ứng dụng được vào việc nào và cần lưu ý gì trước khi dùng. Mỗi bài đều ghi nguồn và ngày cập nhật.",
@@ -234,8 +234,8 @@ const en: typeof vi = {
   },
   about: {
     title: ["The team behind", "the machine."],
-    lead: "VietSolve is a media and technology agency. We handle strategy and creative work for brands, build software around the way a business runs, and help teams set up clear, easy-to-follow processes.",
-    team: "Illustration: a crew at the editing desk, wearing VietSolve shirts",
+    lead: "Viet\u00a0Solve is a media and technology agency. We handle strategy and creative work for brands, build software around the way a business runs, and help teams set up clear, easy-to-follow processes.",
+    team: "Illustration: a crew at the editing desk, wearing Viet\u00a0Solve shirts",
     statement: "Strategy, creative work, software and process, | handled by one team.",
     valuesTitle: ["Three", "core values."],
     values: [
@@ -245,10 +245,10 @@ const en: typeof vi = {
     ],
     birdTitle: "The Lạc bird",
     birdLead:
-      "VietSolve's symbol stands for national spirit and the wish to fly high and far while keeping Vietnam's cultural identity. It is the same spirit we bring to every project.",
+      "Viet\u00a0Solve's symbol stands for national spirit and the wish to fly high and far while keeping Vietnam's cultural identity. It is the same spirit we bring to every project.",
     filmTitle: ["Behind", "every piece of work."],
     rolesTitle: ["One project,", "who is on it?"],
-    rolesLead: "VietSolve's core team leads. The right specialists join for each type of project.",
+    rolesLead: "Viet\u00a0Solve's core team leads. The right specialists join for each type of project.",
     roles: [
       { name: "Project lead", line: "Owns the scope, schedule, quality and working process of the whole project." },
       { name: "Strategy", line: "Positioning, customer insight and direction." },
@@ -258,7 +258,7 @@ const en: typeof vi = {
     ],
   },
   work: {
-    title: ["Work", "VietSolve", "has delivered."],
+    title: ["Work", "Viet\u00a0Solve", "has delivered."],
     lead: "Websites, software, videos and brand systems we have made for clients. Every picture and clip comes from the real product.",
     scope: "Scope of work",
     website: "Website of",
@@ -277,7 +277,7 @@ const en: typeof vi = {
     next: "What happens next?",
     draftTitle: "Your email is ready to send.",
     draftBody:
-      "Your email app has just opened with everything filled in. Press Send there so VietSolve receives it. If no app opened, write to us directly at",
+      "Your email app has just opened with everything filled in. Press Send there so Viet\u00a0Solve receives it. If no app opened, write to us directly at",
     draftBack: "Back to the form",
     address: "Office",
   },
@@ -287,8 +287,8 @@ const en: typeof vi = {
     home: "Back to the homepage",
   },
   blog: {
-    title: ["VietSolve", "insights"],
-    lead: "The first article is being edited. In the meantime, have a look at the projects VietSolve has delivered.",
+    title: ["Viet\u00a0Solve", "insights"],
+    lead: "The first article is being edited. In the meantime, have a look at the projects Viet\u00a0Solve has delivered.",
     work: "View work",
     name: "Insights",
     intro: "What is new in technology and AI around the world: what changed, where a business can use it, and what to check first. Every article names its sources and its date.",

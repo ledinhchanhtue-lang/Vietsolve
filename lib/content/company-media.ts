@@ -1,5 +1,5 @@
 /**
- * Pictures of VietSolve at work.
+ * Pictures of Viet Solve at work.
  *
  * All but prod-cooking.webp are ILLUSTRATIONS made with ChatGPT for the owner (24/12/2026), with the
  * new logo on the shirts. The people in them do not exist: seen from behind, never named, never
@@ -24,8 +24,8 @@ export const madeWithAi = (src: string) => /\/company\/(set|team)-/.test(src)
 export const aiNote = {
   one: { vi: "Hình minh họa tạo bằng AI", en: "AI-generated illustration" },
   strip: {
-    vi: "Các hình có áo VietSolve là hình minh họa tạo bằng AI.",
-    en: "The pictures with VietSolve shirts are AI-generated illustrations.",
+    vi: "Các hình có áo Viet\u00a0Solve là hình minh họa tạo bằng AI.",
+    en: "The pictures with Viet\u00a0Solve shirts are AI-generated illustrations.",
   },
 }
 
@@ -51,8 +51,8 @@ export const productionPhotos: CompanyPhoto[] = [
     src: "/images/company/prod-cooking.webp",
     w: 900,
     h: 600,
-    alt: "Ê-kíp VietSolve quay chương trình nấu ăn tại bối cảnh bếp",
-    altEn: "VietSolve crew filming a cooking show on a kitchen set",
+    alt: "Ê-kíp Viet\u00a0Solve quay chương trình nấu ăn tại bối cảnh bếp",
+    altEn: "Viet\u00a0Solve crew filming a cooking show on a kitchen set",
     caption: "Sản xuất nội dung",
   },
   {

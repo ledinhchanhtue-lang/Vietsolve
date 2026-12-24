@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site-variant"
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name} — ${siteConfig.positioning[SITE === "vn" ? "vi" : "en"]}` },
   description:
-    "VietSolve (Viet Solve) kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và tăng trưởng hiệu quả.",
+    "Viet Solve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và tăng trưởng hiệu quả.",
   alternates: canonical("/"),
 }
 

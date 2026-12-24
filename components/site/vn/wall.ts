@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/i18n"
 const wall = {
   vi: {
     services: {
-      h1: "Dịch vụ VietSolve: sáu năng lực, một đội",
+      h1: "Dịch vụ Viet Solve: sáu năng lực, một đội",
       top: "Sáu năng lực",
       big: ["Một", "đội"],
       say: "CHỌN ĐÚNG PHẦN ĐANG CẦN, HOẶC GHÉP NHIỀU PHẦN THÀNH MỘT DỰ ÁN.",
@@ -30,13 +30,13 @@ const wall = {
       roles: ["Một dự án,", "ai tham gia?"],
     },
     work: {
-      h1: "Dự án VietSolve đã làm",
+      h1: "Dự án Viet Solve đã làm",
       top: "Những dự án",
       big: ["Đã", "làm"],
       index: "Danh sách khách hàng",
     },
     contact: {
-      h1: "Liên hệ VietSolve: bạn có bài toán?",
+      h1: "Liên hệ Viet Solve: bạn có bài toán?",
       top: "Bạn đang có",
       big: ["Bài", "toán?"],
       form: ["Viết cho", "chúng tôi"],
@@ -44,11 +44,11 @@ const wall = {
     },
     missing: { h1: "Trang này bay mất rồi", top: "Trang này đã", big: ["Bay", "mất"] },
     // U+2002, a wide space: the head of the bird stands between the two words.
-    blog: { h1: "Trung tâm kiến thức VietSolve", top: "Trung\u2002tâm", big: ["Kiến", "thức"] },
+    blog: { h1: "Trung tâm kiến thức Viet Solve", top: "Trung\u2002tâm", big: ["Kiến", "thức"] },
   },
   en: {
     services: {
-      h1: "VietSolve services: six skills, one team",
+      h1: "Viet Solve services: six skills, one team",
       top: "Six key skills",
       big: ["One", "team"],
       say: "PICK THE PART YOU NEED, OR COMBINE SEVERAL INTO ONE PROJECT.",
@@ -66,20 +66,20 @@ const wall = {
       roles: ["One project,", "who is on it?"],
     },
     work: {
-      h1: "Work VietSolve has delivered",
+      h1: "Work Viet Solve has delivered",
       top: "Selected projects",
       big: ["Real", "work"],
       index: "List of clients",
     },
     contact: {
-      h1: "Contact VietSolve: got a problem?",
+      h1: "Contact Viet Solve: got a problem?",
       top: "Got a problem?",
       big: ["Tell", "us"],
       form: ["Write", "to us"],
       next: ["Sent it.", "Now what?"],
     },
     missing: { h1: "This page has flown away", top: "This page just", big: ["Flew", "off"] },
-    blog: { h1: "VietSolve insights", top: "VietSolve", big: ["Our", "view"] },
+    blog: { h1: "Viet Solve insights", top: "Viet\u2003Solve", big: ["Our", "view"] },
   },
 }
 
@@ -94,7 +94,7 @@ const widths: Record<string, number> = {
   "NHỮNG DỰ ÁN": 5.07, ĐÃ: 1.01, LÀM: 1.65, "SELECTED PROJECTS": 7.34, REAL: 1.75, WORK: 2.26,
   "BẠN ĐANG CÓ": 5, BÀI: 1.17, "TOÁN?": 2.42, "GOT A PROBLEM?": 6.22, TELL: 1.58, US: 0.97,
   "TRANG NÀY ĐÃ": 5.28, BAY: 1.32, MẤT: 1.68, "THIS PAGE JUST": 5.65, FLEW: 2.02, OFF: 1.31,
-  "TRUNG\u2002TÂM": 4.56, KIẾN: 1.71, THỨC: 1.88, VIETSOLVE: 3.74, OUR: 1.46, VIEW: 1.94, CHIM: 2, LẠC: 1.34, BIRD: 1.66,
+  "TRUNG\u2002TÂM": 4.56, KIẾN: 1.71, THỨC: 1.88, "VIET\u2003SOLVE": 4.72, OUR: 1.46, VIEW: 1.94, CHIM: 2, LẠC: 1.34, BIRD: 1.66,
   MJADE: 2.62, "NAM HẢI FURNITURE": 7.42, "CHAN ROAST": 4.56, "2PHONG": 3, VOKAYA: 2.74,
   "BRANDING & STRATEGY": 8.34, "MARKETING & GROWTH": 8.52, "MEDIA & CREATIVE": 6.75,
   "WEBSITE & DIGITAL PRODUCTS": 10.87, "AI AGENT": 3.25, "AI AGENTS": 3.72, "DATA, SEO & ANALYTICS": 8.47,

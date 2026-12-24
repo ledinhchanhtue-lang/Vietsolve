@@ -1,4 +1,6 @@
-# VietSolve — Website
+# Viet Solve — Website
+
+⚠️ **Tên viết rời: "Viet Solve"** (chủ website, 24/12/2026), ở mọi chỗ là chữ: web, bài viết, hồ sơ, bài đăng. Trong mã viết `Viet\u00a0Solve` cho chữ hiện trên trang để hai chữ không bị rớt dòng; tiêu đề và mô tả cho Google dùng dấu cách thường. Chỉ giữ liền trong logo, tên miền, email, tên thư mục và `alternateName`. Kiểm tra: `grep -rn "VietSolve" app components lib`.
 
 ## Định vị
 **VietSolve — Agency Truyền thông & Công nghệ** (chủ website chốt 24/12/2026; tiếng Anh: Media & Technology Agency). Không phải công ty AI thuần túy.
@@ -105,7 +107,7 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 - Các component cũ (about-page, solutions-page, contact-page, ui-kit/, tech/…) đã gỡ. Lấy lại: commit `ff78516`. **Đừng đưa lại** thẻ xám nhạt, lưới nền, chữ mono, "Interface demo".
 
 ## ⭐ Trung tâm kiến thức — `/blog`, chỉ có ở .vn (dựng 24/12/2026)
-**Nội dung chính là công nghệ và AI mới trên thế giới, kèm cách ứng dụng cho doanh nghiệp** (chủ website, 24/12/2026). Mỗi bài: có gì mới → ứng dụng vào việc nào → chỗ cần người kiểm tra → bắt đầu từ đâu. Phải đọc bài gốc của hãng, dẫn link, ghi ngày cập nhật, nói rõ Việt Nam dùng được chưa; chưa tự thử thì không viết là đã thử. Hình minh họa dựng bằng thiết kế (HTML chụp lại), chữ tiếng Việt tự dàn.
+**Nội dung chính là công nghệ và AI mới trên thế giới, kèm cách ứng dụng cho doanh nghiệp** (chủ website, 24/12/2026). Mỗi bài: có gì mới → ứng dụng vào việc nào → chỗ cần người kiểm tra → bắt đầu từ đâu. **Bài về công cụ phải so sánh từ ba hãng trở lên**, không nghiêng về một hãng (chủ website, 24/12/2026). Phải đọc bài gốc của hãng, dẫn link, ghi ngày cập nhật, nói rõ Việt Nam dùng được chưa; chưa tự thử thì không viết là đã thử. Hình minh họa dựng bằng thiết kế (HTML chụp lại), chữ tiếng Việt tự dàn.
 Menu ghi "Kiến thức". Danh sách: `BlogPage` trong `vn/pages/simple.tsx`. Một bài: `vn/pages/article.tsx` (trang để đọc nên không có chim).
 - **Bài nháp nằm NGOÀI repo**, ở `..\Bai-viet\` (repo này công khai). `npm run build:nhap` mới đọc thư mục đó, trang ghi rõ "Bản nháp, chưa đăng" và noindex.
 - **Đăng một bài (chỉ khi chủ website duyệt bài đó):** chép file sang `content/blog/`, **bỏ hết** từ `# PHẦN DUYỆT` trở xuống, thêm `publishedAt: "YYYY-MM-DD"` là ngày đăng thật, rồi `npm run build:vn` và deploy. Menu, danh sách, sitemap, dữ liệu cho Google tự có. Sửa bài sau này thì thêm `updatedAt`.
@@ -212,7 +214,7 @@ npm run build
 **Web chính là vietsolve.vn (chủ website chốt 24/12/2026).** Metadata riêng từng trang. 1 H1/trang. sitemap/robots có `dynamic="force-static"`.
 - **Canonical luôn trỏ về .vn ở cả hai web**: dùng `canonical("/đường-dẫn")` trong `lib/site-config.ts`, đừng viết tay. Hệ quả: .com gần như không tự lên Google. Khi .com có bản tiếng Anh riêng thì trỏ lại về chính nó. `og:url` vẫn theo từng web, để link chia sẻ hiện đúng ảnh bìa của web đó.
 - **sitemap:** .vn chỉ liệt kê trang cho Google lập chỉ mục, `/blog` tự thêm vào khi có bài. .com để trống và robots.txt của .com không nhắc tới sitemap.
-- **Tên viết rời "Viet Solve":** khai ở `alternateName` trong Organization và WebSite (`app/layout.tsx`). Cả hai web cùng mô tả một công ty với web chính thức là .vn.
+- **Cách viết liền "VietSolve":** khai ở `alternateName` trong Organization và WebSite (`app/layout.tsx`). Cả hai web cùng mô tả một công ty với web chính thức là .vn.
 - Tiêu đề trang chủ là tên + câu định vị: .vn "VietSolve — Agency Truyền thông & Công nghệ", .com "VietSolve — Media & Technology Agency".
 
 - **Google Search Console:** tài sản miền `vietsolve.vn` đã xác minh, sitemap đã gửi, 5 trang chính đã yêu cầu lập chỉ mục (24/12/2026). **Đừng xoá bản ghi TXT `google-site-verification`** trên Cloudflare, xoá là mất quyền. Đăng bài mới thì vào đó yêu cầu lập chỉ mục cho bài.

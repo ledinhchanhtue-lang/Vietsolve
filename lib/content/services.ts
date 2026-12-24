@@ -1,5 +1,5 @@
 /**
- * The six service groups that make up VietSolve's ecosystem.
+ * The six service groups that make up Viet Solve's ecosystem.
  *
  * Single source of truth shared by the homepage (short form: name + one line +
  * three highlights) and the /services page (full service list). No pricing, no

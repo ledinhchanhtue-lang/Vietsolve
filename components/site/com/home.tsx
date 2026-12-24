@@ -27,7 +27,7 @@ const BirdStage = dynamic(load, { ssr: false })
 if (typeof window !== "undefined") void load()
 
 /* vietsolve.com — "Tháo lắp". A white workshop. The bird assembles itself, then the
-   page takes it apart: every assembly of the machine is one VietSolve service. */
+   page takes it apart: every assembly of the machine is one Viet Solve service. */
 
 const base: Shot = {
   x: 0,

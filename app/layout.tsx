@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: title,
-    template: "%s | VietSolve",
+    template: "%s | Viet Solve",
   },
   description:
-    "VietSolve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
+    "Viet Solve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
   applicationName: siteConfig.name,
   ...share("/", title, "Branding, marketing, media, website và AI Agent cho doanh nghiệp Việt."),
   robots: {

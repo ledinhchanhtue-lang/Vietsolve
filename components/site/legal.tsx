@@ -33,7 +33,7 @@ export function useLegal(kind: "privacy" | "terms") {
     privacy: {
       title: { vi: ["Chính sách", "bảo mật"], en: ["Privacy", "policy"] },
       intro:
-        "VietSolve tôn trọng quyền riêng tư của bạn. Trang này mô tả những thông tin chúng tôi nhận được qua website và cách chúng tôi sử dụng.",
+        "Viet\u00a0Solve tôn trọng quyền riêng tư của bạn. Trang này mô tả những thông tin chúng tôi nhận được qua website và cách chúng tôi sử dụng.",
       blocks: [
         {
           heading: "Thông tin chúng tôi thu thập",
@@ -58,7 +58,7 @@ export function useLegal(kind: "privacy" | "terms") {
         {
           heading: "Lưu trữ và bảo mật",
           body: [
-            "Yêu cầu liên hệ được lưu trong hệ thống email doanh nghiệp của VietSolve và chỉ được giữ trong thời gian cần thiết để xử lý.",
+            "Yêu cầu liên hệ được lưu trong hệ thống email doanh nghiệp của Viet\u00a0Solve và chỉ được giữ trong thời gian cần thiết để xử lý.",
           ],
         },
         {
@@ -73,12 +73,12 @@ export function useLegal(kind: "privacy" | "terms") {
     terms: {
       title: { vi: ["Điều khoản", "sử dụng"], en: ["Terms", "of use"] },
       intro:
-        "Nội dung trên website này được cung cấp nhằm giới thiệu năng lực và dịch vụ của VietSolve. Việc sử dụng website đồng nghĩa với việc bạn đồng ý với các điều khoản dưới đây.",
+        "Nội dung trên website này được cung cấp nhằm giới thiệu năng lực và dịch vụ của Viet\u00a0Solve. Việc sử dụng website đồng nghĩa với việc bạn đồng ý với các điều khoản dưới đây.",
       blocks: [
         {
           heading: "Quyền sở hữu trí tuệ",
           body: [
-            "Toàn bộ nội dung, hình ảnh, thiết kế giao diện và biểu tượng thương hiệu trên website thuộc quyền sở hữu của VietSolve, trừ khi được ghi chú khác. Vui lòng không sao chép hoặc sử dụng lại cho mục đích thương mại khi chưa có sự đồng ý bằng văn bản.",
+            "Toàn bộ nội dung, hình ảnh, thiết kế giao diện và biểu tượng thương hiệu trên website thuộc quyền sở hữu của Viet\u00a0Solve, trừ khi được ghi chú khác. Vui lòng không sao chép hoặc sử dụng lại cho mục đích thương mại khi chưa có sự đồng ý bằng văn bản.",
           ],
         },
         {
@@ -91,7 +91,7 @@ export function useLegal(kind: "privacy" | "terms") {
         {
           heading: "Liên kết bên ngoài",
           body: [
-            "Website có thể chứa liên kết đến các trang bên ngoài. VietSolve không chịu trách nhiệm về nội dung hoặc chính sách của những trang đó.",
+            "Website có thể chứa liên kết đến các trang bên ngoài. Viet\u00a0Solve không chịu trách nhiệm về nội dung hoặc chính sách của những trang đó.",
           ],
         },
         {

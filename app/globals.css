@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Updated to red and black color scheme for VietSolve branding */
+    /* Updated to red and black color scheme for Viet Solve branding */
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
@@ -84,7 +84,7 @@
 }
 
 /* ==========================================================================
-   VietSolve tech layer
+   Viet Solve tech layer
    --------------------------------------------------------------------------
    One pattern system for the whole site, three density levels, so sections
    share a visual language instead of each inventing its own decoration.

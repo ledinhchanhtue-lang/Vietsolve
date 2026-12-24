@@ -16,7 +16,7 @@ const DRUM_BOX = `${DRUM.cx - DRUM.r} ${DRUM.cy - DRUM.r} ${DRUM.r * 2} ${DRUM.r
  */
 export function DrawnLogo() {
   return (
-    <div className="l-logo" role="img" aria-label="VietSolve">
+    <div className="l-logo" role="img" aria-label="Viet Solve">
       <div className="l-draw">
         <span className="l-win l-line">
           <span>

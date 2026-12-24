@@ -447,7 +447,7 @@ export function SiteFooter({
         </ul>
       </div>
       <p className={`${box} pb-8 text-sm opacity-80`}>
-        © {new Date().getFullYear()} VietSolve. {c.t.footer.copyright}
+        © {new Date().getFullYear()} {"Viet\u00a0Solve"}. {c.t.footer.copyright}
       </p>
     </footer>
   )

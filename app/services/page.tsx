@@ -5,7 +5,7 @@ import { canonical } from "@/lib/site-config"
 
 const title = "Dịch vụ Branding, Marketing, Website & AI Agent"
 const description =
-  "Hệ sinh thái dịch vụ VietSolve: Branding, Marketing & Growth, Media & Creative, Website & Digital Products, AI Agent, Data & SEO."
+  "Hệ sinh thái dịch vụ Viet Solve: Branding, Marketing & Growth, Media & Creative, Website & Digital Products, AI Agent, Data & SEO."
 
 export const metadata: Metadata = {
   title,

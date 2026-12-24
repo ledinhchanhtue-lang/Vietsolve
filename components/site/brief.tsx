@@ -162,7 +162,7 @@ export function useBrief() {
       ].filter(([, v]) => v)
       const body = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${out.message}`
       location.href = `mailto:${email}?subject=${encodeURIComponent(
-        `[VietSolve] ${out.company || out.name}`,
+        `[Viet Solve] ${out.company || out.name}`,
       )}&body=${encodeURIComponent(body)}`
       setStatus("draft")
     } catch {

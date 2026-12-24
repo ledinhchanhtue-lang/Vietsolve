@@ -59,10 +59,10 @@ export const partners = [
 const words = {
   vi: {
     intro:
-      "VietSolve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
+      "Viet\u00a0Solve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
     skip: "Bỏ qua",
     toMain: "Chuyển tới nội dung chính",
-    home: "VietSolve, về trang chủ",
+    home: "Viet\u00a0Solve, về trang chủ",
     pages: "Các trang",
     openMenu: "Mở menu",
     closeMenu: "Đóng menu",
@@ -70,7 +70,7 @@ const words = {
     servicesTitle: "Dịch vụ",
     process: "Quy trình",
     step: "Bước",
-    partnerOf: "đối tác của VietSolve",
+    partnerOf: "đối tác của Viet\u00a0Solve",
     com: {
       title: ["Sáu năng lực.", "Một cỗ máy", "tăng trưởng."],
       statement: "Mỗi bộ phận làm một việc. Ráp lại đúng cách, | cả doanh nghiệp cất cánh.",
@@ -89,17 +89,17 @@ const words = {
       h1: "Đưa doanh nghiệp Việt cất cánh",
       top: ["Doanh nghiệp", "Việt"],
       big: ["Cất", "cánh"],
-      statement: "VIETSOLVE KẾT HỢP CHIẾN LƯỢC, SÁNG TẠO VÀ CÔNG NGHỆ AI TRONG CÙNG MỘT ĐỘI NGŨ.",
+      statement: "VIET\u00a0SOLVE KẾT HỢP CHIẾN LƯỢC, SÁNG TẠO VÀ CÔNG NGHỆ AI TRONG CÙNG MỘT ĐỘI NGŨ.",
       partners: ["Đối tác", "đồng hành"],
       contact: "Bạn có bài toán?",
     },
   },
   en: {
     intro:
-      "VietSolve combines branding, marketing, media, websites and AI agents to help Vietnamese businesses build a stronger brand and operate more effectively.",
+      "Viet\u00a0Solve combines branding, marketing, media, websites and AI agents to help Vietnamese businesses build a stronger brand and operate more effectively.",
     skip: "Skip",
     toMain: "Skip to main content",
-    home: "VietSolve, home page",
+    home: "Viet\u00a0Solve, home page",
     pages: "Pages",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -107,7 +107,7 @@ const words = {
     servicesTitle: "Services",
     process: "Process",
     step: "Step",
-    partnerOf: "partner of VietSolve",
+    partnerOf: "partner of Viet\u00a0Solve",
     com: {
       title: ["Six capabilities.", "One machine", "for growth."],
       statement: "Every part has one job. Put together right, | the whole business takes off.",
@@ -126,7 +126,7 @@ const words = {
       h1: "Helping Vietnamese businesses take off",
       top: ["Vietnamese", "business"],
       big: ["Takes", "off"],
-      statement: "VIETSOLVE BRINGS STRATEGY, CREATIVITY AND AI TECHNOLOGY TOGETHER IN ONE TEAM.",
+      statement: "VIET\u00a0SOLVE BRINGS STRATEGY, CREATIVITY AND AI TECHNOLOGY TOGETHER IN ONE TEAM.",
       partners: ["Our", "partners"],
       contact: "Got a problem?",
     },

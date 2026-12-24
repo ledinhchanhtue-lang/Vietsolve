@@ -4,7 +4,7 @@ import { canonical } from "@/lib/site-config"
 
 const title = "Chính sách bảo mật"
 const description =
-  "Cách VietSolve thu thập, sử dụng và bảo vệ thông tin bạn gửi qua website: dữ liệu từ biểu mẫu liên hệ, lưu trữ ngôn ngữ trong trình duyệt và quyền của bạn."
+  "Cách Viet Solve thu thập, sử dụng và bảo vệ thông tin bạn gửi qua website: dữ liệu từ biểu mẫu liên hệ, lưu trữ ngôn ngữ trong trình duyệt và quyền của bạn."
 
 export const metadata = {
   title,

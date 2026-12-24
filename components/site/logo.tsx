@@ -8,7 +8,7 @@ export const LOGO_INK = "#15161a"
 /** The logo in its real colours. mono = all white, for dark and red backgrounds. */
 export function Logo({ mono = false, className }: { mono?: boolean; className?: string }) {
   return (
-    <svg viewBox={LOGO_VIEWBOX} className={className} role="img" aria-label="VietSolve" fillRule="evenodd">
+    <svg viewBox={LOGO_VIEWBOX} className={className} role="img" aria-label="Viet Solve" fillRule="evenodd">
       <path d={LOGO_MARK} fill={mono ? "#fff" : LOGO_RED} />
       <path d={LOGO_TEXT_PATH} fill={mono ? "#fff" : LOGO_INK} />
     </svg>

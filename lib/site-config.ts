@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- *  VIETSOLVE — SINGLE SOURCE OF TRUTH FOR BUSINESS INFORMATION
+ *  VIET SOLVE — SINGLE SOURCE OF TRUTH FOR BUSINESS INFORMATION
  * ============================================================================
  *
  *  RULE: nothing in this file may be invented.
@@ -26,10 +26,10 @@ const unverified = <T,>(): VerifiableField<T> => ({ value: null, verified: false
 const verified = <T,>(value: T): VerifiableField<T> => ({ value, verified: true })
 
 export const siteConfig = {
-  name: "VietSolve",
-  /** How people often type the name. Told to Google in schema.org, see app/layout.tsx. */
-  alternateName: "Viet Solve",
-  legalName: "VietSolve",
+  name: "Viet Solve",
+  /** The name is two words (owner, 24/12/2026). This is how the domain and older links spell it. */
+  alternateName: "VietSolve",
+  legalName: "Viet Solve",
   /** Follows the site being built: see lib/site-variant.ts. Email stays on .vn. */
   domain: `vietsolve.${SITE}`,
   url: `https://vietsolve.${SITE}`,
@@ -38,7 +38,7 @@ export const siteConfig = {
   locale: "vi_VN",
 
   /**
-   * What VietSolve is (owner, 24/12/2026). Every page title reads it from here.
+   * What Viet Solve is (owner, 24/12/2026). Every page title reads it from here.
    * Creativity, innovation and intelligence are the core values, not the positioning.
    */
   positioning: {
@@ -47,8 +47,8 @@ export const siteConfig = {
   },
 
   statement: {
-    vi: "VietSolve kết hợp chiến lược, sáng tạo và công nghệ AI để giúp doanh nghiệp bán hàng nhanh hơn, vận hành tinh gọn hơn và tăng trưởng có thể đo lường.",
-    en: "VietSolve combines strategy, creative and AI technology to help businesses sell faster, operate leaner and grow measurably.",
+    vi: "Viet Solve kết hợp chiến lược, sáng tạo và công nghệ AI để giúp doanh nghiệp bán hàng nhanh hơn, vận hành tinh gọn hơn và tăng trưởng có thể đo lường.",
+    en: "Viet Solve combines strategy, creative and AI technology to help businesses sell faster, operate leaner and grow measurably.",
   },
 
   contact: {

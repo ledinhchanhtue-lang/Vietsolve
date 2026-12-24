@@ -1,5 +1,5 @@
 /**
- * The VietSolve logo (approved 23/12/2026) as vector paths.
+ * The Viet Solve logo (approved 23/12/2026) as vector paths.
  *
  * Source of truth: VietSolve-Brandkit/01-Logo/vietsolve-logo-mau.svg, kept next to
  * this repository. Three layers, so each can take its brand colour. Never edit these
