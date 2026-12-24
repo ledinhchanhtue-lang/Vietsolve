@@ -20,7 +20,8 @@ npm install
 npm run dev         # .vn  → localhost:3000
 npm run dev:com     # .com → localhost:3000 (chạy 1 bản mỗi lần, máy 8GB RAM)
 npm run build       # cả hai → out-vn/ và out-com/ (hoặc build:vn, build:com)
-npm run preview     # xem bản đã build: .com → localhost:3001, .vn → localhost:3002
+npm run build:nhap  # .vn kèm bài nháp → out-nhap/, chỉ để xem trên máy, KHÔNG BAO GIỜ deploy
+npm run preview     # xem bản đã build: .com → localhost:3001, .vn → localhost:3002, bản nháp → localhost:3003
 # Deploy (chỉ khi chủ website bảo). Mỗi website một dự án Pages, đừng đưa nhầm:
 npx wrangler pages deploy out-vn  --project-name=vietsolve     --branch=main --commit-dirty=true
 npx wrangler pages deploy out-com --project-name=vietsolve-com --branch=main --commit-dirty=true
@@ -55,7 +56,7 @@ Phiên wrangler hết hạn thì chạy `npx wrangler login`: trình duyệt m�
 **Cơ chế chặn:**
 - `lib/site-config.ts` — contact có cờ `verified`; UI **chỉ render khi `verified === true`**. Điền giá trị thật rồi đổi cờ → section tự hiện.
 - `lib/content/projects.ts` — `metrics: []` mặc định, chỉ thêm khi có `source`.
-- `lib/content/insights.ts` — rỗng; Blog ẩn khỏi nav + noindex tới khi có bài (`published: true`, tác giả + ngày thật).
+- `lib/content/articles.mjs` — chưa có bài nào trong `content/blog/` thì mục Kiến thức ẩn khỏi menu, `/blog` noindex. Bài thiếu ngày thật, thiếu tác giả hoặc có link hỏng thì build dừng.
 
 ## Cấu trúc
 ```
@@ -69,7 +70,9 @@ lib/
   content/
     services.ts      # ⭐ 6 nhóm dịch vụ (homepage + /services dùng chung)
     projects.ts      # 5 dự án thật, kèm ảnh và clip chụp từ sản phẩm
-    insights.ts      # rỗng (Blog empty state)
+    articles.mjs     # ⭐ đọc bài viết từ Markdown lúc build
+    insights.ts      # danh sách bài cho menu, trang danh sách, sitemap
+content/blog/        # bài đã duyệt và đăng (chưa có bài nào thì chưa có thư mục)
 components/
   site/              # ⭐ toàn bộ giao diện: com/ và vn/ (mỗi bên: home, skin, shell, pages/), bird/, chrome, fx
   ui/                # shadcn, hiện chưa trang nào dùng
@@ -95,6 +98,16 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 - .com: cỡ chữ dùng class `s-h1 s-h2 s-h3 s-word s-pick` trong `site.css`. Đừng tự đặt `leading-none`.
 - Link sâu: `/services#<group.id>`, `/case-studies#<slug>`, `/contact?service=<group.id>` (nhận cả 6 id thật và tên cũ trong `alias`).
 - Các component cũ (about-page, solutions-page, contact-page, ui-kit/, tech/…) đã gỡ. Lấy lại: commit `ff78516`. **Đừng đưa lại** thẻ xám nhạt, lưới nền, chữ mono, "Interface demo".
+
+## ⭐ Trung tâm kiến thức — `/blog`, chỉ có ở .vn (dựng 24/12/2026)
+Menu ghi "Kiến thức". Danh sách: `BlogPage` trong `vn/pages/simple.tsx`. Một bài: `vn/pages/article.tsx` (trang để đọc nên không có chim).
+- **Bài nháp nằm NGOÀI repo**, ở `..\Bai-viet\` (repo này công khai). `npm run build:nhap` mới đọc thư mục đó, trang ghi rõ "Bản nháp, chưa đăng" và noindex.
+- **Đăng một bài (chỉ khi chủ website duyệt bài đó):** chép file sang `content/blog/`, **bỏ hết** từ `# PHẦN DUYỆT` trở xuống, thêm `publishedAt: "YYYY-MM-DD"` là ngày đăng thật, rồi `npm run build:vn` và deploy. Menu, danh sách, sitemap, dữ liệu cho Google tự có. Sửa bài sau này thì thêm `updatedAt`.
+- **Link tới bài chưa đăng:** viết `<!-- khi <slug>: câu có [link](/blog/<slug>). -->`, câu tự hiện khi bài đó lên.
+- Hình ngang không phải 8 / 5 thì khai `ratio: "rộng / cao"` để không bị cắt. Hình màn hình điện thoại thì `phone: true`.
+- Trang bài là `app/blog/[slug]/page.article.tsx`: `next.config.mjs` chỉ nhận đuôi này khi có bài, vì xuất tĩnh không chấp nhận `[slug]` rỗng.
+- Tác giả luôn là "Đội ngũ VietSolve". Giọng văn, quy tắc và bản đồ link: mục 4 trong `..\SPEC-SEO-GEO-vietsolve-vn.md`.
+- Mục lục sáng theo chỗ đang đọc: `useSection()` trong `legal.tsx`, dùng chung với trang pháp lý.
 
 ## ⭐ Màn vẽ logo — `components/site/drawn-logo.tsx` (chủ website chê giật, làm lại 23/12/2026)
 Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và cửa logo của .vn. Kiểu và nhịp: khối `.l-…` trong `site.css` (`--t` thời gian một lượt vẽ, `--go` chờ trước nét đầu, `--lag` màu theo sau nét).
@@ -195,6 +208,8 @@ npm run build
 - **Tên viết rời "Viet Solve":** khai ở `alternateName` trong Organization và WebSite (`app/layout.tsx`). Cả hai web cùng mô tả một công ty với web chính thức là .vn.
 - Tiêu đề trang chủ là tên + câu định vị: .vn "VietSolve — Agency Truyền thông & Công nghệ", .com "VietSolve — Media & Technology Agency".
 
+- **Google Search Console:** tài sản miền `vietsolve.vn` đã xác minh, sitemap đã gửi, 5 trang chính đã yêu cầu lập chỉ mục (24/12/2026). **Đừng xoá bản ghi TXT `google-site-verification`** trên Cloudflare, xoá là mất quyền. Đăng bài mới thì vào đó yêu cầu lập chỉ mục cho bài.
+
 ## Hạ tầng
 - **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên chiều 24/12/2026 (bằng wrangler), commit `ea74efa`: .vn `1caf3ca2` (bản liền trước để quay về: `8da86f07`), .com `094e2440` (bản liền trước: `a09f0c74`). `out-vn/`, `out-com/` trên máy đúng bằng web thật lúc đăng; sửa mã thì build lại trước khi đăng. `out-zip/` là bản cũ, đừng dùng.
 - **Mạng yếu hiện dữ liệu thô (`/services.txt`):** lỗi của Next 15.5 khi xuất tĩnh: tải hụt dữ liệu trang thì nó mở thẳng file `.txt`. Đã chặn hai lớp, **đừng bỏ**: `scripts/page-data-fallback.cjs` (sửa lúc build) và `_headers` do `scripts/site.mjs` ghi ra sau build (ai mở `.txt` thì được đưa về trang). Vì vậy phải build bằng `scripts/site.mjs`, không gọi `next build` trực tiếp, và zip phải có `_headers`.
@@ -238,6 +253,6 @@ npm run build
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
 | Ảnh dự án | `/public/images/work/` | ✅ Ảnh và clip của 5 dự án: Nam Hải, Chan Roast, MJade, 2Phong, Vokaya |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |
-| Bài viết thật | `insights.ts` | Blog ẩn khỏi nav + noindex |
+| Duyệt bài viết | `..\Bai-viet\` | 5 bài nháp. Bài 1, 2, 4 chờ khách và chủ website xem; bài 3, 5 còn chi tiết cần xác nhận |
 | Team thật | — | Chưa tạo (không dùng người giả) |
 | Endpoint form | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Đang fallback mailto |

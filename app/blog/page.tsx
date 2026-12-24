@@ -5,13 +5,12 @@ import { share } from "@/lib/share"
 import { canonical } from "@/lib/site-config"
 
 /**
- * The route stays live so existing inbound links don't 404, but it is noindexed
- * while there are no real articles. Both this and the nav item flip on
- * automatically once an article is published in lib/content/insights.ts.
+ * The knowledge centre of vietsolve.vn. The page is always there, so old links work, but Google and the
+ * menu only learn about it once there is an article: see lib/content/articles.mjs.
  */
-const title = "Blog & Insights"
+const title = "Trung tâm kiến thức"
 const description =
-  "Góc nhìn của VietSolve về thương hiệu, marketing, website và công nghệ dành cho doanh nghiệp Việt."
+  "Kinh nghiệm làm website, menu QR và video, viết từ những dự án VietSolve đã thực hiện: cách làm, lỗi đã gặp, thứ đã bỏ."
 
 export const metadata: Metadata = {
   title,

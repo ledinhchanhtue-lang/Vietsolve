@@ -612,3 +612,130 @@ html[data-doors="closed"] :is(.s-rise, .s-follow) {
     transition: none;
   }
 }
+
+/* Text of an article on vietsolve.vn: HTML made from Markdown, see lib/content/articles.mjs. */
+.a-text {
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+.a-text > * + * {
+  margin-top: 1.25rem;
+}
+.a-text :is(h2, h3) {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  scroll-margin-top: 7rem;
+}
+.a-text h2 {
+  margin-top: 4rem;
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  line-height: 1.16;
+  text-transform: uppercase;
+}
+.a-text > h2:first-of-type {
+  margin-top: 2.75rem;
+}
+.a-text h3 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.6rem, 2.1vw, 1.95rem);
+  line-height: 1.25;
+}
+.a-text h3 + * {
+  margin-top: 0.75rem;
+}
+.a-text strong {
+  font-weight: 700;
+}
+:is(.a-text, .a-lead) a {
+  font-weight: 600;
+  color: var(--red);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+.a-text a:hover {
+  text-decoration-thickness: 3px;
+}
+.a-text :is(ul, ol) {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1.5rem;
+}
+.a-text ul {
+  list-style: square;
+}
+.a-text ol {
+  list-style: decimal;
+}
+.a-text li {
+  padding-left: 0.35rem;
+}
+.a-text li::marker {
+  color: var(--red);
+  font-weight: 700;
+}
+.a-text blockquote {
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: #f1f2f4;
+}
+.a-text table {
+  width: 100%;
+  margin-block: 2rem;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.a-text :is(th, td) {
+  padding: 0.85rem 1.25rem 0.85rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+.a-text th {
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
+}
+.a-text td {
+  border-bottom: 1px solid rgb(21 22 26 / 0.2);
+}
+.a-text td:first-child {
+  font-weight: 600;
+}
+/* Phones: every row becomes a block, each value under the name of its column. */
+@media (max-width: 639px) {
+  .a-text thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .a-text :is(table, tbody, tr, td) {
+    display: block;
+  }
+  .a-text table {
+    border-top: 2px solid var(--ink);
+  }
+  .a-text tr {
+    padding-block: 1rem;
+    border-bottom: 1px solid rgb(21 22 26 / 0.2);
+  }
+  .a-text td {
+    padding: 0;
+    border: 0;
+  }
+  .a-text td + td {
+    margin-top: 0.6rem;
+  }
+  .a-text td:first-child {
+    font-size: 1.1875rem;
+  }
+  .a-text td + td::before {
+    content: attr(data-name);
+    display: block;
+    font-size: 0.9375rem;
+    color: var(--graphite);
+  }
+}

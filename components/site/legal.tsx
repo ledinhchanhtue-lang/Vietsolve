@@ -105,13 +105,11 @@ export function useLegal(kind: "privacy" | "terms") {
   return { ...content, title: content.title[lang], w }
 }
 
-/** The sections, with an index that follows the reader. */
-export function LegalBody({ blocks }: { blocks: ReturnType<typeof useLegal>["blocks"] }) {
-  const w = useWords().legal
-  /* The section being read is the last heading above the 35% line of the screen. */
+/** Id of the section being read: the last h2 above the 35% line of the screen. */
+export function useSection(root: string, key?: unknown) {
   const [now, setNow] = useState("")
   useEffect(() => {
-    const heads = [...document.querySelectorAll<HTMLElement>("#legal-body h2[id]")]
+    const heads = [...document.querySelectorAll<HTMLElement>(`${root} h2[id]`)]
     const read = () => {
       let id = heads[0]?.id ?? ""
       for (const h of heads) if (h.getBoundingClientRect().top <= innerHeight * 0.35) id = h.id
@@ -120,7 +118,14 @@ export function LegalBody({ blocks }: { blocks: ReturnType<typeof useLegal>["blo
     read()
     addEventListener("scroll", read, { passive: true })
     return () => removeEventListener("scroll", read)
-  }, [blocks.length])
+  }, [root, key])
+  return now
+}
+
+/** The sections, with an index that follows the reader. */
+export function LegalBody({ blocks }: { blocks: ReturnType<typeof useLegal>["blocks"] }) {
+  const w = useWords().legal
+  const now = useSection("#legal-body", blocks.length)
 
   const list = (
     <ul>

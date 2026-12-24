@@ -1,44 +1,16 @@
 /**
- * Insights (articles).
+ * Insights (articles) as the menu, the list and the sitemap see them.
  *
- * INTENTIONALLY EMPTY.
+ * The articles themselves are Markdown files: see lib/content/articles.mjs for where they live, what
+ * the build checks and how they link to each other. next.config.mjs hands the list over at build time.
+ * With no article, the menu item, the sitemap entry and the article pages do not exist.
  *
- * The previous site shipped nine fabricated articles with invented Vietnamese
- * author names, invented publication dates, and a fabricated executive byline
- * ("Nguyễn Văn An — CEO VietSolve"). Every card also linked to /blog/{slug},
- * which had no route — nine guaranteed 404s.
- *
- * All of it is removed. Until real articles exist, the Insights section renders
- * an honest empty state instead of filler.
- *
- * TO PUBLISH AN ARTICLE:
- *  1. Add an entry below with a REAL author and a REAL date.
- *  2. Create the body content.
- *  3. Set `published: true`.
- *  The listing, the homepage teaser and the sitemap all pick it up automatically.
+ * Only vietsolve.vn has them (owner, 24/12/2026). Never a made-up author, date or filler post: the
+ * site before this one shipped nine of those.
  */
+export type { Insight } from "./articles.mjs"
+import type { Insight } from "./articles.mjs"
 
-/** Bilingual string pair. */
-export type Bilingual<T = string> = { vi: T; en: T }
+export const insights: Insight[] = JSON.parse(process.env.NEXT_PUBLIC_ARTICLES || "[]")
 
-export type InsightCategory = "ai-systems" | "growth" | "creative-technology" | "founders-view"
-
-export type Insight = {
-  slug: string
-  title: Bilingual
-  excerpt: Bilingual
-  category: InsightCategory
-  /** Real person. Never invent a byline. */
-  author: string
-  /** ISO date. Never backdate. */
-  publishedAt: string
-  readingMinutes: number
-  image: string | null
-  published: boolean
-}
-
-export const insights: Insight[] = []
-
-export const publishedInsights = insights.filter((i) => i.published)
-
-export const hasInsights = publishedInsights.length > 0
+export const hasInsights = insights.length > 0

@@ -43,7 +43,8 @@ const wall = {
       next: ["Gửi xong,", "rồi sao?"],
     },
     missing: { h1: "Trang này bay mất rồi", top: "Trang này đã", big: ["Bay", "mất"] },
-    blog: { h1: "Góc nhìn VietSolve", top: "Kiến thức &", big: ["Góc", "nhìn"] },
+    // U+2002, a wide space: the head of the bird stands between the two words.
+    blog: { h1: "Trung tâm kiến thức VietSolve", top: "Trung\u2002tâm", big: ["Kiến", "thức"] },
   },
   en: {
     services: {
@@ -93,7 +94,7 @@ const widths: Record<string, number> = {
   "NHỮNG DỰ ÁN": 5.07, ĐÃ: 1.01, LÀM: 1.65, "SELECTED PROJECTS": 7.34, REAL: 1.75, WORK: 2.26,
   "BẠN ĐANG CÓ": 5, BÀI: 1.17, "TOÁN?": 2.42, "GOT A PROBLEM?": 6.22, TELL: 1.58, US: 0.97,
   "TRANG NÀY ĐÃ": 5.28, BAY: 1.32, MẤT: 1.68, "THIS PAGE JUST": 5.65, FLEW: 2.02, OFF: 1.31,
-  "KIẾN THỨC &": 4.59, VIETSOLVE: 3.74, GÓC: 1.47, NHÌN: 1.88, OUR: 1.46, VIEW: 1.94, CHIM: 2, LẠC: 1.34, BIRD: 1.66,
+  "TRUNG\u2002TÂM": 4.56, KIẾN: 1.71, THỨC: 1.88, VIETSOLVE: 3.74, OUR: 1.46, VIEW: 1.94, CHIM: 2, LẠC: 1.34, BIRD: 1.66,
   MJADE: 2.62, "NAM HẢI FURNITURE": 7.42, "CHAN ROAST": 4.56, "2PHONG": 3, VOKAYA: 2.74,
   "BRANDING & STRATEGY": 8.34, "MARKETING & GROWTH": 8.52, "MEDIA & CREATIVE": 6.75,
   "WEBSITE & DIGITAL PRODUCTS": 10.87, "AI AGENT": 3.25, "AI AGENTS": 3.72, "DATA, SEO & ANALYTICS": 8.47,

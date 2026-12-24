@@ -1,4 +1,4 @@
-// Serves both finished builds: .com on 3001, .vn on 3002. Run the builds first.
+// Serves the finished builds: .com on 3001, .vn on 3002, .vn with unapproved articles on 3003.
 import { createServer } from "node:http"
 import { createReadStream, existsSync, statSync } from "node:fs"
 import path from "node:path"
@@ -14,6 +14,7 @@ const TYPES = {
   ".png": "image/png",
   ".webp": "image/webp",
   ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
 }
@@ -22,6 +23,7 @@ const isFile = (f) => existsSync(f) && statSync(f).isFile()
 for (const [site, port] of [
   ["com", 3001],
   ["vn", 3002],
+  ["nhap", 3003],
 ]) {
   const root = path.resolve(`out-${site}`)
   createServer((req, res) => {
@@ -46,5 +48,5 @@ for (const [site, port] of [
       "cache-control": url.startsWith("/_next/static/") ? "max-age=31536000, immutable" : "no-cache",
     })
     createReadStream(file).pipe(res)
-  }).listen(port, "127.0.0.1", () => console.log(`vietsolve.${site} → http://localhost:${port}`))
+  }).listen(port, "127.0.0.1", () => console.log(`out-${site} → http://localhost:${port}`))
 }

@@ -1,8 +1,5 @@
 "use client"
 
-import Link from "next/link"
-import { publishedInsights } from "@/lib/content/insights"
-import { useLanguage } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import type { Cue } from "../../bird/stage"
 import { ArrowButton } from "../../fx"
@@ -49,36 +46,13 @@ export function MissingPage() {
   )
 }
 
-/** Shows articles as soon as real ones exist in lib/content/insights.ts. Never placeholder posts. */
+/** The knowledge centre lives on vietsolve.vn only. Not in the menu, not on Google; kept so old links work. */
 export function BlogPage() {
-  const { lang } = useLanguage()
   const w = useWords().blog
   return (
     <Page>
       <PageBird cues={away} />
       <Opening lines={w.title} lead={w.lead} href="/case-studies" action={w.work} />
-      {publishedInsights.length > 0 && (
-        <section data-tone="light" className="relative z-20 bg-white py-24 text-[var(--ink)] lg:py-36">
-          <ul className="m-wrap">
-            {publishedInsights.map((p) => (
-              <li key={p.slug} className="border-t border-black/15 last:border-b">
-                <Link href={`/blog/${p.slug}`} className="group grid gap-3 py-9 lg:grid-cols-[7fr_5fr] lg:gap-16">
-                  <h2 className="site-display s-h3 group-hover:text-[var(--red)]">{p.title[lang]}</h2>
-                  <div>
-                    <p className="text-lg leading-relaxed text-[var(--graphite)]">{p.excerpt[lang]}</p>
-                    <p className="mt-3 text-base">
-                      {p.author},{" "}
-                      <time dateTime={p.publishedAt}>
-                        {new Date(p.publishedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB")}
-                      </time>
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </Page>
   )
 }
