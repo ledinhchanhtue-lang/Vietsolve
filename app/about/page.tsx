@@ -5,7 +5,7 @@ import { canonical, siteConfig } from "@/lib/site-config"
 
 const title = `Về ${siteConfig.name} — ${siteConfig.positioning.vi}`
 const description =
-  "VietSolve là agency truyền thông và công nghệ giúp doanh nghiệp Việt xây dựng thương hiệu, sản phẩm số và hệ thống tăng trưởng."
+  "VietSolve là agency truyền thông và công nghệ tại TP.HCM: chiến lược và sáng tạo cho thương hiệu, phần mềm cho doanh nghiệp, xây dựng quy trình làm việc."
 
 export const metadata: Metadata = {
   title: { absolute: title },

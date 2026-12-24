@@ -4,6 +4,7 @@
 **VietSolve — Agency Truyền thông & Công nghệ** (chủ website chốt 24/12/2026; tiếng Anh: Media & Technology Agency). Không phải công ty AI thuần túy.
 **Giá trị cốt lõi: Sáng tạo · Đổi mới · Trí tuệ** (Creative · Innovative · Intelligent). Đây là giá trị, **không phải** câu định vị: đừng viết lại "Agency Sáng tạo & Công nghệ" hay "Agency Thương hiệu".
 Câu định vị chỉ khai một chỗ: `siteConfig.positioning` trong `lib/site-config.ts`, tiêu đề trang tự lấy từ đó. Đổi câu này thì phải vẽ lại chữ trong 10 ảnh `public/share/`.
+**Ba thế mạnh (chủ website, 24/12/2026):** chiến lược và sáng tạo · hệ thống phần mềm tối ưu cho doanh nghiệp · xây dựng quy trình làm việc. Trang Về chúng tôi viết theo ba ý này, **giọng vừa phải, không nổ**: nói việc mình làm, tránh "hành trình", "bền vững", "nhân hiệu quả".
 Kết hợp: Branding · Strategy · Marketing · Growth · Media · Creative · Website · Digital Products · AI Agent.
 AI Agent là năng lực nổi bật mới, **không lấn át** Branding/Marketing/Media.
 ⚠️ **Không nhắc "Automation" hay "tự động hóa" ở bất kỳ đâu trên web** (chủ website, 23/12/2026): chỉ nói AI Agent. Kiểm tra: `grep -rniE "automat|tự động" out-vn/*.html out-com/*.html`.

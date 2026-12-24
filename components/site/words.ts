@@ -86,14 +86,14 @@ const vi = {
   },
   about: {
     title: ["Đội ngũ đứng sau", "cỗ máy."],
-    lead: "VietSolve là agency truyền thông và công nghệ, đồng hành cùng doanh nghiệp Việt Nam trong hành trình xây dựng thương hiệu và tăng trưởng bền vững.",
+    lead: "VietSolve là agency truyền thông và công nghệ. Chúng tôi làm chiến lược và sáng tạo cho thương hiệu, xây hệ thống phần mềm theo cách doanh nghiệp vận hành, và cùng bạn sắp xếp quy trình làm việc cho gọn, dễ theo.",
     team: "Hình minh họa: ê-kíp làm việc quanh bàn dựng phim, áo in logo VietSolve",
-    statement: "Chiến lược, sáng tạo và công nghệ ngồi chung một bàn, | cùng giải một bài toán.",
+    statement: "Chiến lược, sáng tạo, phần mềm và quy trình, | do cùng một đội làm.",
     valuesTitle: ["Ba giá trị", "cốt lõi."],
     values: [
-      { name: "Sáng tạo", line: "Biến chiến lược thành thương hiệu, nội dung và trải nghiệm được thiết kế kỹ." },
-      { name: "Đổi mới", line: "Nhân hiệu quả lên bằng website, dữ liệu và AI Agent." },
-      { name: "Trí tuệ", line: "Mọi việc bắt đầu từ bài toán kinh doanh. Dữ liệu và tư duy chiến lược giúp xác định đúng việc cần làm." },
+      { name: "Sáng tạo", line: "Chiến lược đi trước, sáng tạo theo sau. Nhận diện, nội dung và hình ảnh đều bám theo một định hướng đã thống nhất với bạn." },
+      { name: "Đổi mới", line: "Website, phần mềm quản lý và AI Agent được làm theo cách doanh nghiệp đang vận hành, để đội ngũ dùng được trong việc hằng ngày." },
+      { name: "Trí tuệ", line: "Quy trình được viết ra rõ ràng: việc nào, ai làm, khi nào xong. Người mới dễ nắm, người cũ dễ bàn giao." },
     ],
     birdTitle: "Chim Lạc",
     birdLead:
@@ -103,10 +103,10 @@ const vi = {
     rolesLead:
       "Đội ngũ nòng cốt của VietSolve dẫn dắt, chuyên gia phù hợp được ghép vào theo từng loại dự án.",
     roles: [
-      { name: "Trưởng dự án", line: "Giữ brief, phạm vi, tiến độ và chất lượng của toàn dự án." },
+      { name: "Trưởng dự án", line: "Giữ phạm vi, tiến độ, chất lượng và quy trình làm việc của toàn dự án." },
       { name: "Chiến lược", line: "Định vị, insight khách hàng và hướng triển khai." },
       { name: "Sáng tạo", line: "Concept, nhận diện, nội dung và thiết kế." },
-      { name: "Công nghệ", line: "Website, AI Agent và tích hợp dữ liệu." },
+      { name: "Công nghệ", line: "Website, phần mềm quản lý, AI Agent và tích hợp dữ liệu." },
       { name: "Chuyên gia", line: "Tham gia theo từng loại dự án, đúng lúc cần." },
     ],
   },
@@ -234,14 +234,14 @@ const en: typeof vi = {
   },
   about: {
     title: ["The team behind", "the machine."],
-    lead: "VietSolve is a media and technology agency that helps Vietnamese businesses build their brands and grow sustainably.",
+    lead: "VietSolve is a media and technology agency. We handle strategy and creative work for brands, build software around the way a business runs, and help teams set up clear, easy-to-follow processes.",
     team: "Illustration: a crew at the editing desk, wearing VietSolve shirts",
-    statement: "Strategy, creativity and technology sit at one table, | solving one problem together.",
+    statement: "Strategy, creative work, software and process, | handled by one team.",
     valuesTitle: ["Three", "core values."],
     values: [
-      { name: "Creativity", line: "Strategy becomes a brand, content and experiences designed with care." },
-      { name: "Innovation", line: "Websites, data and AI agents multiply the effect." },
-      { name: "Intelligence", line: "Everything starts from the business problem. Data and strategic thinking point to the right work." },
+      { name: "Creativity", line: "Strategy comes first, creative work follows. Identity, content and images all keep to a direction agreed with you." },
+      { name: "Innovation", line: "Websites, management software and AI agents are built around the way your business runs, so the team can use them every day." },
+      { name: "Intelligence", line: "Processes are written down clearly: what to do, who does it, and when it is done. Easy to learn, easy to hand over." },
     ],
     birdTitle: "The Lạc bird",
     birdLead:
@@ -250,10 +250,10 @@ const en: typeof vi = {
     rolesTitle: ["One project,", "who is on it?"],
     rolesLead: "VietSolve's core team leads. The right specialists join for each type of project.",
     roles: [
-      { name: "Project lead", line: "Owns the brief, scope, schedule and quality of the whole project." },
+      { name: "Project lead", line: "Owns the scope, schedule, quality and working process of the whole project." },
       { name: "Strategy", line: "Positioning, customer insight and direction." },
       { name: "Creative", line: "Concept, identity, content and design." },
-      { name: "Technology", line: "Websites, AI agents and data integration." },
+      { name: "Technology", line: "Websites, management software, AI agents and data integration." },
       { name: "Specialists", line: "Join by type of project, exactly when needed." },
     ],
   },
