@@ -27,10 +27,14 @@ const verified = <T,>(value: T): VerifiableField<T> => ({ value, verified: true 
 
 export const siteConfig = {
   name: "VietSolve",
+  /** How people often type the name. Told to Google in schema.org, see app/layout.tsx. */
+  alternateName: "Viet Solve",
   legalName: "VietSolve",
   /** Follows the site being built: see lib/site-variant.ts. Email stays on .vn. */
   domain: `vietsolve.${SITE}`,
   url: `https://vietsolve.${SITE}`,
+  /** The main website (owner, 24/12/2026). Both sites name it as the original of every page. */
+  mainUrl: "https://vietsolve.vn",
   locale: "vi_VN",
 
   /** One-line positioning used in metadata, footer and schema.org */
@@ -97,6 +101,13 @@ export const siteConfig = {
     verificationUrl: string
   }>,
 } as const
+
+/**
+ * Canonical address of a page, always on vietsolve.vn. The two sites share most of their text,
+ * so without this Google has to guess which one to show. Side effect: vietsolve.com will hardly
+ * rank by itself. Point it back to its own address once it has its own English text.
+ */
+export const canonical = (path: string) => ({ canonical: new URL(path, siteConfig.mainUrl).href })
 
 /** Helper: read a verified field, or null when unverified. */
 export function readVerified<T>(field: VerifiableField<T>): T | null {

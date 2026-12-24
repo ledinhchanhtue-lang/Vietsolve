@@ -1,5 +1,6 @@
 import LegalPage from "@site/pages/legal"
 import { share } from "@/lib/share"
+import { canonical } from "@/lib/site-config"
 
 const title = "Điều khoản sử dụng"
 const description =
@@ -8,7 +9,7 @@ const description =
 export const metadata = {
   title,
   description,
-  alternates: { canonical: "/terms" },
+  alternates: canonical("/terms"),
   ...share("/terms", title, description),
 }
 

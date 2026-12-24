@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import AboutPage from "@site/pages/about"
 import { share } from "@/lib/share"
+import { canonical } from "@/lib/site-config"
 
 const title = "Về VietSolve — Agency Sáng tạo & Công nghệ"
 const description =
@@ -9,7 +10,7 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/about" },
+  alternates: canonical("/about"),
   ...share("/about", title, description, "about"),
 }
 

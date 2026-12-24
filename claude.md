@@ -185,7 +185,11 @@ npm run build
 - `public/images/logo-vietsolve-official.png` — logo trên nền trắng vuông, cho schema.org (Google).
 
 ## SEO
-Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative, Technology & Growth Agency". Organization schema (chỉ dữ liệu verified). sitemap/robots có `dynamic="force-static"`. 1 H1/trang.
+**Web chính là vietsolve.vn (chủ website chốt 24/12/2026).** Metadata riêng từng trang. 1 H1/trang. sitemap/robots có `dynamic="force-static"`.
+- **Canonical luôn trỏ về .vn ở cả hai web**: dùng `canonical("/đường-dẫn")` trong `lib/site-config.ts`, đừng viết tay. Hệ quả: .com gần như không tự lên Google. Khi .com có bản tiếng Anh riêng thì trỏ lại về chính nó. `og:url` vẫn theo từng web, để link chia sẻ hiện đúng ảnh bìa của web đó.
+- **sitemap:** .vn chỉ liệt kê trang cho Google lập chỉ mục, `/blog` tự thêm vào khi có bài. .com để trống và robots.txt của .com không nhắc tới sitemap.
+- **Tên viết rời "Viet Solve":** khai ở `alternateName` trong Organization và WebSite (`app/layout.tsx`). Cả hai web cùng mô tả một công ty với web chính thức là .vn.
+- Tiêu đề trang chủ: .vn "VietSolve: Agency Thương hiệu, Marketing, Website tại TP.HCM"; .com giữ "VietSolve — Creative, Technology & Growth Agency".
 
 ## Hạ tầng
 - **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên ngày 24/12/2026 (tải zip qua dash), commit `9d589fb`: .vn `8da86f07` (bản liền trước để quay về: `e349da98`), .com `a09f0c74` (bản liền trước: `83df6008`). Build ở thư mục riêng, nên `out-vn/`, `out-com/` và `out-zip/` trên máy **cũ hơn web thật**: luôn build lại trước khi đăng.
@@ -217,7 +221,7 @@ Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative
 ## 🔧 NỢ KỸ THUẬT — việc còn lại
 1. **`next.config.mjs` vẫn bật `ignoreBuildErrors: true` + `ignoreDuringBuilds: true`.** Chính nó đã che 2 lỗi type thật (`variant="slim"` ở hero, union type i18n). Giờ tsc đã sạch → **nên tắt** để build tự bắt lỗi. Chờ chủ website quyết vì đổi hành vi build.
 2. **Form vẫn fallback mailto** tới khi có endpoint.
-3. **Hai website vẫn dùng chung phần lớn câu chữ** ở trang trong (bố cục đã khác). Google có thể coi là trùng lặp và chỉ xếp hạng một bên.
+3. **Hai website vẫn dùng chung phần lớn câu chữ** ở trang trong (bố cục đã khác). Từ 24/12/2026 mã khai .vn là bản chính (xem mục SEO). Muốn .com cũng lên Google thì phải viết nội dung tiếng Anh riêng.
 
 ---
 

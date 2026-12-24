@@ -32,13 +32,14 @@ export const metadata: Metadata = {
      (chim Lạc trắng trên nền đỏ, lấy từ VietSolve-Brandkit/03-Favicon). Bộ icon "V2" của template v0 đã xóa. */
 }
 
-/** Organization schema — only verified facts. */
-const organizationSchema = {
-  "@context": "https://schema.org",
+/** One company, one official website: both sites describe vietsolve.vn. Only verified facts. */
+const organization = {
   "@type": "Organization",
+  "@id": `${siteConfig.mainUrl}/#organization`,
   name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/images/logo-vietsolve-official.png`,
+  alternateName: siteConfig.alternateName,
+  url: siteConfig.mainUrl,
+  logo: `${siteConfig.mainUrl}/images/logo-vietsolve-official.png`,
   ...(siteConfig.contact.address.verified && siteConfig.contact.address.value
     ? {
         address: {
@@ -61,6 +62,23 @@ const organizationSchema = {
     : {}),
 }
 
+/** Google reads the site name in search results from WebSite. */
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.mainUrl}/#website`,
+      name: siteConfig.name,
+      alternateName: siteConfig.alternateName,
+      url: `${siteConfig.mainUrl}/`,
+      inLanguage: "vi",
+      publisher: { "@id": organization["@id"] },
+    },
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -71,7 +89,7 @@ export default function RootLayout({
       <body className={`${fonts} site-${SITE} bg-white text-gray-900 antialiased`}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
         <LanguageProvider>
           <Shell>{children}</Shell>
