@@ -84,7 +84,7 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 | Mở đầu | Tiêu đề trái, chim bên phải | `Poster`: một dòng **sau** chim, hai chữ lớn **trước** chim, thân chim lọt khe giữa. Như trang chủ |
 | Dịch vụ | Chim tháo rời, dây nối tới 6 dịch vụ | 6 tấm xếp chồng (`Sheet`), 5 bài toán là 5 hàng chữ lớn bấm mở |
 | Giới thiệu | Ảnh mở rộng, nét vẽ Chim Lạc | 3 tấm giá trị, cảnh "CHIM LẠC", dải ảnh trôi ngang theo cuộn |
-| Dự án | Cửa sổ trình duyệt bo góc | Mỗi khách một tấm, tên rộng bằng màn hình, ảnh web khung viền vuông, **ảnh điện thoại khung dáng máy thật** |
+| Dự án | Cửa sổ trình duyệt bo góc | Mỗi khách một tấm, tên rộng bằng màn hình, **web nằm trong laptop, điện thoại đứng phía trước** |
 | Liên hệ | Chim ráp lại theo brief | Tấm trắng trượt lên, số 1 2 3 cỡ lớn, email rộng bằng màn hình |
 
 - **Chuyển trang ở .vn = cánh cửa logo** (`vn/shell.tsx`): bấm link → hai cánh trắng khép, logo tự vẽ, mở ra trang mới, chim ráp lại. Đổi trang chỉ khi logo vẽ xong (`drawn()`), cửa chờ chim sẵn sàng (`[data-bird-wait]`), tối đa 6 giây. Nút lùi của trình duyệt và chế độ giảm chuyển động thì không có cửa. Màn vẽ logo đầy đủ ở trang chủ .vn chạy **mỗi lần mở trực tiếp**; đi từ trang khác về thì cửa thay cho màn này. .com vẽ một lần mỗi lượt ghé (`html[data-seen]`).
@@ -114,7 +114,7 @@ Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và 
 | 2Phong | Website, quy chuẩn nhận diện | https://2phong-web-ban-3.vercel.app/gioi-thieu.html (chủ website chỉ định) |
 | Vokaya | Website | `D:\Công việc\Vokaya\vokaya-website`, `next start -p 3012` |
 
-- **Ảnh điện thoại luôn nằm trong khung dáng máy thật** (thân đen, bo góc), ở cả hai web. Chủ website chê khung vuông là xấu (24/12/2026). Trên .vn thân máy có viền kim loại mảnh (`rim`) để còn thấy trên tấm đen và đỏ.
+- **Khung ảnh dự án trên .vn đã chốt (chủ website, 24/12/2026):** ảnh web nằm trong **laptop**, ảnh điện thoại nằm trong **khung dáng máy thật**, cả hai thân đen, viền kim loại mảnh (`rim`) để còn thấy trên tấm đen và đỏ. Ô ảnh nhỏ bên dưới bo góc nhẹ, viền mảnh. **Đừng quay lại khung vuông viền dày** (chủ website chê xấu), cũng đừng dùng cửa sổ trình duyệt ba chấm: đó là kiểu của .com.
 - **Bố cục trang này đã chốt**, đừng đổi khi làm việc khác.
 - Mỗi web: `page.webp` (ảnh dài, rộng 1280), `phone.webp` (560), `1–6.webp` (mỗi ảnh một chức năng, 1000 × 625). Đổi ảnh dài thì sửa `w`, `h` trong `projects.ts`.
 - Clip `.mp4` không tiếng, lặp liền mạch, có ảnh tĩnh `.webp` cùng tên. Cả bản build phải dưới 10 MB khi nén (giới hạn tải lên).

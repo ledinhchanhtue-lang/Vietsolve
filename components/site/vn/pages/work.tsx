@@ -129,7 +129,7 @@ function Client({ p, i, last }: { p: Project; i: number; last: boolean }) {
             )}
           </div>
         </div>
-        <Window p={p} light={light} />
+        <Window p={p} />
       </div>
 
       <ul className="v-edge mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-x-8">
@@ -143,11 +143,11 @@ function Client({ p, i, last }: { p: Project; i: number; last: boolean }) {
   )
 }
 
-/** The metal rim of a phone: keeps its dark body visible on the charcoal and red sheets. */
+/** The metal rim of the laptop and the phone: keeps their dark bodies visible on the charcoal and red sheets. */
 const rim = "ring-1 ring-[#9a9da5]"
 
-/** The website itself, in a plain hard frame, and on a phone with a real phone's shape. A tall page moves through it with the scroll. */
-function Window({ p, light }: { p: Project; light: boolean }) {
+/** The website itself on a laptop, with a phone standing in front (owner's choice, 24/12/2026). A tall page moves through it with the scroll. */
+function Window({ p }: { p: Project }) {
   const w = useWords().work
   const { site } = p
   const calm = useCalm()
@@ -156,24 +156,37 @@ function Window({ p, light }: { p: Project; light: boolean }) {
   const frame = 0.54 // height of the window, in widths
   const y = useTransform(scrollYProgress, [0, 1], ["0%", `${-Math.max(0, 1 - (frame * site.w) / site.h) * 100}%`])
   const lift = useTransform(scrollYProgress, [0, 1], [46, -46])
-  const edge = light ? "border-[var(--ink)]" : "border-white"
   return (
     <div ref={ref} className="relative max-lg:order-1">
-      <div className={cn("overflow-hidden border-[3px] bg-[#e9ebee] lg:border-[5px]", edge)} style={{ aspectRatio: `1 / ${frame}` }}>
-        {site.clip ? (
-          <Clip src={site.clip} still={site.page} label={`${w.website} ${p.name}`} />
-        ) : (
-          <motion.img
-            src={site.page}
-            alt={`${w.website} ${p.name}`}
-            width={site.w}
-            height={site.h}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full"
-            style={{ y: calm ? 0 : y }}
-          />
+      <div
+        className={cn(
+          "rounded-t-[clamp(9px,1.4vw,20px)] bg-[#15161a] p-[clamp(4px,.8vw,11px)] pb-[clamp(5px,1vw,14px)]",
+          rim,
         )}
+      >
+        <div className="overflow-hidden rounded-[clamp(4px,.6vw,9px)] bg-[#e9ebee]" style={{ aspectRatio: `1 / ${frame}` }}>
+          {site.clip ? (
+            <Clip src={site.clip} still={site.page} label={`${w.website} ${p.name}`} />
+          ) : (
+            <motion.img
+              src={site.page}
+              alt={`${w.website} ${p.name}`}
+              width={site.w}
+              height={site.h}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+              style={{ y: calm ? 0 : y }}
+            />
+          )}
+        </div>
+      </div>
+      {/* The foot of the laptop, a little wider than its screen. */}
+      <div
+        aria-hidden="true"
+        className="relative mx-[-2.4%] h-[clamp(6px,1.05vw,15px)] rounded-b-[clamp(6px,1.1vw,16px)] rounded-t-[2px] bg-[linear-gradient(#d9dbe0,#a6a9b0_55%,#7f828a)]"
+      >
+        <span className="absolute inset-x-[43%] top-0 h-[42%] rounded-b-[8px] bg-[#8d9097]" />
       </div>
       <motion.div
         className={cn("absolute -bottom-5 right-3 w-[22%] max-w-[210px] bg-[#15161a] p-[3px] lg:-bottom-8 lg:right-8 lg:p-[6px]", rim)}
@@ -198,7 +211,6 @@ function Window({ p, light }: { p: Project; light: boolean }) {
 /** One function of the product. Vertical pictures stand on a plain ground. */
 function Plate({ s, light }: { s: Screen; light: boolean }) {
   const { lang } = useLanguage()
-  const edge = light ? "border-[var(--ink)]" : "border-white"
   const pic = s.clip ? (
     <Clip src={s.clip} still={s.src} />
   ) : (
@@ -208,7 +220,10 @@ function Plate({ s, light }: { s: Screen; light: boolean }) {
   return (
     <figure>
       <div
-        className={cn("aspect-[8/5] overflow-hidden border-2", edge, s.phone && "flex items-end justify-center")}
+        className={cn(
+          "aspect-[8/5] overflow-hidden rounded-[clamp(10px,1.05vw,14px)] ring-1 ring-[rgba(128,130,138,.45)]",
+          s.phone && "flex items-end justify-center",
+        )}
         style={s.phone ? { background: light ? "#e9ebee" : "rgba(255,255,255,.16)" } : undefined}
       >
         {s.phone ? (
