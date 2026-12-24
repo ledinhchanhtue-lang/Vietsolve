@@ -130,7 +130,7 @@ function TeamPhoto({ alt }: { alt: string }) {
     <div ref={ref} id="doi-ngu" data-tone="dark" className="relative z-20 bg-[var(--red)]">
       <div className="h-[68vw] max-h-screen min-h-[320px] overflow-hidden rounded-t-[28px] lg:h-[62vw]">
         <motion.img
-          src="/images/company/team-hero.webp"
+          src="/images/company/team-work.webp"
           alt={alt}
           decoding="async"
           className="h-full w-full object-cover"

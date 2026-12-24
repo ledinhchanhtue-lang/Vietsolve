@@ -1,43 +1,40 @@
 /**
- * Real VietSolve company photography — team and production shoots supplied by
- * the owner. These are genuine brand assets (the team in branded shirts, real
- * gear on real shoots), used to show VietSolve's own people and production
- * capability.
+ * Pictures of VietSolve at work.
  *
- * NOT to be captioned as a specific client's result. They depict how VietSolve
- * works, not an outcome claim. Every alt text is descriptive and honest.
+ * All but prod-cooking.webp are ILLUSTRATIONS made with ChatGPT for the owner (24/12/2026), with the
+ * new logo on the shirts. The people in them do not exist: seen from behind, never named, never
+ * described as our staff, and every alt text starts with "Hình minh họa". Never caption one as a
+ * client's result. Originals: ..\Hinh-moi-2026-12\ next to this repo.
  *
- * Dimensions are the encoded WebP sizes (public/images/company), set on
- * next/image to avoid layout shift.
+ * Sizes are those of the WebP files in public/images/company.
  */
 
 export type CompanyPhoto = {
   src: string
   w: number
   h: number
-  /** Descriptive alt — what the photo actually shows. */
+  /** What the picture shows. */
   alt: string
   altEn: string
-  /** Short on-image caption. */
   caption: string
 }
 
-/** Production / on-set shoots — the Media & Creative evidence. */
+/** On set: the strip on the About page. */
 export const productionPhotos: CompanyPhoto[] = [
   {
-    src: "/images/company/prod-podcast2.webp",
-    w: 832,
-    h: 1248,
-    alt: "Ê-kíp VietSolve quay một buổi podcast trong studio",
-    altEn: "VietSolve crew recording a podcast in the studio",
-    caption: "Podcast studio",
+    src: "/images/company/set-podcast.webp",
+    w: 1024,
+    h: 1536,
+    alt: "Hình minh họa: quay podcast trong phòng thu",
+    altEn: "Illustration: recording a podcast in the studio",
+    caption: "Podcast",
   },
   {
-    src: "/images/company/prod-tvc.webp",
-    w: 1024,
-    h: 1024,
-    alt: "Ê-kíp VietSolve quay TVC ngoài trời với máy quay và ánh sáng",
-    altEn: "VietSolve crew filming a TV spot outdoors with camera and lights",
+    src: "/images/company/set-tvc.webp",
+    w: 1254,
+    h: 1254,
+    alt: "Hình minh họa: ê-kíp quay TVC ngoài trời với máy quay và micro cần",
+    altEn: "Illustration: a crew filming a TV spot outdoors with camera and boom",
     caption: "TVC ngoài trời",
   },
   {
@@ -49,80 +46,43 @@ export const productionPhotos: CompanyPhoto[] = [
     caption: "Sản xuất nội dung",
   },
   {
-    src: "/images/company/prod-news.webp",
-    w: 1200,
-    h: 800,
-    alt: "Ê-kíp VietSolve ghi hình chương trình trong phòng thu",
-    altEn: "VietSolve crew recording a programme in the studio",
-    caption: "Ghi hình studio",
+    src: "/images/company/set-interview.webp",
+    w: 1536,
+    h: 1024,
+    alt: "Hình minh họa: quay phỏng vấn trong phòng thu",
+    altEn: "Illustration: filming an interview in the studio",
+    caption: "Phỏng vấn",
   },
   {
-    src: "/images/company/prod-product-food.webp",
-    w: 1100,
-    h: 734,
-    alt: "Nhiếp ảnh gia VietSolve chụp sản phẩm ẩm thực với đèn studio",
-    altEn: "VietSolve photographer shooting food under studio lights",
+    src: "/images/company/set-food.webp",
+    w: 1536,
+    h: 1024,
+    alt: "Hình minh họa: chụp món ăn với đèn studio",
+    altEn: "Illustration: photographing food under studio lights",
+    caption: "Chụp món ăn",
+  },
+  {
+    src: "/images/company/set-bag.webp",
+    w: 1254,
+    h: 1254,
+    alt: "Hình minh họa: chụp túi xách trên phông trắng",
+    altEn: "Illustration: photographing a handbag on a white backdrop",
     caption: "Chụp sản phẩm",
   },
   {
-    src: "/images/company/prod-product-bag.webp",
-    w: 1000,
-    h: 1000,
-    alt: "Buổi chụp sản phẩm túi xách trong studio ánh sáng của VietSolve",
-    altEn: "Handbag product shoot in the VietSolve studio",
-    caption: "Chụp sản phẩm",
-  },
-  {
-    src: "/images/company/bts-studio.webp",
-    w: 832,
-    h: 1248,
-    alt: "Hậu trường quay dựng của VietSolve với ánh sáng studio",
-    altEn: "Behind the scenes of a VietSolve studio shoot",
+    src: "/images/company/set-studio.webp",
+    w: 1024,
+    h: 1536,
+    alt: "Hình minh họa: hậu trường một buổi quay trong studio",
+    altEn: "Illustration: behind the scenes of a studio shoot",
     caption: "Hậu trường",
   },
   {
-    src: "/images/company/prod-office-live.webp",
-    w: 1000,
-    h: 1000,
-    alt: "Ê-kíp VietSolve ghi hình livestream tại văn phòng",
-    altEn: "VietSolve crew filming a livestream at the office",
+    src: "/images/company/set-live.webp",
+    w: 1254,
+    h: 1254,
+    alt: "Hình minh họa: chuẩn bị livestream tại văn phòng",
+    altEn: "Illustration: setting up a livestream at the office",
     caption: "Livestream",
-  },
-]
-
-/** Team / workspace — credibility imagery for the About page. */
-export const teamHero: CompanyPhoto = {
-  src: "/images/company/team-hero.webp",
-  w: 1024,
-  h: 1024,
-  alt: "Toàn thể đội ngũ VietSolve tại văn phòng",
-  altEn: "The whole VietSolve team at the office",
-  caption: "Đội ngũ VietSolve",
-}
-
-export const teamPhotos: CompanyPhoto[] = [
-  {
-    src: "/images/company/team-editor-company.webp",
-    w: 1024,
-    h: 1024,
-    alt: "Đội ngũ VietSolve làm việc quanh bàn dựng phim tại văn phòng",
-    altEn: "VietSolve team around the editing desk at the office",
-    caption: "Phối hợp sản xuất",
-  },
-  {
-    src: "/images/company/cap-editor.webp",
-    w: 1000,
-    h: 1000,
-    alt: "Đội editor VietSolve dựng video trên hệ thống nhiều màn hình",
-    altEn: "VietSolve editors cutting video on several screens",
-    caption: "Đội Editor",
-  },
-  {
-    src: "/images/company/cap-data.webp",
-    w: 1000,
-    h: 1000,
-    alt: "Đội kỹ thuật và dữ liệu VietSolve làm việc tại bàn nhiều màn hình",
-    altEn: "VietSolve technology and data team at a multi-screen desk",
-    caption: "Đội kỹ thuật & dữ liệu",
   },
 ]

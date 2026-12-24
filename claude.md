@@ -43,12 +43,14 @@ Phiên wrangler hết hạn thì chạy `npx wrangler login`: trình duyệt m�
 - Tham khảo mgagency.vn **chỉ về effect**, không lấy nội dung, không lấy font Inter Tight.
 - Bản dark cũ ở branch `backup/dark-ai-redesign`. Trang chủ trước đó (trống đồng SVG): commit `4ca0487`.
 
-## ⚠️ Ảnh doanh nghiệp THẬT — `public/images/company/` (22/07/2026)
-14 ảnh WebP thật do chủ website cấp (đội ngũ + ê-kíp sản xuất: podcast, TVC, nấu ăn, chụp sản phẩm, dựng phim, hậu trường). Metadata (alt VI/EN) ở `lib/content/company-media.ts`.
-- ⚠️ `cap-data`, `cap-editor`, `team-editor-company` có **dấu sao 4 cánh của Gemini** ở góc phải dưới, tức là ảnh AI. Đã ngừng dùng (23/12/2026). Đừng cắt dấu đi để dùng lại.
-- **Được dùng:** ảnh team + ê-kíp sản xuất thật của VietSolve (bằng chứng năng lực media/creative).
-- **KHÔNG:** caption ảnh là "kết quả dự án khách hàng" cụ thể. Đây là năng lực/quy trình của VietSolve, không phải outcome. Alt text mô tả đúng cảnh.
-- Tối ưu bằng ffmpeg libwebp (max ~1600w, q80). Muốn thêm ảnh: convert WebP, thêm vào company-media.ts.
+## ⚠️ Ảnh doanh nghiệp — `public/images/company/` (bộ mới 24/12/2026)
+Chủ website yêu cầu thay bộ ảnh cũ (áo in logo cũ) bằng hình tạo từ ChatGPT, áo in logo mới. `team-*` và `set-*` là **hình AI minh họa, người trong hình không có thật**. Metadata (alt VI/EN) ở `lib/content/company-media.ts`.
+- Alt luôn mở đầu bằng "Hình minh họa" / "Illustration". **Không** ghi là đội ngũ VietSolve thật, không đặt tên người, không gọi là kết quả của khách hàng.
+- Người mặc áo VietSolve luôn quay lưng hoặc nghiêng. Có ảnh chụp thật của đội ngũ thì thay vào, lúc đó mới bỏ chữ "Hình minh họa".
+- Ảnh gốc: `..\Hinh-moi-2026-12\`. Bộ cũ logo cũ: `..\Hinh-cu-logo-cu\`, đừng đưa lại lên web.
+- `prod-cooking.webp` là ảnh cũ còn dùng, trong hình không có logo.
+- `cap-data`, `cap-editor`, `team-editor-company`, `prod-podcast` có logo cũ, không trang nào dùng.
+- Nén bằng ffmpeg libwebp (tối đa ~1600w, q84). Thay ảnh thì **đổi tên file** để trình duyệt không giữ ảnh cũ.
 
 ## ⚠️ KHÔNG BAO GIỜ RENDER DỮ LIỆU GIẢ
 Đã xóa sạch: badge Google Partner/BBB A+ · SĐT `+1 (555) 123-4567`, `0909.xxx.xxx` · 2 địa chỉ mâu thuẫn (Tôn Đức Thắng / Saigon Centre-Lê Lợi) · map giả · ROI calculator USD · dashboard số liệu giả (+23%, 15.2K, 9/10, #1) · 9 blog giả · 6 case giả + metric bịa · bảng giá Start/Grow/Scale · tên khách hàng gán sai (Rabity/Nordic/Ladipage) · `motionmedia.com` · form giả setTimeout.

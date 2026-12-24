@@ -87,7 +87,7 @@ const vi = {
   about: {
     title: ["Đội ngũ đứng sau", "cỗ máy."],
     lead: "VietSolve là agency truyền thông và công nghệ, đồng hành cùng doanh nghiệp Việt Nam trong hành trình xây dựng thương hiệu và tăng trưởng bền vững.",
-    team: "Đội ngũ VietSolve tại văn phòng",
+    team: "Hình minh họa: ê-kíp làm việc quanh bàn dựng phim, áo in logo VietSolve",
     statement: "Chiến lược, sáng tạo và công nghệ ngồi chung một bàn, | cùng giải một bài toán.",
     valuesTitle: ["Ba giá trị", "cốt lõi."],
     values: [
@@ -235,7 +235,7 @@ const en: typeof vi = {
   about: {
     title: ["The team behind", "the machine."],
     lead: "VietSolve is a media and technology agency that helps Vietnamese businesses build their brands and grow sustainably.",
-    team: "The VietSolve team at the office",
+    team: "Illustration: a crew at the editing desk, wearing VietSolve shirts",
     statement: "Strategy, creativity and technology sit at one table, | solving one problem together.",
     valuesTitle: ["Three", "core values."],
     values: [

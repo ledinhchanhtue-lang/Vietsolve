@@ -157,7 +157,7 @@ function TeamPhoto({ alt }: { alt: string }) {
     >
       <motion.div className="h-[62vw] max-h-[92vh] overflow-hidden" style={{ clipPath: calm ? undefined : clipPath }}>
         <motion.img
-          src="/images/company/team-hero.webp"
+          src="/images/company/team-work.webp"
           alt={alt}
           fetchPriority="high"
           className="h-full w-full object-cover"
