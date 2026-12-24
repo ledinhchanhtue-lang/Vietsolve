@@ -110,7 +110,7 @@ Menu ghi "Kiến thức". Danh sách: `BlogPage` trong `vn/pages/simple.tsx`. M�
 - **Link tới bài chưa đăng:** viết `<!-- khi <slug>: câu có [link](/blog/<slug>). -->`, câu tự hiện khi bài đó lên.
 - Hình ngang không phải 8 / 5 thì khai `ratio: "rộng / cao"` để không bị cắt. Hình màn hình điện thoại thì `phone: true`.
 - Trang bài là `app/blog/[slug]/page.article.tsx`: `next.config.mjs` chỉ nhận đuôi này khi có bài, vì xuất tĩnh không chấp nhận `[slug]` rỗng.
-- ⚠️ **Bài viết nói theo ngành hàng, không nêu tên khách** (chủ website, 24/12/2026): không để tên khách ở tiêu đề, mở đầu, thân bài, chú thích hay trong hình; chỉ viết "ví dụ, ở một dự án nhà hàng VietSolve từng làm". Cuối bài hiện ngành (`project.industry`), không hiện tên. Hình riêng cho bài, đã cắt bỏ logo khách: `public/images/blog/`.
+- ⚠️ **Bài viết nói theo ngành hàng, không nêu tên khách** (chủ website, 24/12/2026): không để tên khách ở tiêu đề, mở đầu, thân bài, chú thích hay trong hình; chỉ viết "ví dụ, ở một dự án nhà hàng VietSolve từng làm". Cuối bài hiện ngành (`project.industry`), không hiện tên. Hình riêng cho bài, đã cắt bỏ logo khách: `public/images/blog/`. Cùng một dự án thì bài viết dùng cảnh khác hoặc góc khác trang Dự án, và xem hết cả clip để chắc không lộ tên khách (từng sót tên trên thân máy phay).
 - Tác giả luôn là "Đội ngũ VietSolve". Giọng văn, quy tắc và bản đồ link: mục 4 trong `..\SPEC-SEO-GEO-vietsolve-vn.md`.
 - Mục lục sáng theo chỗ đang đọc: `useSection()` trong `legal.tsx`, dùng chung với trang pháp lý.
 
