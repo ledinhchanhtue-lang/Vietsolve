@@ -143,7 +143,10 @@ function Client({ p, i, last }: { p: Project; i: number; last: boolean }) {
   )
 }
 
-/** The website itself, in a plain hard frame. A tall page moves through it with the scroll. */
+/** The metal rim of a phone: keeps its dark body visible on the charcoal and red sheets. */
+const rim = "ring-1 ring-[#9a9da5]"
+
+/** The website itself, in a plain hard frame, and on a phone with a real phone's shape. A tall page moves through it with the scroll. */
 function Window({ p, light }: { p: Project; light: boolean }) {
   const w = useWords().work
   const { site } = p
@@ -173,8 +176,8 @@ function Window({ p, light }: { p: Project; light: boolean }) {
         )}
       </div>
       <motion.div
-        className={cn("absolute -bottom-5 right-3 w-[22%] max-w-[210px] overflow-hidden border-[3px] lg:-bottom-8 lg:right-8 lg:border-[5px]", edge)}
-        style={{ y: calm ? 0 : lift }}
+        className={cn("absolute -bottom-5 right-3 w-[22%] max-w-[210px] bg-[#15161a] p-[3px] lg:-bottom-8 lg:right-8 lg:p-[6px]", rim)}
+        style={{ y: calm ? 0 : lift, borderRadius: "14% / 6.6%" }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -185,6 +188,7 @@ function Window({ p, light }: { p: Project; light: boolean }) {
           loading="lazy"
           decoding="async"
           className="block h-auto w-full"
+          style={{ borderRadius: "11.5% / 5.3%" }}
         />
       </motion.div>
     </div>
@@ -207,7 +211,13 @@ function Plate({ s, light }: { s: Screen; light: boolean }) {
         className={cn("aspect-[8/5] overflow-hidden border-2", edge, s.phone && "flex items-end justify-center")}
         style={s.phone ? { background: light ? "#e9ebee" : "rgba(255,255,255,.16)" } : undefined}
       >
-        {s.phone ? <div className={cn("h-[92%] border-2 border-b-0", edge)} style={{ aspectRatio: "9 / 14.4" } as CSSProperties}>{pic}</div> : pic}
+        {s.phone ? (
+          <div className={cn("h-[92%] rounded-t-[20px] bg-[#15161a] p-[5px] pb-0", rim)} style={{ aspectRatio: "9 / 14.4" } as CSSProperties}>
+            <div className="h-full overflow-hidden rounded-t-[15px]">{pic}</div>
+          </div>
+        ) : (
+          pic
+        )}
       </div>
       <figcaption>
         <h3 className="mt-4 text-[clamp(1.7rem,2.4vw,2.3rem)]" style={{ ...poster, lineHeight: 1.18 }}>
