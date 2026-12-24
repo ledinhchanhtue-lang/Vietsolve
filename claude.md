@@ -105,6 +105,7 @@ Chủ website chê hai bản "giống nhau quá". Hai web chỉ dùng chung **n�
 - Các component cũ (about-page, solutions-page, contact-page, ui-kit/, tech/…) đã gỡ. Lấy lại: commit `ff78516`. **Đừng đưa lại** thẻ xám nhạt, lưới nền, chữ mono, "Interface demo".
 
 ## ⭐ Trung tâm kiến thức — `/blog`, chỉ có ở .vn (dựng 24/12/2026)
+**Nội dung chính là công nghệ và AI mới trên thế giới, kèm cách ứng dụng cho doanh nghiệp** (chủ website, 24/12/2026). Mỗi bài: có gì mới → ứng dụng vào việc nào → chỗ cần người kiểm tra → bắt đầu từ đâu. Phải đọc bài gốc của hãng, dẫn link, ghi ngày cập nhật, nói rõ Việt Nam dùng được chưa; chưa tự thử thì không viết là đã thử. Hình minh họa dựng bằng thiết kế (HTML chụp lại), chữ tiếng Việt tự dàn.
 Menu ghi "Kiến thức". Danh sách: `BlogPage` trong `vn/pages/simple.tsx`. Một bài: `vn/pages/article.tsx` (trang để đọc nên không có chim).
 - **Bài nháp nằm NGOÀI repo**, ở `..\Bai-viet\` (repo này công khai). `npm run build:nhap` mới đọc thư mục đó, trang ghi rõ "Bản nháp, chưa đăng" và noindex.
 - **Đăng một bài (chỉ khi chủ website duyệt bài đó):** chép file sang `content/blog/`, **bỏ hết** từ `# PHẦN DUYỆT` trở xuống, thêm `publishedAt: "YYYY-MM-DD"` là ngày đăng thật, rồi `npm run build:vn` và deploy. Menu, danh sách, sitemap, dữ liệu cho Google tự có. Sửa bài sau này thì thêm `updatedAt`.
@@ -259,6 +260,6 @@ npm run build
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
 | Ảnh dự án | `/public/images/work/` | ✅ Ảnh và clip của 5 dự án: Nam Hải, Chan Roast, MJade, 2Phong, Vokaya |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |
-| Duyệt bài viết | `..\Bai-viet\` | 5 bài nháp, viết lại 24/12/2026 theo ngành hàng, không nêu tên khách. Chờ chủ website đọc; bài 3, 5 còn chi tiết cần xác nhận |
+| Duyệt bài viết | `..\Bai-viet\` | 8 bài nháp (24/12/2026): 3 bài công nghệ, AI (`00a`, `00b`, `00c`) và 5 bài theo ngành hàng. Chờ chủ website đọc; bài 3, 5 còn chi tiết cần xác nhận |
 | Team thật | — | Chưa tạo (không dùng người giả) |
 | Endpoint form | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Đang fallback mailto |

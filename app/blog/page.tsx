@@ -10,7 +10,7 @@ import { canonical } from "@/lib/site-config"
  */
 const title = "Trung tâm kiến thức"
 const description =
-  "Kinh nghiệm làm website, menu QR và video, viết từ những dự án VietSolve đã thực hiện: cách làm, lỗi đã gặp, thứ đã bỏ."
+  "Cập nhật công nghệ và AI mới trên thế giới, giải thích dễ hiểu: có gì mới, doanh nghiệp ứng dụng được vào việc nào, cần lưu ý gì trước khi dùng."
 
 export const metadata: Metadata = {
   title,
