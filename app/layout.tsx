@@ -9,20 +9,18 @@ import { share } from "@/lib/share"
 import { siteConfig } from "@/lib/site-config"
 import { SITE } from "@/lib/site-variant"
 
+const title = `${siteConfig.name} — ${siteConfig.positioning.vi}`
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "VietSolve — Agency Sáng tạo & Công nghệ",
+    default: title,
     template: "%s | VietSolve",
   },
   description:
     "VietSolve kết hợp branding, marketing, media, website và AI Agent để giúp doanh nghiệp Việt xây dựng thương hiệu và vận hành hiệu quả hơn.",
   applicationName: siteConfig.name,
-  ...share(
-    "/",
-    "VietSolve — Agency Sáng tạo & Công nghệ",
-    "Branding, marketing, media, website và AI Agent cho doanh nghiệp Việt.",
-  ),
+  ...share("/", title, "Branding, marketing, media, website và AI Agent cho doanh nghiệp Việt."),
   robots: {
     index: true,
     follow: true,

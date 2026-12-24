@@ -37,10 +37,13 @@ export const siteConfig = {
   mainUrl: "https://vietsolve.vn",
   locale: "vi_VN",
 
-  /** One-line positioning used in metadata, footer and schema.org */
+  /**
+   * What VietSolve is (owner, 24/12/2026). Every page title reads it from here.
+   * Creativity, innovation and intelligence are the core values, not the positioning.
+   */
   positioning: {
-    vi: "AI-powered Growth Agency cho doanh nghiệp Việt Nam.",
-    en: "AI-powered Growth Agency for Vietnamese businesses.",
+    vi: "Agency Truyền thông & Công nghệ",
+    en: "Media & Technology Agency",
   },
 
   statement: {

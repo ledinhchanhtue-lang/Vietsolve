@@ -1,7 +1,9 @@
 # VietSolve — Website
 
 ## Định vị
-**VietSolve — Agency Sáng tạo & Công nghệ.** Không phải công ty AI thuần túy.
+**VietSolve — Agency Truyền thông & Công nghệ** (chủ website chốt 24/12/2026; tiếng Anh: Media & Technology Agency). Không phải công ty AI thuần túy.
+**Giá trị cốt lõi: Sáng tạo · Đổi mới · Trí tuệ** (Creative · Innovative · Intelligent). Đây là giá trị, **không phải** câu định vị: đừng viết lại "Agency Sáng tạo & Công nghệ" hay "Agency Thương hiệu".
+Câu định vị chỉ khai một chỗ: `siteConfig.positioning` trong `lib/site-config.ts`, tiêu đề trang tự lấy từ đó. Đổi câu này thì phải vẽ lại chữ trong 10 ảnh `public/share/`.
 Kết hợp: Branding · Strategy · Marketing · Growth · Media · Creative · Website · Digital Products · AI Agent.
 AI Agent là năng lực nổi bật mới, **không lấn át** Branding/Marketing/Media.
 ⚠️ **Không nhắc "Automation" hay "tự động hóa" ở bất kỳ đâu trên web** (chủ website, 23/12/2026): chỉ nói AI Agent. Kiểm tra: `grep -rniE "automat|tự động" out-vn/*.html out-com/*.html`.
@@ -181,7 +183,7 @@ npm run build
 ## Asset
 - Video nền hero cũ (`public/videos/hero-bg.mp4`, drone footage thật, ~9.6MB) đã gỡ 22/12/2026. Lấy lại: `git checkout cc3788c -- public/videos`.
 - `app/icon.png` + `app/apple-icon.png` — chim Lạc trắng trên nền đỏ, `icon.png` là bản rút gọn hai lông cánh để rõ ở 16px (file convention của Next, **đừng** thêm block `icons` vào `layout.tsx`).
-- **Ảnh bìa khi chia sẻ link (Zalo, Facebook):** `public/share/<vn|com>-<trang>.jpg`, 1200 × 630, **chữ tiếng Anh** (chủ website yêu cầu 23/12/2026), mỗi web một phong cách, 5 trang chính mỗi trang một ảnh. Khai báo qua `share()` trong `lib/share.ts`. Đổi ảnh thì **đổi tên file**: Zalo và Facebook nhớ ảnh theo địa chỉ. `public/og.png` là ảnh cũ, chỉ giữ cho link đã chia sẻ trước đó.
+- **Ảnh bìa khi chia sẻ link (Zalo, Facebook):** `public/share/<vn|com>-<trang>-2.jpg` (bản 2 từ 24/12/2026, đổi dòng chữ thành "Media & Technology Agency"), 1200 × 630, **chữ tiếng Anh** (chủ website yêu cầu 23/12/2026), mỗi web một phong cách, 5 trang chính mỗi trang một ảnh. Khai báo qua `share()` trong `lib/share.ts`. Đổi ảnh thì **đổi tên file**: Zalo và Facebook nhớ ảnh theo địa chỉ. `public/og.png` là ảnh cũ, chỉ giữ cho link đã chia sẻ trước đó.
 - `public/images/logo-vietsolve-official.png` — logo trên nền trắng vuông, cho schema.org (Google).
 
 ## SEO
@@ -189,7 +191,7 @@ npm run build
 - **Canonical luôn trỏ về .vn ở cả hai web**: dùng `canonical("/đường-dẫn")` trong `lib/site-config.ts`, đừng viết tay. Hệ quả: .com gần như không tự lên Google. Khi .com có bản tiếng Anh riêng thì trỏ lại về chính nó. `og:url` vẫn theo từng web, để link chia sẻ hiện đúng ảnh bìa của web đó.
 - **sitemap:** .vn chỉ liệt kê trang cho Google lập chỉ mục, `/blog` tự thêm vào khi có bài. .com để trống và robots.txt của .com không nhắc tới sitemap.
 - **Tên viết rời "Viet Solve":** khai ở `alternateName` trong Organization và WebSite (`app/layout.tsx`). Cả hai web cùng mô tả một công ty với web chính thức là .vn.
-- Tiêu đề trang chủ: .vn "VietSolve: Agency Thương hiệu, Marketing, Website tại TP.HCM"; .com giữ "VietSolve — Creative, Technology & Growth Agency".
+- Tiêu đề trang chủ là tên + câu định vị: .vn "VietSolve — Agency Truyền thông & Công nghệ", .com "VietSolve — Media & Technology Agency".
 
 ## Hạ tầng
 - **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên ngày 24/12/2026 (tải zip qua dash), commit `9d589fb`: .vn `8da86f07` (bản liền trước để quay về: `e349da98`), .com `a09f0c74` (bản liền trước: `83df6008`). Build ở thư mục riêng, nên `out-vn/`, `out-com/` và `out-zip/` trên máy **cũ hơn web thật**: luôn build lại trước khi đăng.

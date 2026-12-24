@@ -86,14 +86,14 @@ const vi = {
   },
   about: {
     title: ["Đội ngũ đứng sau", "cỗ máy."],
-    lead: "VietSolve là agency sáng tạo, công nghệ và truyền thông, đồng hành cùng doanh nghiệp Việt Nam trong hành trình xây dựng thương hiệu và tăng trưởng bền vững.",
+    lead: "VietSolve là agency truyền thông và công nghệ, đồng hành cùng doanh nghiệp Việt Nam trong hành trình xây dựng thương hiệu và tăng trưởng bền vững.",
     team: "Đội ngũ VietSolve tại văn phòng",
     statement: "Chiến lược, sáng tạo và công nghệ ngồi chung một bàn, | cùng giải một bài toán.",
-    valuesTitle: ["Ba giá trị", "trong mọi dự án."],
+    valuesTitle: ["Ba giá trị", "cốt lõi."],
     values: [
-      { name: "Trí tuệ", line: "Bắt đầu từ bài toán kinh doanh. Dữ liệu và tư duy chiến lược giúp xác định đúng việc cần làm." },
       { name: "Sáng tạo", line: "Biến chiến lược thành thương hiệu, nội dung và trải nghiệm được thiết kế kỹ." },
       { name: "Đổi mới", line: "Nhân hiệu quả lên bằng website, dữ liệu và AI Agent." },
+      { name: "Trí tuệ", line: "Mọi việc bắt đầu từ bài toán kinh doanh. Dữ liệu và tư duy chiến lược giúp xác định đúng việc cần làm." },
     ],
     birdTitle: "Chim Lạc",
     birdLead:
@@ -224,14 +224,14 @@ const en: typeof vi = {
   },
   about: {
     title: ["The team behind", "the machine."],
-    lead: "VietSolve is a creative, technology and media agency that helps Vietnamese businesses build their brands and grow sustainably.",
+    lead: "VietSolve is a media and technology agency that helps Vietnamese businesses build their brands and grow sustainably.",
     team: "The VietSolve team at the office",
     statement: "Strategy, creativity and technology sit at one table, | solving one problem together.",
-    valuesTitle: ["Three values", "in every project."],
+    valuesTitle: ["Three", "core values."],
     values: [
-      { name: "Intelligence", line: "We start from the business problem. Data and strategic thinking point to the right work." },
       { name: "Creativity", line: "Strategy becomes a brand, content and experiences designed with care." },
       { name: "Innovation", line: "Websites, data and AI agents multiply the effect." },
+      { name: "Intelligence", line: "Everything starts from the business problem. Data and strategic thinking point to the right work." },
     ],
     birdTitle: "The Lạc bird",
     birdLead:
