@@ -4,13 +4,35 @@ import { serviceGroups } from "@/lib/content/services"
 import { useLanguage, type Language } from "@/lib/i18n"
 
 /** Words and pictures of the two homepages, in both languages. Real content only. */
-const photo: Record<string, { src: string; at?: string }> = {
-  "branding-strategy": { src: "/images/work/brand-guide.webp" },
-  "marketing-growth": { src: "/images/company/set-bag.webp" },
-  "media-creative": { src: "/images/company/set-studio.webp", at: "50% 40%" },
-  "website-digital": { src: "/images/work/websites.webp" },
-  "ai-agents": { src: "/images/company/set-live.webp" },
-  "data-seo-analytics": { src: "/images/company/team-data.webp", at: "50% 70%" },
+type Picture = { src: string; at?: string }
+
+/** One picture, one place: `home` is for the homepage, `page` for the Services page.
+ *  None of these may appear in the other column, on the About page or in a project. */
+const pictures: Record<string, { home: Picture; page: Picture }> = {
+  "branding-strategy": {
+    home: { src: "/images/work/identity-wall.webp" },
+    page: { src: "/images/work/identity-sheet.webp", at: "50% 0%" },
+  },
+  "marketing-growth": {
+    home: { src: "/images/company/set-board.webp", at: "43% 30%" },
+    page: { src: "/images/company/set-cards.webp", at: "20% 60%" },
+  },
+  "media-creative": {
+    home: { src: "/images/company/set-grading.webp", at: "20% 60%" },
+    page: { src: "/images/company/set-coffee.webp", at: "28% 50%" },
+  },
+  "website-digital": {
+    home: { src: "/images/work/websites.webp" },
+    page: { src: "/images/work/web-phones.webp" },
+  },
+  "ai-agents": {
+    home: { src: "/images/company/set-shop.webp", at: "100% 50%" },
+    page: { src: "/images/company/set-phone.webp", at: "60% 50%" },
+  },
+  "data-seo-analytics": {
+    home: { src: "/images/company/team-data.webp", at: "50% 70%" },
+    page: { src: "/images/company/set-desk.webp", at: "60% 60%" },
+  },
 }
 
 const servicesIn = (lang: Language) =>
@@ -19,7 +41,8 @@ const servicesIn = (lang: Language) =>
     name: g.name[lang],
     line: g.tagline[lang],
     list: g.services[lang],
-    photo: photo[g.id],
+    photo: pictures[g.id].home,
+    pagePhoto: pictures[g.id].page,
   }))
 export type Service = ReturnType<typeof servicesIn>[number]
 const services = { vi: servicesIn("vi"), en: servicesIn("en") }

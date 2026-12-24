@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { projects } from "@/lib/content/projects"
 import { cn } from "@/lib/utils"
+import { AiNote } from "../../ai-note"
 import type { AnchorName } from "../../bird/build"
 import type { Cue, StageFrame } from "../../bird/stage"
 import { useCopy, type Service } from "../../copy"
@@ -202,16 +203,17 @@ function Catalogue() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <motion.img
-                    src={s.photo.src}
+                    src={s.pagePhoto.src}
                     alt=""
                     decoding="async"
                     loading="lazy"
                     className="h-full w-full object-cover"
-                    style={{ objectPosition: s.photo.at }}
+                    style={{ objectPosition: s.pagePhoto.at }}
                     initial={false}
                     animate={{ scale: i === now ? 1 : 1.12 }}
                     transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}
                   />
+                  <AiNote src={s.pagePhoto.src} />
                 </motion.div>
               ))}
             </div>
@@ -244,7 +246,7 @@ function Chapter({ s, hold }: { s: Service; hold: (e: HTMLElement | null) => voi
       ref={hold}
       className="flex scroll-mt-0 flex-col justify-center border-b border-black/10 py-14 last:border-0 lg:min-h-screen lg:py-24"
     >
-      <Photo src={s.photo.src} alt="" at={s.photo.at} className="mb-8 aspect-[4/3] lg:hidden" />
+      <Photo src={s.pagePhoto.src} alt="" at={s.pagePhoto.at} className="mb-8 aspect-[4/3] lg:hidden" />
       <p className="text-base font-semibold text-[var(--red)]">{c.com.parts[s.id]}</p>
       <h3 className="site-display s-h2 mt-2">{s.name}</h3>
       <p className="mt-5 max-w-[34rem] text-xl leading-relaxed">{s.line}</p>

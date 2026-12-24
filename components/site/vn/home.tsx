@@ -5,6 +5,7 @@ import Link from "next/link"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { preload } from "react-dom"
+import { AiNote } from "../ai-note"
 import type { Cue } from "../bird/stage"
 import { studioImage } from "../bird/studio-image"
 import { SiteFooter, SiteHeader } from "../chrome"
@@ -291,6 +292,7 @@ function Sheet({ s, i }: { s: Service; i: number }) {
             className="absolute inset-0 h-[112%] w-full object-cover"
             style={{ objectPosition: s.photo.at, y: still ? 0 : drift }}
           />
+          <AiNote src={s.photo.src} className="lg:bottom-auto lg:top-24" />
         </div>
       </motion.article>
     </div>

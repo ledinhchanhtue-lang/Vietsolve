@@ -199,12 +199,13 @@ export default function ArticlePage({ meta: p, body }: { meta: Insight; body: Bo
                 </details>
                 <Html html={body.html} />
                 <dl className="mt-14 grid gap-x-10 gap-y-5 border-t-2 border-[var(--ink)] pt-6 text-lg sm:grid-cols-2" lang={lang}>
+                  {/* The trade, not the client's name: the owner keeps clients out of the articles (24/12/2026). */}
                   {project && (
                     <div>
                       <dt className="text-base text-[var(--graphite)]">{w.project}</dt>
                       <dd>
                         <Link href={`/case-studies#${project.slug}`} className={cn(more, "inline-flex min-h-[44px] items-center")}>
-                          {project.name}
+                          {project.industry[lang]}
                         </Link>
                       </dd>
                     </div>

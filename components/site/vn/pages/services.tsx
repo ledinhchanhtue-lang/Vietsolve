@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef, useState } from "react"
 import { projects } from "@/lib/content/projects"
 import { cn } from "@/lib/utils"
+import { AiNote } from "../../ai-note"
 import { useCopy, type Service } from "../../copy"
 import { ArrowButton, Rise, WordReveal, useCalm } from "../../fx"
 import { problemParts, useWords } from "../../words"
@@ -106,13 +107,14 @@ function ServiceSheet({ s, i, last }: { s: Service; i: number; last: boolean }) 
           <div className="absolute inset-0 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <motion.img
-              src={s.photo.src}
+              src={s.pagePhoto.src}
               alt=""
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-[114%] w-full object-cover"
-              style={{ objectPosition: s.photo.at, y: calm ? 0 : drift }}
+              style={{ objectPosition: s.pagePhoto.at, y: calm ? 0 : drift }}
             />
+            <AiNote src={s.pagePhoto.src} className="bottom-auto top-3" />
           </div>
         </div>
         <div className="flex flex-col gap-6 max-lg:px-[var(--edge)] lg:justify-between lg:pb-10">

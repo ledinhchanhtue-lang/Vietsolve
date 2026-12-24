@@ -19,6 +19,16 @@ export type CompanyPhoto = {
   caption: string
 }
 
+/** Our AI pictures are the `set-…` and `team-…` files. Vietnam's Decree 142/2026 (art. 18) wants visitors told. */
+export const madeWithAi = (src: string) => /\/company\/(set|team)-/.test(src)
+export const aiNote = {
+  one: { vi: "Hình minh họa tạo bằng AI", en: "AI-generated illustration" },
+  strip: {
+    vi: "Các hình có áo VietSolve là hình minh họa tạo bằng AI.",
+    en: "The pictures with VietSolve shirts are AI-generated illustrations.",
+  },
+}
+
 /** On set: the strip on the About page. */
 export const productionPhotos: CompanyPhoto[] = [
   {

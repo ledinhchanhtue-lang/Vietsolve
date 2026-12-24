@@ -2,10 +2,11 @@
 
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { useRef } from "react"
-import { productionPhotos } from "@/lib/content/company-media"
+import { aiNote, productionPhotos } from "@/lib/content/company-media"
 import { BIRD_BOX, LOGO_BIRD_PATH } from "@/lib/lac-path"
 import { useLanguage } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+import { AiNote } from "../../ai-note"
 import type { Cue } from "../../bird/stage"
 import { DrawLine, Rise, SlideLines, WordReveal, useCalm } from "../../fx"
 import { Blueprint, Follow, HERO, Page, PageBird, Photo, Title, still } from "./kit"
@@ -155,7 +156,7 @@ function TeamPhoto({ alt }: { alt: string }) {
       data-tone="light"
       className={cn("relative z-20", "")}
     >
-      <motion.div className="h-[62vw] max-h-[92vh] overflow-hidden" style={{ clipPath: calm ? undefined : clipPath }}>
+      <motion.div className="relative h-[62vw] max-h-[92vh] overflow-hidden" style={{ clipPath: calm ? undefined : clipPath }}>
         <motion.img
           src="/images/company/team-work.webp"
           alt={alt}
@@ -163,6 +164,7 @@ function TeamPhoto({ alt }: { alt: string }) {
           className="h-full w-full object-cover"
           style={{ objectPosition: "50% 62%", scale: calm ? 1 : scale }}
         />
+        <AiNote src="/images/company/team-work.webp" className="lg:bottom-6 lg:right-6" />
       </motion.div>
     </div>
   )
@@ -243,6 +245,7 @@ function Film({ lines }: { lines: string[] }) {
           </motion.ul>
         ))}
       </div>
+      <p className="m-wrap mt-6 text-base text-[var(--graphite)]">{aiNote.strip[lang]}</p>
     </section>
   )
 }

@@ -2,8 +2,9 @@
 
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
-import { productionPhotos } from "@/lib/content/company-media"
+import { aiNote, productionPhotos } from "@/lib/content/company-media"
 import { useLanguage } from "@/lib/i18n"
+import { AiNote } from "../../ai-note"
 import type { Cue, Shot } from "../../bird/stage"
 import { Rise, WordReveal, useCalm } from "../../fx"
 import { useWords } from "../../words"
@@ -128,7 +129,7 @@ function TeamPhoto({ alt }: { alt: string }) {
   const scale = useTransform(scrollYProgress, [0, 0.55], [1.18, 1])
   return (
     <div ref={ref} id="doi-ngu" data-tone="dark" className="relative z-20 bg-[var(--red)]">
-      <div className="h-[68vw] max-h-screen min-h-[320px] overflow-hidden rounded-t-[28px] lg:h-[62vw]">
+      <div className="relative h-[68vw] max-h-screen min-h-[320px] overflow-hidden rounded-t-[28px] lg:h-[62vw]">
         <motion.img
           src="/images/company/team-work.webp"
           alt={alt}
@@ -136,6 +137,7 @@ function TeamPhoto({ alt }: { alt: string }) {
           className="h-full w-full object-cover"
           style={{ objectPosition: "50% 62%", scale: calm ? 1 : scale }}
         />
+        <AiNote src="/images/company/team-work.webp" className="lg:bottom-5 lg:right-[var(--edge)]" />
       </div>
     </div>
   )
@@ -190,6 +192,7 @@ function Film({ title }: { title: string }) {
             ))}
           </motion.ul>
         </div>
+        <p className="v-edge text-base text-[var(--graphite)]">{aiNote.strip[lang]}</p>
       </div>
     </section>
   )

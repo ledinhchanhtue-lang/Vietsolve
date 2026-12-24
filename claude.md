@@ -45,7 +45,9 @@ Phiên wrangler hết hạn thì chạy `npx wrangler login`: trình duyệt m�
 
 ## ⚠️ Ảnh doanh nghiệp — `public/images/company/` (bộ mới 24/12/2026)
 Chủ website yêu cầu thay bộ ảnh cũ (áo in logo cũ) bằng hình tạo từ ChatGPT, áo in logo mới. `team-*` và `set-*` là **hình AI minh họa, người trong hình không có thật**. Metadata (alt VI/EN) ở `lib/content/company-media.ts`.
+- **Mỗi hình chỉ xuất hiện một chỗ trong một website** (chủ website, 24/12/2026). Trang chủ và trang Dịch vụ dùng hai bộ riêng: `pictures` trong `components/site/copy.ts` (`home`, `page`). Trang Về chúng tôi dùng `team-work` và `productionPhotos`. Thêm hình thì tìm tên file trong mã trước, trùng thì tạo hình khác.
 - Alt luôn mở đầu bằng "Hình minh họa" / "Illustration". **Không** ghi là đội ngũ VietSolve thật, không đặt tên người, không gọi là kết quả của khách hàng.
+- **Người xem phải thấy dòng "Hình minh họa tạo bằng AI"**: `AiNote` (`components/site/ai-note.tsx`) nằm ngay trên hình, dải hình ở trang Về chúng tôi có một dòng bên dưới. Lý do: Nghị định 142/2026/NĐ-CP, Điều 18 (nội dung AI công khai dễ gây nhầm là thật thì phải báo rõ). Đừng bỏ khi còn dùng hình AI.
 - Người mặc áo VietSolve luôn quay lưng hoặc nghiêng. Có ảnh chụp thật của đội ngũ thì thay vào, lúc đó mới bỏ chữ "Hình minh họa".
 - Ảnh gốc: `..\Hinh-moi-2026-12\`. Bộ cũ logo cũ: `..\Hinh-cu-logo-cu\`, đừng đưa lại lên web.
 - `prod-cooking.webp` là ảnh cũ còn dùng, trong hình không có logo.
@@ -108,6 +110,7 @@ Menu ghi "Kiến thức". Danh sách: `BlogPage` trong `vn/pages/simple.tsx`. M�
 - **Link tới bài chưa đăng:** viết `<!-- khi <slug>: câu có [link](/blog/<slug>). -->`, câu tự hiện khi bài đó lên.
 - Hình ngang không phải 8 / 5 thì khai `ratio: "rộng / cao"` để không bị cắt. Hình màn hình điện thoại thì `phone: true`.
 - Trang bài là `app/blog/[slug]/page.article.tsx`: `next.config.mjs` chỉ nhận đuôi này khi có bài, vì xuất tĩnh không chấp nhận `[slug]` rỗng.
+- ⚠️ **Bài viết nói theo ngành hàng, không nêu tên khách** (chủ website, 24/12/2026): không để tên khách ở tiêu đề, mở đầu, thân bài, chú thích hay trong hình; chỉ viết "ví dụ, ở một dự án nhà hàng VietSolve từng làm". Cuối bài hiện ngành (`project.industry`), không hiện tên. Hình riêng cho bài, đã cắt bỏ logo khách: `public/images/blog/`.
 - Tác giả luôn là "Đội ngũ VietSolve". Giọng văn, quy tắc và bản đồ link: mục 4 trong `..\SPEC-SEO-GEO-vietsolve-vn.md`.
 - Mục lục sáng theo chỗ đang đọc: `useSection()` trong `legal.tsx`, dùng chung với trang pháp lý.
 
@@ -136,7 +139,7 @@ Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và 
 - **Phần mềm quản lý Chan Roast:** chỉ hai màn hình không có số liệu (sơ đồ bàn 3D, soạn menu). Không bao giờ đăng doanh thu, đơn hàng, nhân viên, khách đặt bàn. Không đặt link tới trang quản trị vì đó là trang đăng nhập.
 - Quy tắc của quán: không hình nào có đầu gà, đầu vịt.
 - `url` chỉ điền khi người ngoài mở được. mjade.com.vn và vokaya.vn đang bị Vercel chặn bằng trang đăng nhập (23/12/2026).
-- Ảnh ghép cho trang Dịch vụ: `work/websites.webp` (Website), `work/brand-guide.webp` (Branding).
+- Ảnh ghép từ sản phẩm thật: Website có `work/websites.webp` (trang chủ) và `work/web-phones.webp` (Dịch vụ); Branding có `work/identity-wall.webp` (trang chủ) và `work/identity-sheet.webp` (Dịch vụ), dựng từ bộ nhận diện VietSolve. `work/brand-guide.webp` chỉ dùng ở dự án 2Phong.
 
 ## Gửi biểu mẫu liên hệ
 Có `NEXT_PUBLIC_CONTACT_ENDPOINT` thì POST; không có thì mở ứng dụng email soạn sẵn, và trang nói rõ "email đã soạn sẵn, bấm Gửi", **không** nói "đã nhận được". Lỗi thì không mất chữ đã nhập. → **Nên làm:** tạo endpoint thật.
@@ -222,7 +225,7 @@ npm run build
 - **Sau deploy: purge cache** (dash → Caching → Purge Everything) — route mới có thể bị edge cache 404 lúc propagate.
 
 ## Email công ty
-- Hiện tại: gói dùng thử Oxmail Ox-1 ở iNET cho cả hai tên miền, **chưa tạo hộp thư nào (0/1)** tính tới 22/12/2026, nên `contact@vietsolve.vn` trên web chưa nhận được thư.
+- Hiện tại: Oxmail của iNET (gói dùng thử Ox-1). Hộp thư `contact@vietsolve.vn` **đã có** (chủ website báo 24/12/2026). MX đang trỏ về `gw.oxmail.vn` (kiểm tra cùng ngày). Chưa thử gửi thư từ ngoài vào.
 - Trước đây: Lark Standard F3, org `LJKNZL57744`, admin `ujpwldb6q2it.jp.larksuite.com/admin`. Bản ghi MX của Lark không còn trong DNS.
 
 ## Baseline QA (đo thật trên vietsolve.vn, 375×812 — 2026-07-21)
@@ -249,12 +252,12 @@ npm run build
 ## 📋 CẦN CHỦ WEBSITE CUNG CẤP
 | Mục | Ở đâu | Ghi chú |
 |---|---|---|
-| Xác nhận `contact@vietsolve.vn` có người đọc | `site-config.ts` | Đang render ở footer + contact |
+| ~~Hộp thư `contact@vietsolve.vn`~~ | `site-config.ts` | ✅ Đã có (24/12/2026). Hiện ở footer, trang Liên hệ |
 | Hotline thật | `site-config.ts` → `contact.phone` | Chưa hiện |
 | ~~Địa chỉ thật~~ | `site-config.ts` → `contact.address` | ✅ 655 Đường Điện Biên Phủ, P. Thạnh Mỹ Tây, TP.HCM (theo giấy ĐKDN 21/12/2026). Hiện ở footer, trang Liên hệ, schema.org |
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
 | Ảnh dự án | `/public/images/work/` | ✅ Ảnh và clip của 5 dự án: Nam Hải, Chan Roast, MJade, 2Phong, Vokaya |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |
-| Duyệt bài viết | `..\Bai-viet\` | 5 bài nháp. Bài 1, 2, 4 chờ khách và chủ website xem; bài 3, 5 còn chi tiết cần xác nhận |
+| Duyệt bài viết | `..\Bai-viet\` | 5 bài nháp, viết lại 24/12/2026 theo ngành hàng, không nêu tên khách. Chờ chủ website đọc; bài 3, 5 còn chi tiết cần xác nhận |
 | Team thật | — | Chưa tạo (không dùng người giả) |
 | Endpoint form | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Đang fallback mailto |

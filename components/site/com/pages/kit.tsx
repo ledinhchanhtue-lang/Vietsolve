@@ -4,6 +4,7 @@ import dynamic from "next/dynamic"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { cn } from "@/lib/utils"
+import { AiNote } from "../../ai-note"
 import type { Cue, Shot, StageFrame } from "../../bird/stage"
 import { SiteFooter, SiteHeader } from "../../chrome"
 import { useCalm, useSmoothScroll } from "../../fx"
@@ -146,6 +147,7 @@ export function Photo({
           className={cn("absolute inset-0 w-full object-cover", fixed ? "h-full" : "h-[111%]")}
           style={{ objectPosition: at, y: calm || fixed ? 0 : y }}
         />
+        <AiNote src={src} />
       </motion.div>
     </motion.div>
   )
