@@ -1,6 +1,9 @@
 # Bộ nhận diện VietSolve
 
-![Logo VietSolve](01-Logo/vietsolve-logo-mau-1200px.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="01-Logo/vietsolve-logo-trang-1200px.png">
+  <img alt="Logo VietSolve" src="01-Logo/vietsolve-logo-mau-1200px.png" width="640">
+</picture>
 
 Phiên bản 1.0, tháng 12/2026. Cách dùng logo, màu và font có trong [sách hướng dẫn](VietSolve-Huong-dan-thuong-hieu.pdf).
 
