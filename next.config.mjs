@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url"
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js"
 
 const site = process.env.NEXT_PUBLIC_SITE === "com" ? "com" : "vn"
@@ -23,6 +24,11 @@ export default function config(phase) {
     webpack(c) {
       // The two sites must not share cached modules.
       if (c.cache && typeof c.cache === "object") c.cache.name = `${c.name}-${c.mode}-${site}`
+      if (!dev)
+        c.module.rules.push({
+          test: /router-reducer[\\/]fetch-server-response\.js$/,
+          loader: fileURLToPath(new URL("./scripts/page-data-fallback.cjs", import.meta.url)),
+        })
       return c
     },
   }

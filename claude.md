@@ -189,6 +189,7 @@ Metadata + canonical riêng từng trang. Homepage title "VietSolve — Creative
 
 ## Hạ tầng
 - **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên ngày 23/12/2026 (tải zip qua dash). .vn: commit `cb97458`, bản triển khai `e349da98` (bản liền trước để quay về: `21a99853`). Bản này được build ở thư mục riêng, nên `out-vn/` và `out-zip/vietsolve-vn.zip` trên máy **cũ hơn web thật**: luôn build lại trước khi đăng.
+- **Mạng yếu hiện dữ liệu thô (`/services.txt`):** lỗi của Next 15.5 khi xuất tĩnh: tải hụt dữ liệu trang thì nó mở thẳng file `.txt`. Đã chặn hai lớp, **đừng bỏ**: `scripts/page-data-fallback.cjs` (sửa lúc build) và `_headers` do `scripts/site.mjs` ghi ra sau build (ai mở `.txt` thì được đưa về trang). Vì vậy phải build bằng `scripts/site.mjs`, không gọi `next build` trực tiếp, và zip phải có `_headers`.
 - 🟢 **vietsolve.vn và vietsolve.com đều LIVE từ 22/12/2026**, cả `@` và `www`, HTTPS tự động.
 - **Tên miền:** đăng ký tại **iNET** (22/12/2026 → 22/12/2027), nameserver `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`, zone Cloudflare gói Free. Đổi nameserver ở iNET cần chủ tài khoản tự xác thực lại.
 - Máy nào còn thấy trang "Thiết kế bởi OneSite.vn" là do mạng đó còn nhớ nameserver cũ (tối đa 12 giờ với .vn, 2 ngày với .com tính từ 22/12/2026). Kiểm tra thật: `nslookup vietsolve.vn 1.1.1.1`.
