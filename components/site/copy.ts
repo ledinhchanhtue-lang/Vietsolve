@@ -7,18 +7,19 @@ import { useLanguage, type Language } from "@/lib/i18n"
 type Picture = { src: string; at?: string }
 
 /** One picture, one place: `home` is for the homepage, `page` for the Services page.
- *  None of these may appear in the other column, on the About page or in a project. */
+ *  None of these may appear in the other column, on the About page or in a project.
+ *  `home` is real work only: screens with figures and client names covered, no AI pictures. */
 const pictures: Record<string, { home: Picture; page: Picture }> = {
   "branding-strategy": {
     home: { src: "/images/work/identity-wall.webp" },
     page: { src: "/images/work/identity-sheet.webp", at: "50% 0%" },
   },
   "marketing-growth": {
-    home: { src: "/images/company/set-board.webp", at: "43% 30%" },
+    home: { src: "/images/work/ads-report.webp", at: "50% 30%" },
     page: { src: "/images/company/set-cards.webp", at: "20% 60%" },
   },
   "media-creative": {
-    home: { src: "/images/company/set-grading.webp", at: "20% 60%" },
+    home: { src: "/images/work/storyboard-shots.webp" },
     page: { src: "/images/company/set-coffee.webp", at: "28% 50%" },
   },
   "website-digital": {
@@ -26,11 +27,11 @@ const pictures: Record<string, { home: Picture; page: Picture }> = {
     page: { src: "/images/work/web-phones.webp" },
   },
   "ai-agents": {
-    home: { src: "/images/company/set-shop.webp", at: "100% 50%" },
+    home: { src: "/images/work/erp-content.webp", at: "50% 42%" },
     page: { src: "/images/company/set-phone.webp", at: "60% 50%" },
   },
   "data-seo-analytics": {
-    home: { src: "/images/company/team-data.webp", at: "50% 70%" },
+    home: { src: "/images/work/operations-dashboard.webp", at: "50% 5%" },
     page: { src: "/images/company/set-desk.webp", at: "60% 60%" },
   },
 }
