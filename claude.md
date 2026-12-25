@@ -27,7 +27,7 @@ npm run build:nhap  # .vn kèm bài nháp → out-nhap/, chỉ để xem trên m
 npm run preview     # xem bản đã build: .com → localhost:3001, .vn → localhost:3002, bản nháp → localhost:3003
 # Deploy (chỉ khi chủ website bảo). Mỗi website một dự án Pages, đừng đưa nhầm:
 npx wrangler pages deploy out-vn  --project-name=vietsolve     --branch=main --commit-dirty=true
-npx wrangler pages deploy out-com --project-name=vietsolve-com --branch=main --commit-dirty=true
+# KHÔNG deploy out-com lên dự án vietsolve-com nữa: từ 25/12/2026 vietsolve.com là phần mềm nội bộ, có đăng nhập, mã ở kho khác
 ```
 Phiên wrangler hết hạn thì chạy `npx wrangler login`: trình duyệt mở trang Cloudflare, **chủ website tự bấm Allow**, sau đó hai lệnh trên chạy được (đã làm 24/12/2026). Cách khác: nén **nội dung** `out-vn/` hoặc `out-com/` thành zip rồi tải lên ở dash → Workers & Pages → dự án → Create deployment.
 
@@ -226,6 +226,7 @@ npm run build
 ## Hạ tầng
 - **Hosting:** Cloudflare Pages, 2 dự án: `vietsolve` → https://vietsolve.pages.dev (.vn) · `vietsolve-com` → https://vietsolve-com.pages.dev (.com). Bản mới nhất lên chiều 24/12/2026 (bằng wrangler), commit `ea74efa`: .vn `1caf3ca2` (bản liền trước để quay về: `8da86f07`), .com `094e2440` (bản liền trước: `a09f0c74`). `out-vn/`, `out-com/` trên máy đúng bằng web thật lúc đăng; sửa mã thì build lại trước khi đăng. `out-zip/` là bản cũ, đừng dùng.
 - **Mạng yếu hiện dữ liệu thô (`/services.txt`):** lỗi của Next 15.5 khi xuất tĩnh: tải hụt dữ liệu trang thì nó mở thẳng file `.txt`. Đã chặn hai lớp, **đừng bỏ**: `scripts/page-data-fallback.cjs` (sửa lúc build) và `_headers` do `scripts/site.mjs` ghi ra sau build (ai mở `.txt` thì được đưa về trang). Vì vậy phải build bằng `scripts/site.mjs`, không gọi `next build` trực tiếp, và zip phải có `_headers`.
+- 🔴 **Từ 25/12/2026 vietsolve.com không còn là website**: tên miền đó chạy phần mềm nội bộ có đăng nhập, đường dẫn cũ tự chuyển sang vietsolve.vn. Bản website .com cuối cùng là deployment `094e2440`, mã vẫn dựng được bằng `build:com`.
 - 🟢 **vietsolve.vn và vietsolve.com đều LIVE từ 22/12/2026**, cả `@` và `www`, HTTPS tự động.
 - **Tên miền:** đăng ký tại **iNET** (22/12/2026 → 22/12/2027), nameserver `adele.ns.cloudflare.com` + `damian.ns.cloudflare.com`, zone Cloudflare gói Free. Đổi nameserver ở iNET cần chủ tài khoản tự xác thực lại.
 - Máy nào còn thấy trang "Thiết kế bởi OneSite.vn" là do mạng đó còn nhớ nameserver cũ (tối đa 12 giờ với .vn, 2 ngày với .com tính từ 22/12/2026). Kiểm tra thật: `nslookup vietsolve.vn 1.1.1.1`.
