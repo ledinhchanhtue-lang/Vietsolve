@@ -66,10 +66,14 @@ export default function WorkPage() {
   )
 }
 
+/* A client keeps its sheet (0 white, 1 dark, 2 red) when the order changes. Neighbours must differ,
+   and the last one must not be white: a white section follows. */
+const sheets: Record<string, number> = { "chan-roast": 1, "nam-hai-furniture": 0, "2phong": 2, vokaya: 1, jade: 2 }
+
 function Client({ p, i, last }: { p: Project; i: number; last: boolean }) {
   const { lang } = useLanguage()
   const w = useWords().work
-  const look = looks[i % 3]
+  const look = looks[sheets[p.slug] ?? i % 3]
   const light = look.tone === "light"
   const url = p.site.url
   return (

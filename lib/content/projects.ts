@@ -75,58 +75,8 @@ export type Project = {
 
 const dir = "/images/work"
 
+/** In the order the pages show them (owner, 26/12/2026): Chan Roast first, MJade last. */
 export const projects: Project[] = [
-  {
-    slug: "nam-hai-furniture",
-    name: "Nam Hải Furniture",
-    industry: { vi: "Sản xuất & Nội thất", en: "Manufacturing & Furniture" },
-    services: ["website-digital"],
-    year: "2025",
-    summary: {
-      vi: "Website 3D cho xưởng nội thất gỗ xuất khẩu: khách xoay mẫu ghế ngay trên màn hình, đi qua nhà máy bằng tay cuộn rồi gửi yêu cầu báo giá.",
-      en: "A 3D website for a solid-wood furniture exporter: buyers turn a chair on screen, scroll through the factory and send a quotation request.",
-    },
-    deliverables: {
-      vi: ["Website 3D", "Mẫu ghế xoay 360 độ", "Phim nhà máy theo thao tác cuộn", "Biểu mẫu báo giá"],
-      en: ["3D website", "Chair that turns 360 degrees", "Scroll-driven factory film", "Quotation form"],
-    },
-    cover: `${dir}/nam-hai/phone.webp`,
-    site: {
-      page: `${dir}/nam-hai/chair.webp`,
-      w: 1200,
-      h: 648,
-      phone: `${dir}/nam-hai/phone.webp`,
-      clip: `${dir}/nam-hai/chair.mp4`,
-    },
-    screens: [
-      {
-        src: `${dir}/nam-hai/film.webp`,
-        clip: `${dir}/nam-hai/film.mp4`,
-        name: { vi: "Phim chạy theo tay cuộn", en: "Film that follows the scroll" },
-        line: {
-          vi: "Tám cảnh dẫn khách đi qua nhà máy, từ cổng vào đến khâu xuất hàng.",
-          en: "Eight scenes walk the buyer through the factory, from the gate to export.",
-        },
-      },
-      {
-        src: `${dir}/nam-hai/2.webp`,
-        name: { vi: "Danh mục sản phẩm", en: "Product catalogue" },
-        line: {
-          vi: "Bốn nhóm bàn, ghế, tủ, giường. Bấm vào từng món để xem chất liệu và thời gian giao.",
-          en: "Tables, chairs, cabinets and beds. Open any piece for material and lead time.",
-        },
-      },
-      {
-        src: `${dir}/nam-hai/3.webp`,
-        name: { vi: "Yêu cầu báo giá", en: "Quotation request" },
-        line: {
-          vi: "Khách gửi loại hàng, số lượng và thời gian cần trong một biểu mẫu.",
-          en: "Buyers send category, volume and timeline in one form.",
-        },
-      },
-    ],
-    metrics: [],
-  },
   {
     slug: "chan-roast",
     name: "Chan Roast",
@@ -336,44 +286,51 @@ export const projects: Project[] = [
     metrics: [],
   },
   {
-    slug: "jade",
-    name: "MJade",
-    industry: { vi: "Trang sức & Lifestyle", en: "Jewellery & Lifestyle" },
-    services: ["branding-strategy", "website-digital"],
-    year: "2026",
+    slug: "nam-hai-furniture",
+    name: "Nam Hải Furniture",
+    industry: { vi: "Sản xuất & Nội thất", en: "Manufacturing & Furniture" },
+    services: ["website-digital"],
+    year: "2025",
     summary: {
-      vi: "Website bán trang sức ngọc phỉ thúy: khách xem bộ sưu tập, đọc giấy kiểm định và đặt lịch xem ngọc.",
-      en: "A jade jewellery store online: customers browse the collection, read the certificates and book a viewing.",
+      vi: "Website 3D cho xưởng nội thất gỗ xuất khẩu: khách xoay mẫu ghế ngay trên màn hình, đi qua nhà máy bằng tay cuộn rồi gửi yêu cầu báo giá.",
+      en: "A 3D website for a solid-wood furniture exporter: buyers turn a chair on screen, scroll through the factory and send a quotation request.",
     },
     deliverables: {
-      vi: ["Website bán hàng", "Chiến lược thương hiệu", "Nhận diện thương hiệu", "Định hướng sáng tạo"],
-      en: ["Online store", "Brand strategy", "Brand identity", "Creative direction"],
+      vi: ["Website 3D", "Mẫu ghế xoay 360 độ", "Phim nhà máy theo thao tác cuộn", "Biểu mẫu báo giá"],
+      en: ["3D website", "Chair that turns 360 degrees", "Scroll-driven factory film", "Quotation form"],
     },
-    cover: `${dir}/mjade/phone.webp`,
-    site: { page: `${dir}/mjade/page.webp`, w: 1280, h: 2916, phone: `${dir}/mjade/phone.webp` },
+    cover: `${dir}/nam-hai/phone.webp`,
+    site: {
+      page: `${dir}/nam-hai/chair.webp`,
+      w: 1200,
+      h: 648,
+      phone: `${dir}/nam-hai/phone.webp`,
+      clip: `${dir}/nam-hai/chair.mp4`,
+    },
     screens: [
       {
-        src: `${dir}/mjade/1.webp`,
-        name: { vi: "Bộ sưu tập có bộ lọc", en: "Collection with filters" },
+        src: `${dir}/nam-hai/film.webp`,
+        clip: `${dir}/nam-hai/film.mp4`,
+        name: { vi: "Phim chạy theo tay cuộn", en: "Film that follows the scroll" },
         line: {
-          vi: "Lọc theo loại, màu ngọc, khoảng giá, chất liệu và tình trạng còn hàng.",
-          en: "Filter by type, jade colour, price range, material and availability.",
+          vi: "Tám cảnh dẫn khách đi qua nhà máy, từ cổng vào đến khâu xuất hàng.",
+          en: "Eight scenes walk the buyer through the factory, from the gate to export.",
         },
       },
       {
-        src: `${dir}/mjade/2.webp`,
-        name: { vi: "Trang sản phẩm", en: "Product page" },
+        src: `${dir}/nam-hai/2.webp`,
+        name: { vi: "Danh mục sản phẩm", en: "Product catalogue" },
         line: {
-          vi: "Giá, mã sản phẩm, thông tin viên ngọc, nút đặt lịch xem và nút mua hàng.",
-          en: "Price, product code, details of the stone, book a viewing or buy.",
+          vi: "Bốn nhóm bàn, ghế, tủ, giường. Bấm vào từng món để xem chất liệu và thời gian giao.",
+          en: "Tables, chairs, cabinets and beds. Open any piece for material and lead time.",
         },
       },
       {
-        src: `${dir}/mjade/3.webp`,
-        name: { vi: "Trang kiểm định", en: "Certification page" },
+        src: `${dir}/nam-hai/3.webp`,
+        name: { vi: "Yêu cầu báo giá", en: "Quotation request" },
         line: {
-          vi: "Giải thích từng mục trên giấy kiểm định để khách yên tâm trước khi mua.",
-          en: "Explains every item on the certificate, so customers can buy with confidence.",
+          vi: "Khách gửi loại hàng, số lượng và thời gian cần trong một biểu mẫu.",
+          en: "Buyers send category, volume and timeline in one form.",
         },
       },
     ],
@@ -469,6 +426,50 @@ export const projects: Project[] = [
         line: {
           vi: "Một chỗ cho creator ứng tuyển và thương hiệu gửi yêu cầu hợp tác.",
           en: "One place for creators to apply and for brands to ask for a partnership.",
+        },
+      },
+    ],
+    metrics: [],
+  },
+  {
+    slug: "jade",
+    name: "MJade",
+    industry: { vi: "Trang sức & Lifestyle", en: "Jewellery & Lifestyle" },
+    services: ["branding-strategy", "website-digital"],
+    year: "2026",
+    summary: {
+      vi: "Website bán trang sức ngọc phỉ thúy: khách xem bộ sưu tập, đọc giấy kiểm định và đặt lịch xem ngọc.",
+      en: "A jade jewellery store online: customers browse the collection, read the certificates and book a viewing.",
+    },
+    deliverables: {
+      vi: ["Website bán hàng", "Chiến lược thương hiệu", "Nhận diện thương hiệu", "Định hướng sáng tạo"],
+      en: ["Online store", "Brand strategy", "Brand identity", "Creative direction"],
+    },
+    cover: `${dir}/mjade/phone.webp`,
+    site: { page: `${dir}/mjade/page.webp`, w: 1280, h: 2916, phone: `${dir}/mjade/phone.webp` },
+    screens: [
+      {
+        src: `${dir}/mjade/1.webp`,
+        name: { vi: "Bộ sưu tập có bộ lọc", en: "Collection with filters" },
+        line: {
+          vi: "Lọc theo loại, màu ngọc, khoảng giá, chất liệu và tình trạng còn hàng.",
+          en: "Filter by type, jade colour, price range, material and availability.",
+        },
+      },
+      {
+        src: `${dir}/mjade/2.webp`,
+        name: { vi: "Trang sản phẩm", en: "Product page" },
+        line: {
+          vi: "Giá, mã sản phẩm, thông tin viên ngọc, nút đặt lịch xem và nút mua hàng.",
+          en: "Price, product code, details of the stone, book a viewing or buy.",
+        },
+      },
+      {
+        src: `${dir}/mjade/3.webp`,
+        name: { vi: "Trang kiểm định", en: "Certification page" },
+        line: {
+          vi: "Giải thích từng mục trên giấy kiểm định để khách yên tâm trước khi mua.",
+          en: "Explains every item on the certificate, so customers can buy with confidence.",
         },
       },
     ],
