@@ -15,12 +15,15 @@ export function Clip({
   still,
   label = "",
   className,
+  onEnd,
 }: {
   src: string
   still: string
   /** What it shows, for screen readers. Empty when the caption beside it already says so. */
   label?: string
   className?: string
+  /** Plays once and reports the end, instead of looping. */
+  onEnd?: () => void
 }) {
   const w = useWords().work
   const calm = useCalm()
@@ -54,7 +57,8 @@ export function Clip({
         ref={video}
         poster={still}
         muted
-        loop
+        loop={!onEnd}
+        onEnded={onEnd}
         playsInline
         preload="none"
         aria-label={label || undefined}

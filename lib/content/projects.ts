@@ -8,7 +8,8 @@
  *  3. Pictures show OUR work, never the client's own banners or campaign photos (owner, 23/12/2026):
  *     screens of the website we built and its functions, or pages of the design system we made.
  *     Never show customer data, revenue or other internal figures. The Chan Roast portal is shown at the
- *     owner's request (23/12/2026), with two screens that hold none of that.
+ *     owner's request (23/12/2026, more of it from 26/12/2026): only sample data, with every figure and staff
+ *     name covered. See the notes on Chan Roast in claude.md before adding a picture.
  *
  *  Pictures live in /public/images/work/<folder>/: page.webp (long capture of the website, 1280 wide),
  *  phone.webp (390 × 844 at 560 wide), 1…6.webp (one function each, 1000 × 625).
@@ -36,6 +37,19 @@ export type Screen = {
   clip?: string
 }
 
+/** A part of a system: the reader picks a task and watches it on the laptop. */
+export type Tour = { title: Bilingual; note?: Bilingual; steps: Screen[] }
+
+/** Lessons made for the client's staff. The excerpt has a voice, so it plays only when asked to. */
+export type Training = {
+  title: Bilingual
+  lead: Bilingual
+  src: string
+  clip: string
+  caption: Bilingual
+  groups: { who: Bilingual; topics: Bilingual<string[]> }[]
+}
+
 export type Project = {
   slug: string
   /** Client or project name — real names only. */
@@ -52,6 +66,8 @@ export type Project = {
   cover: string
   /** The website we built. `url` only when the public can open it. `clip` plays in place of `page`. */
   site: { page: string; w: number; h: number; phone: string; url?: string; clip?: string }
+  tours?: Tour[]
+  training?: Training
   screens: Screen[]
   /** Verified outcomes only. Empty is the correct default. */
   metrics: VerifiedMetric[]
@@ -115,15 +131,27 @@ export const projects: Project[] = [
     slug: "chan-roast",
     name: "Chan Roast",
     industry: { vi: "Nhà hàng", en: "Restaurant" },
-    services: ["marketing-growth", "media-creative", "website-digital"],
+    services: ["marketing-growth", "media-creative", "website-digital", "ai-agents"],
     year: "2026",
     summary: {
-      vi: "Trọn gói cho một nhà hàng: vận hành mạng xã hội, sản xuất video marketing, website, menu QR và phần mềm quản lý quán.",
-      en: "Everything for one restaurant: social media, marketing videos, website, QR menu and the software that runs the floor.",
+      vi: "Trọn gói cho một nhà hàng: ERP vận hành quán, AI Agent trả lời khách và hỗ trợ quản lý, website, menu QR, mạng xã hội và video marketing.",
+      en: "Everything for one restaurant: the ERP that runs the floor, AI Agents for guests and managers, website, QR menu, social media and marketing videos.",
     },
     deliverables: {
-      vi: ["Vận hành mạng xã hội", "Video marketing", "Website và menu QR ba thứ tiếng", "Phần mềm quản lý nhà hàng"],
-      en: ["Social media management", "Marketing videos", "Website and QR menu in three languages", "Restaurant management software"],
+      vi: [
+        "ERP vận hành nhà hàng",
+        "AI Agent trả lời khách và trợ lý quản lý",
+        "Video training cho nhân viên",
+        "Website và menu QR ba thứ tiếng",
+        "Vận hành mạng xã hội, video marketing",
+      ],
+      en: [
+        "Restaurant ERP",
+        "AI Agents for guests and managers",
+        "Training videos for the staff",
+        "Website and QR menu in three languages",
+        "Social media and marketing videos",
+      ],
     },
     cover: `${dir}/chan-roast/phone.webp`,
     site: {
@@ -132,6 +160,125 @@ export const projects: Project[] = [
       h: 4122,
       phone: `${dir}/chan-roast/phone.webp`,
       url: "https://chanroast.vn",
+    },
+    tours: [
+      {
+        title: { vi: "AI Agent làm được gì", en: "What the AI Agents do" },
+        note: {
+          vi: "Giao diện thật của hệ thống, dữ liệu mẫu. Số liệu của quán đã che.",
+          en: "The real interface with sample data. The restaurant's figures are covered.",
+        },
+        steps: [
+          {
+            src: `${dir}/chan-roast/ai-tra-loi.webp`,
+            clip: `${dir}/chan-roast/ai-tra-loi.mp4`,
+            name: { vi: "Trả lời khách nhắn tin", en: "Answer guests' messages" },
+            line: {
+              vi: "Khách hỏi giá, giờ mở cửa hay đặt bàn, AI Agent soạn câu trả lời theo thực đơn và thông tin của quán. Việc cần người quyết thì báo nhân viên xử lý.",
+              en: "Guests ask about prices, opening hours or a table. The AI Agent drafts the reply from the menu and the restaurant's own information, and calls in the staff when a person has to decide.",
+            },
+          },
+          {
+            src: `${dir}/chan-roast/ai-tro-ly.webp`,
+            clip: `${dir}/chan-roast/ai-tro-ly.mp4`,
+            name: { vi: "Nhận việc, lập kế hoạch", en: "Take a job, plan it" },
+            line: {
+              vi: "Quản lý nhắn một câu như đang nói chuyện. Trợ lý soạn kế hoạch từng bước, chờ duyệt rồi mới ghi vào hệ thống.",
+              en: "The manager writes one plain sentence. The assistant plans it step by step and saves nothing until the plan is approved.",
+            },
+          },
+          {
+            src: `${dir}/chan-roast/hop-thu.webp`,
+            name: { vi: "Thống kê hộp thư", en: "Inbox report" },
+            line: {
+              vi: "Khách nhắn từ quảng cáo, bình luận hay bài viết, quán trả lời nhanh hay chậm, bao nhiêu người chốt ngay trong chat.",
+              en: "Which ad, comment or post brought each guest, how fast the restaurant replied, and how many ordered in the chat.",
+            },
+          },
+        ],
+      },
+      {
+        title: { vi: "ERP chạy cả quán", en: "One ERP for the whole floor" },
+        note: {
+          vi: "Trích từ bộ video training của quán, dùng dữ liệu mẫu.",
+          en: "From the restaurant's training videos, with sample data.",
+        },
+        steps: [
+          {
+            src: `${dir}/chan-roast/erp-order.webp`,
+            clip: `${dir}/chan-roast/erp-order.mp4`,
+            name: { vi: "Order tại bàn", en: "Order at the table" },
+            line: {
+              vi: "Nhân viên chọn bàn trên sơ đồ, chọn món, ghi chú cho bếp. Khách gọi thêm bằng mã QR, nhân viên duyệt rồi bếp mới làm.",
+              en: "Staff pick a table on the plan, choose dishes and leave notes for the kitchen. Guests add more with a QR code, and staff approve it first.",
+            },
+          },
+          {
+            src: `${dir}/chan-roast/erp-bep.webp`,
+            clip: `${dir}/chan-roast/erp-bep.mp4`,
+            name: { vi: "Màn hình bếp", en: "Kitchen screen" },
+            line: {
+              vi: "Ghi chú dị ứng tô đỏ ngay trên phiếu. Bếp bấm xong món nào, phục vụ thấy món đó để mang ra.",
+              en: "Allergy notes stand out in red on the ticket. As the kitchen finishes a dish, the waiters see it and take it out.",
+            },
+          },
+          {
+            src: `${dir}/chan-roast/erp-dat-ban.webp`,
+            clip: `${dir}/chan-roast/erp-dat-ban.mp4`,
+            name: { vi: "Đặt bàn", en: "Table bookings" },
+            line: {
+              vi: "Khách đặt trên điện thoại, hệ thống chọn sẵn bàn hợp với số người. Quán nhận thông báo rồi xác nhận.",
+              en: "Guests book on their phone and the system suggests the table that fits. The restaurant gets a notice and confirms.",
+            },
+          },
+          {
+            src: `${dir}/chan-roast/erp-kho.webp`,
+            clip: `${dir}/chan-roast/erp-kho.mp4`,
+            name: { vi: "Nhập kho bằng ảnh hóa đơn", en: "Stock in from a photo" },
+            line: {
+              vi: "Chụp hóa đơn, AI đọc từng dòng hàng. Nhân viên kiểm lại rồi bấm nhập, tồn kho cập nhật theo.",
+              en: "Take a photo of the invoice and AI reads each line. Staff check it, press save, and the stock is up to date.",
+            },
+          },
+        ],
+      },
+    ],
+    training: {
+      title: { vi: "Training cho nhân viên", en: "Training for the staff" },
+      lead: {
+        vi: "Hệ thống xong thì nhân viên học cách dùng. Bộ 13 video chia theo vai trò, mỗi video chưa tới hai phút, có giọng đọc và phụ đề.",
+        en: "Once the system is ready, the staff learn to use it: 13 videos sorted by role, each under two minutes, with a voice-over and captions.",
+      },
+      src: `${dir}/chan-roast/training.webp`,
+      clip: `${dir}/chan-roast/training.mp4`,
+      caption: { vi: "Trích video training Màn Bếp, có giọng đọc.", en: "From the kitchen screen lesson, with a Vietnamese voice." },
+      groups: [
+        {
+          who: { vi: "Mọi người", en: "Everyone" },
+          topics: { vi: ["Đăng nhập và bật thông báo"], en: ["Signing in and notifications"] },
+        },
+        {
+          who: { vi: "Phục vụ, thu ngân", en: "Waiters, cashiers" },
+          topics: {
+            vi: ["Order tại bàn", "Mã QR chung", "Đơn hàng", "Đặt bàn"],
+            en: ["Table orders", "Shared QR code", "Takeaway orders", "Bookings"],
+          },
+        },
+        {
+          who: { vi: "Bếp", en: "Kitchen" },
+          topics: {
+            vi: ["Màn Bếp", "Món trong ngày", "Sản xuất", "Công thức và đào tạo"],
+            en: ["Kitchen screen", "Dishes of the day", "Production", "Recipes and lessons"],
+          },
+        },
+        {
+          who: { vi: "Quản lý", en: "Managers" },
+          topics: {
+            vi: ["Kho hàng", "Phân công việc", "KPI, giá vốn, set món", "Tổng quan và Trợ lý AI"],
+            en: ["Stock", "Assigning work", "KPI, food cost, set menus", "Overview and AI assistant"],
+          },
+        },
+      ],
     },
     screens: [
       {

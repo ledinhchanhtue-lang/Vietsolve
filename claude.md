@@ -135,7 +135,7 @@ Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và 
 | Dự án | Cho xem | Nguồn để chụp lại (chỉ đọc, đừng sửa dự án của khách) |
 |---|---|---|
 | Nam Hải | **Website 3D**: clip ghế xoay, phim nhà máy theo cuộn | Ghế 3D: `D:\Công việc\AIECOS\Nam Hai 2`, `next start -p 3011` (chờ hết % tải rồi mới quay). Phim: `…\Nam Hai 3\namhai-website`, máy chủ tĩnh có hỗ trợ Range |
-| Chan Roast | Mạng xã hội, video marketing, website, menu QR, phần mềm quản lý | `D:\Công việc\Nhà hàng`, `node tools/dev-server.js 5173 --stub` (đừng chụp trên web thật: `/qr1` có ghi nhận lượt quét). Phần mềm: app.chanroast.com/quan-tri |
+| Chan Roast | **Trọng tâm: AI Agent, ERP, video training** (chủ website, 26/12/2026), rồi tới website, menu QR, mạng xã hội, video marketing | `D:\Công việc\Nhà hàng`, `node tools/dev-server.js 5173 --stub` (đừng chụp trên web thật: `/qr1` có ghi nhận lượt quét). Phần mềm: app.chanroast.com/quan-tri |
 | MJade | Website | `D:\Công việc\MJade`, `next start -p 3010` trên bản build có sẵn |
 | 2Phong | Website, quy chuẩn nhận diện | https://2phong-web-ban-3.vercel.app/gioi-thieu.html (chủ website chỉ định) |
 | Vokaya | Website | `D:\Công việc\Vokaya\vokaya-website`, `next start -p 3012` |
@@ -143,8 +143,9 @@ Dùng chung cho màn mở đầu của hai web (`Preloader` trong `fx.tsx`) và 
 - **Khung ảnh dự án trên .vn đã chốt (chủ website, 24/12/2026):** ảnh web nằm trong **laptop**, ảnh điện thoại nằm trong **khung dáng máy thật**, cả hai thân đen, viền kim loại mảnh (`rim`) để còn thấy trên tấm đen và đỏ. Ô ảnh nhỏ bên dưới bo góc nhẹ, viền mảnh. **Đừng quay lại khung vuông viền dày** (chủ website chê xấu), cũng đừng dùng cửa sổ trình duyệt ba chấm: đó là kiểu của .com.
 - **Bố cục trang này đã chốt**, đừng đổi khi làm việc khác.
 - Mỗi web: `page.webp` (ảnh dài, rộng 1280), `phone.webp` (560), `1–6.webp` (mỗi ảnh một chức năng, 1000 × 625). Đổi ảnh dài thì sửa `w`, `h` trong `projects.ts`.
-- Clip `.mp4` không tiếng, lặp liền mạch, có ảnh tĩnh `.webp` cùng tên. Cả bản build phải dưới 10 MB khi nén (giới hạn tải lên).
-- **Phần mềm quản lý Chan Roast:** chỉ hai màn hình không có số liệu (sơ đồ bàn 3D, soạn menu). Không bao giờ đăng doanh thu, đơn hàng, nhân viên, khách đặt bàn. Không đặt link tới trang quản trị vì đó là trang đăng nhập.
+- Clip `.mp4` không tiếng, lặp liền mạch, có ảnh tĩnh `.webp` cùng tên. Bản build nén khoảng 14 MB: đăng bằng wrangler thì được, tải zip qua trình duyệt của Claude thì phải dưới 10 MB.
+- **Phần mềm quản lý Chan Roast** (chủ website mở rộng 26/12/2026): được cho xem hộp thư đã che hết số, phòng thử AI trả lời khách, và các đoạn cắt từ video training dùng dữ liệu mẫu. **Vẫn cấm** doanh thu, số liệu thật, đơn hàng thật, tên khách, tên nhân viên, mã QR ngân hàng, cách đăng nhập. Không đặt link tới trang quản trị vì đó là trang đăng nhập. Video gốc, ảnh gốc và công cụ dựng clip: `..\Nguon-Chan-Roast\` (ngoài repo).
+- **Dự án có hệ thống lớn** thì thêm `tours` (danh sách việc bấm chọn, clip chạy trong laptop, hết clip tự sang việc kế, bấm rồi thì thôi tự chuyển) và `training` (video có tiếng, chỉ chạy khi bấm) trong `projects.ts`. Hiện chỉ Chan Roast dùng, chỉ trang Dự án .vn hiện.
 - Quy tắc của quán: không hình nào có đầu gà, đầu vịt.
 - `url` chỉ điền khi người ngoài mở được. mjade.com.vn và vokaya.vn đang bị Vercel chặn bằng trang đăng nhập (23/12/2026).
 - Ảnh ghép từ sản phẩm thật: Website có `work/websites.webp` (trang chủ) và `work/web-phones.webp` (Dịch vụ); Branding có `work/identity-wall.webp` (trang chủ) và `work/identity-sheet.webp` (Dịch vụ), dựng từ bộ nhận diện Viet Solve. `work/brand-guide.webp` chỉ dùng ở dự án 2Phong.
