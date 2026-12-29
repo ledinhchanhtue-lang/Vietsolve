@@ -391,6 +391,7 @@ export function SiteFooter({
   const email = readVerified(siteConfig.contact.email)
   const phone = readVerified(siteConfig.contact.phone)
   const address = readVerified(siteConfig.contact.address)
+  const taxCode = readVerified(siteConfig.taxCode)
   const links = [
     ...pages,
     { href: "/privacy", label: c.t.footer.privacy },
@@ -418,6 +419,12 @@ export function SiteFooter({
       <div className={`${box} grid gap-12 pb-10 pt-20 md:grid-cols-2 lg:grid-cols-[6fr_3fr_3fr] lg:items-end lg:pt-28`}>
         <ClosingLogo mono={tone !== "light"} />
         <address className="space-y-2 text-base not-italic leading-relaxed">
+          <p className="font-semibold">{siteConfig.legalName[c.lang]}</p>
+          {taxCode && (
+            <p>
+              {c.t.footer.taxCode}: {taxCode}
+            </p>
+          )}
           {address && (
             <p>
               {address.line1}

@@ -36,6 +36,8 @@ const organization = {
   "@id": `${siteConfig.mainUrl}/#organization`,
   name: siteConfig.name,
   alternateName: siteConfig.alternateName,
+  legalName: siteConfig.legalName.vi.replace("\u00a0", " "),
+  ...(siteConfig.taxCode.verified ? { taxID: siteConfig.taxCode.value } : {}),
   url: siteConfig.mainUrl,
   logo: `${siteConfig.mainUrl}/images/logo-vietsolve-official.png`,
   ...(siteConfig.contact.address.verified && siteConfig.contact.address.value

@@ -29,7 +29,13 @@ export const siteConfig = {
   name: "Viet Solve",
   /** The name is two words (owner, 24/12/2026). This is how the domain and older links spell it. */
   alternateName: "VietSolve",
-  legalName: "Viet Solve",
+  /** Registered name, exactly as on the business registration certificate (first issued 21/12/2026). */
+  legalName: {
+    vi: "Công ty TNHH Truyền thông và Công nghệ Viet\u00a0Solve",
+    en: "Viet\u00a0Solve Media and Technology Company Limited",
+  },
+  /** Business registration number, which is also the tax code. Same certificate. Shown in the footer (owner, 29/12/2026). */
+  taxCode: verified("0319839248"),
   /** Follows the site being built: see lib/site-variant.ts. Email stays on .vn. */
   domain: `vietsolve.${SITE}`,
   url: `https://vietsolve.${SITE}`,

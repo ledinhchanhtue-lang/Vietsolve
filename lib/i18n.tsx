@@ -150,6 +150,7 @@ export const translations = {
       step3Desc: "Thực thi, đo lường và tiếp tục tối ưu theo dữ liệu.",
     },
     footer: {
+      taxCode: "Mã số thuế",
       newsletterTitle: "Luôn dẫn đầu xu hướng",
       newsletterDesc:
         "Nhận thông tin chi tiết độc quyền, chiến lược thương hiệu và mẹo tăng trưởng được gửi đến hộp thư của bạn hàng tuần.",
@@ -311,6 +312,7 @@ export const translations = {
       step3Desc: "We execute, measure and keep optimising from the data.",
     },
     footer: {
+      taxCode: "Tax code",
       newsletterTitle: "Stay Ahead of the Curve",
       newsletterDesc:
         "Get exclusive insights, brand strategies and growth tips delivered to your inbox every week.",

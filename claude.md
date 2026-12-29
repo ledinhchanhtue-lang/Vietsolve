@@ -268,6 +268,7 @@ npm run build
 | ~~Hộp thư `contact@vietsolve.vn`~~ | `site-config.ts` | ✅ Đã có (24/12/2026). Hiện ở footer, trang Liên hệ |
 | Hotline thật | `site-config.ts` → `contact.phone` | Chưa hiện |
 | ~~Địa chỉ thật~~ | `site-config.ts` → `contact.address` | ✅ 655 Đường Điện Biên Phủ, P. Thạnh Mỹ Tây, TP.HCM (theo giấy ĐKDN 21/12/2026). Hiện ở footer, trang Liên hệ, schema.org |
+| ~~Tên công ty, mã số thuế~~ | `site-config.ts` → `legalName`, `taxCode` | ✅ Theo giấy ĐKDN 21/12/2026, chủ website bảo hiện ở chân trang (29/12/2026). Có cả trong schema.org. Số điện thoại và email trên giấy đó không đưa lên web khi chưa được bảo |
 | Link social thật | `site-config.ts` → `social` | Chưa hiện |
 | Ảnh dự án | `/public/images/work/` | ✅ Ảnh và clip của 5 dự án: Nam Hải, Chan Roast, MJade, 2Phong, Vokaya |
 | Số liệu kết quả + nguồn | `projects.ts` → `metrics` | Đang rỗng |
