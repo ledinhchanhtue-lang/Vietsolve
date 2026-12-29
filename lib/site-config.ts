@@ -31,7 +31,7 @@ export const siteConfig = {
   alternateName: "VietSolve",
   /** Registered name, exactly as on the business registration certificate (first issued 21/12/2026). */
   legalName: {
-    vi: "Công ty TNHH Truyền thông và Công nghệ Viet\u00a0Solve",
+    vi: "Công ty TNHH Truyền thông và Công\u00a0nghệ Viet\u00a0Solve",
     en: "Viet\u00a0Solve Media and Technology Company Limited",
   },
   /** Business registration number, which is also the tax code. Same certificate. Shown in the footer (owner, 29/12/2026). */
